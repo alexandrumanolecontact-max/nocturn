@@ -7,139 +7,183 @@ export interface HouseStyle {
   wall: string;
   wallLight: string;
   wallShade: string;
+  stoneBase: string;
+  stoneShade: string;
   roof: string;
   roofLight: string;
   roofShade: string;
   trim: string;
+  trimLight: string;
   door: string;
   shutter: string;
-  kind: 'tudor' | 'manor' | 'gothic' | 'inn' | 'brick' | 'turret' | 'colonial' | 'barn';
+  moss: string;
+  snowDust?: boolean;
+  kind: 'chalet' | 'manor' | 'chapel' | 'inn' | 'forge' | 'watchtower' | 'guildhall' | 'lodge';
 }
 
 export const HOUSE_STYLES: readonly HouseStyle[] = [
   {
     id: 0,
-    nameRo: 'Cabană Tudor',
-    taglineRo: 'Iederă & mușcate',
-    wall: '#e8d7ba',
-    wallLight: '#f6ebd6',
-    wallShade: '#b89f78',
-    roof: '#943c2b',
-    roofLight: '#ba5541',
-    roofShade: '#541e14',
-    trim: '#4d2e1b',
-    door: '#61371f',
-    shutter: '#2d5235',
-    kind: 'tudor',
+    nameRo: 'Cabană Alpină',
+    taglineRo: 'Grinzi de nuc & mușchi',
+    wall: '#d8cbb4',
+    wallLight: '#ebe0cc',
+    wallShade: '#9e8e74',
+    stoneBase: '#7c7e7c',
+    stoneShade: '#4f5254',
+    roof: '#3f4954',
+    roofLight: '#606d7a',
+    roofShade: '#212830',
+    trim: '#432d1e',
+    trimLight: '#694932',
+    door: '#543521',
+    shutter: '#324a3a',
+    moss: '#4f6241',
+    snowDust: true,
+    kind: 'chalet',
   },
   {
     id: 1,
-    nameRo: 'Conac de Piatră',
-    taglineRo: 'Balcon fier forjat',
-    wall: '#9aa5b4',
-    wallLight: '#c2cbd6',
-    wallShade: '#5d6775',
-    roof: '#354459',
-    roofLight: '#506480',
-    roofShade: '#19222e',
-    trim: '#475569',
-    door: '#3b2316',
-    shutter: '#1e293b',
+    nameRo: 'Conac de Granit',
+    taglineRo: 'Piatră cioplită & balcon',
+    wall: '#8c949e',
+    wallLight: '#b3bac2',
+    wallShade: '#545c66',
+    stoneBase: '#646c75',
+    stoneShade: '#3d434a',
+    roof: '#2f3d4c',
+    roofLight: '#4b5f73',
+    roofShade: '#18202a',
+    trim: '#3c434d',
+    trimLight: '#6e7782',
+    door: '#3b261a',
+    shutter: '#25303d',
+    moss: '#485b42',
+    snowDust: true,
     kind: 'manor',
   },
   {
     id: 2,
-    nameRo: 'Casă Gotică',
-    taglineRo: 'Vitraliu & turnuleț',
-    wall: '#6d6480',
-    wallLight: '#8e84a3',
-    wallShade: '#3e384d',
-    roof: '#2f1c4d',
-    roofLight: '#4c2e78',
-    roofShade: '#140a24',
-    trim: '#241b36',
-    door: '#2b1429',
-    shutter: '#1b1129',
-    kind: 'gothic',
+    nameRo: 'Capelă de Munte',
+    taglineRo: 'Vitraliu & clopotniță',
+    wall: '#9b968e',
+    wallLight: '#beb9b0',
+    wallShade: '#5d5955',
+    stoneBase: '#6b6863',
+    stoneShade: '#403e3c',
+    roof: '#363244',
+    roofLight: '#544e69',
+    roofShade: '#1c1926',
+    trim: '#423e3a',
+    trimLight: '#736d66',
+    door: '#36221c',
+    shutter: '#2c2738',
+    moss: '#4d5d44',
+    snowDust: true,
+    kind: 'chapel',
   },
   {
     id: 3,
-    nameRo: 'Hanul Felinar',
-    taglineRo: 'Firmă & butoi',
-    wall: '#c2925d',
-    wallLight: '#dea971',
-    wallShade: '#7d562d',
-    roof: '#2c5e44',
-    roofLight: '#438261',
-    roofShade: '#153323',
-    trim: '#422612',
-    door: '#542e15',
-    shutter: '#7f1d1d',
+    nameRo: 'Hanul Cerbului',
+    taglineRo: 'Firmă de alamă & butoaie',
+    wall: '#c7a97e',
+    wallLight: '#dec399',
+    wallShade: '#876b47',
+    stoneBase: '#78736a',
+    stoneShade: '#4a4640',
+    roof: '#30493c',
+    roofLight: '#4b6c5a',
+    roofShade: '#192921',
+    trim: '#3f2818',
+    trimLight: '#634129',
+    door: '#4f2f1b',
+    shutter: '#632726',
+    moss: '#566b44',
     kind: 'inn',
   },
   {
     id: 4,
-    nameRo: 'Casă Cărămidă',
-    taglineRo: 'Coș dublu & arcade',
-    wall: '#a8473e',
-    wallLight: '#c76156',
-    wallShade: '#69251f',
-    roof: '#3b3538',
-    roofLight: '#595054',
-    roofShade: '#1c181a',
-    trim: '#ebe1cf',
-    door: '#2f1b13',
-    shutter: '#1f2937',
-    kind: 'brick',
+    nameRo: 'Fierăria Văii',
+    taglineRo: 'Horn dublu & nicovală',
+    wall: '#8f5547',
+    wallLight: '#ad6d5d',
+    wallShade: '#593027',
+    stoneBase: '#666360',
+    stoneShade: '#3d3b39',
+    roof: '#35353a',
+    roofLight: '#525259',
+    roofShade: '#1a1a1f',
+    trim: '#3a2d25',
+    trimLight: '#9e9282',
+    door: '#332118',
+    shutter: '#29292e',
+    moss: '#4a573d',
+    kind: 'forge',
   },
   {
     id: 5,
-    nameRo: 'Căsuța cu Turn',
-    taglineRo: 'Observator & steag',
-    wall: '#ddd2bc',
-    wallLight: '#f0e7d5',
-    wallShade: '#a19379',
-    roof: '#1f5466',
-    roofLight: '#347a91',
-    roofShade: '#0d2933',
-    trim: '#4d4033',
-    door: '#5e3620',
-    shutter: '#164e63',
-    kind: 'turret',
+    nameRo: 'Turnul de Veghe',
+    taglineRo: 'Piatră alpină & stindard',
+    wall: '#b8b1a3',
+    wallLight: '#d4cebf',
+    wallShade: '#756f64',
+    stoneBase: '#706e69',
+    stoneShade: '#454441',
+    roof: '#314552',
+    roofLight: '#4c6778',
+    roofShade: '#18242c',
+    trim: '#46382b',
+    trimLight: '#786858',
+    door: '#4c301e',
+    shutter: '#2a3b45',
+    moss: '#4e6041',
+    snowDust: true,
+    kind: 'watchtower',
   },
   {
     id: 6,
-    nameRo: 'Colonială Salem',
-    taglineRo: 'Pridvor cu coloane',
-    wall: '#4d617a',
-    wallLight: '#6b829e',
-    wallShade: '#2a3747',
-    roof: '#2a262e',
-    roofLight: '#453e4a',
-    roofShade: '#110f14',
-    trim: '#e2e8f0',
-    door: '#8f1d1d',
-    shutter: '#18181b',
-    kind: 'colonial',
+    nameRo: 'Casa Cărturarului',
+    taglineRo: 'Arcadă de piatră & pridvor',
+    wall: '#687887',
+    wallLight: '#8a9aa8',
+    wallShade: '#3d4954',
+    stoneBase: '#7b7f82',
+    stoneShade: '#4a4e52',
+    roof: '#39514d',
+    roofLight: '#567570',
+    roofShade: '#1d2b29',
+    trim: '#cfc4af',
+    trimLight: '#e3dac8',
+    door: '#5a2a24',
+    shutter: '#2b353e',
+    moss: '#4f6349',
+    kind: 'guildhall',
   },
   {
     id: 7,
-    nameRo: 'Atelier de Lemn',
-    taglineRo: 'Bușteni & roată car',
-    wall: '#c79c5a',
-    wallLight: '#e3b874',
-    wallShade: '#825f2d',
-    roof: '#6e3f25',
-    roofLight: '#945836',
-    roofShade: '#381d0e',
-    trim: '#3a2112',
-    door: '#522c16',
-    shutter: '#3f2a1d',
-    kind: 'barn',
+    nameRo: 'Colibă de Larice',
+    taglineRo: 'Bușteni & roată de lemn',
+    wall: '#9c7348',
+    wallLight: '#bd9262',
+    wallShade: '#614326',
+    stoneBase: '#73706a',
+    stoneShade: '#474541',
+    roof: '#5c412d',
+    roofLight: '#7d5b41',
+    roofShade: '#302014',
+    trim: '#362214',
+    trimLight: '#6e4c32',
+    door: '#472b19',
+    shutter: '#38291d',
+    moss: '#556842',
+    snowDust: true,
+    kind: 'lodge',
   },
 ];
 
-const INK = '#16100c';
+// Soft painterly warm-umber contour — never harsh comic black
+const LINE = '#231c16';
+const LINE_SOFT = 'rgba(35, 28, 22, 0.55)';
 
 export interface HouseSpriteProps {
   houseId: number;
@@ -162,16 +206,15 @@ export const HouseSprite: React.FC<HouseSpriteProps> = ({
   const uid = rawId.replace(/:/g, '');
   const h = HOUSE_STYLES[Math.abs(houseId) % HOUSE_STYLES.length];
   const lit = !isDead && lightsOn;
-  const winFill = isDead ? '#0c0f15' : lit ? `url(#win-lit-${uid})` : `url(#win-day-${uid})`;
-  const isTurret = h.kind === 'turret';
+  const winFill = isDead ? '#12151b' : lit ? `url(#win-lit-${uid})` : `url(#win-day-${uid})`;
+  const isTower = h.kind === 'watchtower';
 
-  // Main front wall bounds + 3/4 isometric right side wall for real depth!
-  const wx0 = isTurret ? 14 : 18;
-  const wx1 = isTurret ? 84 : 96;
-  const sideX = isTurret ? 94 : 118;
+  const wx0 = isTower ? 14 : 18;
+  const wx1 = isTower ? 84 : 96;
+  const sideX = isTower ? 94 : 119;
   const wyTop = 58;
   const wyBot = 109;
-  const doorX = isTurret ? 40 : 48;
+  const doorX = isTower ? 40 : 48;
 
   return (
     <svg
@@ -181,118 +224,179 @@ export const HouseSprite: React.FC<HouseSpriteProps> = ({
       className={`overflow-visible ${className}`}
       style={{
         filter: isDead
-          ? 'saturate(0.24) brightness(0.6) contrast(1.06) drop-shadow(0 6px 6px rgba(0,0,0,0.6))'
-          : 'drop-shadow(0 6px 8px rgba(0,0,0,0.48))',
+          ? 'saturate(0.28) brightness(0.62) contrast(1.04) drop-shadow(0 6px 8px rgba(8,10,14,0.62))'
+          : 'drop-shadow(0 7px 10px rgba(8,10,14,0.5))',
       }}
       aria-label={h.nameRo}
     >
       <defs>
-        <linearGradient id={`wall-${uid}`} x1="0" y1="0" x2="0.8" y2="1">
+        <linearGradient id={`wall-${uid}`} x1="0" y1="0" x2="0.85" y2="1">
           <stop offset="0%" stopColor={h.wallLight} />
-          <stop offset="65%" stopColor={h.wall} />
+          <stop offset="56%" stopColor={h.wall} />
           <stop offset="100%" stopColor={h.wallShade} />
         </linearGradient>
-        <linearGradient id={`roof-${uid}`} x1="0" y1="0" x2="0.9" y2="1">
+        <linearGradient id={`side-${uid}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={h.wallShade} />
+          <stop offset="100%" stopColor="#2d2824" stopOpacity="0.92" />
+        </linearGradient>
+        <linearGradient id={`stone-${uid}`} x1="0" y1="0" x2="0.6" y2="1">
+          <stop offset="0%" stopColor={h.stoneBase} />
+          <stop offset="100%" stopColor={h.stoneShade} />
+        </linearGradient>
+        <linearGradient id={`roof-${uid}`} x1="0.08" y1="0" x2="0.9" y2="1">
           <stop offset="0%" stopColor={h.roofLight} />
-          <stop offset="55%" stopColor={h.roof} />
+          <stop offset="52%" stopColor={h.roof} />
           <stop offset="100%" stopColor={h.roofShade} />
         </linearGradient>
-        <radialGradient id={`win-lit-${uid}`} cx="50%" cy="62%" r="65%">
-          <stop offset="0%" stopColor="#fef08a" />
-          <stop offset="55%" stopColor="#fbbf24" />
-          <stop offset="100%" stopColor="#d97706" />
+        <linearGradient id={`roof-side-${uid}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={h.roof} />
+          <stop offset="45%" stopColor={h.roofShade} />
+          <stop offset="100%" stopColor="#12161c" />
+        </linearGradient>
+        <radialGradient id={`win-lit-${uid}`} cx="50%" cy="62%" r="68%">
+          <stop offset="0%" stopColor="#fff4c4" />
+          <stop offset="50%" stopColor="#f0b956" />
+          <stop offset="100%" stopColor="#a65c1b" />
         </radialGradient>
-        <linearGradient id={`win-day-${uid}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#64748b" />
-          <stop offset="55%" stopColor="#334155" />
-          <stop offset="100%" stopColor="#1e293b" />
+        <linearGradient id={`win-day-${uid}`} x1="0" y1="0" x2="0.8" y2="1">
+          <stop offset="0%" stopColor="#5b6b7d" />
+          <stop offset="55%" stopColor="#313d4a" />
+          <stop offset="100%" stopColor="#1b232c" />
         </linearGradient>
         <radialGradient id={`halo-${uid}`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.52" />
-          <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+          <stop offset="0%" stopColor="#f2b857" stopOpacity="0.48" />
+          <stop offset="55%" stopColor="#d9892b" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="#d9892b" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`gshadow-${uid}`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#090c0a" stopOpacity="0.58" />
+          <stop offset="72%" stopColor="#090c0a" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#090c0a" stopOpacity="0" />
         </radialGradient>
       </defs>
 
-      {/* Soft elliptical ambient occlusion ground shadow */}
-      <ellipse cx="69" cy="114" rx="56" ry="11.5" fill="rgba(0,0,0,0.48)" />
-      {/* Small grass tufts / stepping pebbles around foundation */}
-      <g fill={isDead ? '#2c3029' : '#2f4f24'} opacity="0.85">
-        <path d="M12 110 L15 104 L18 110 L21 106 L23 111 Z" />
-        <path d="M114 109 L117 103 L120 108 L124 104 L125 110 Z" />
-      </g>
+      {/* Soft painted ambient-occlusion ground shadow */}
+      <ellipse cx="69" cy="113" rx="60" ry="13.5" fill={`url(#gshadow-${uid})`} />
 
       {/* Warm candlelight ground spill when lit */}
-      {lit && <ellipse cx="60" cy="112" rx="44" ry="10" fill={`url(#halo-${uid})`} />}
+      {lit && <ellipse cx="60" cy="111" rx="46" ry="11" fill={`url(#halo-${uid})`} />}
 
-      {/* ── CHIMNEY + ANIMATED CURLING SMOKE ─────────────────────────────────── */}
-      {h.kind === 'brick' ? (
+      {/* Mossy foundation stones & soft alpine meadow grass tufts */}
+      <g opacity="0.88">
+        <ellipse cx="14" cy="110" rx="5.5" ry="3" fill={h.stoneShade} />
+        <ellipse cx="13" cy="109.2" rx="3.4" ry="1.6" fill={h.moss} opacity={isDead ? 0.25 : 0.75} />
+        <ellipse cx="121" cy="105.5" rx="5" ry="2.8" fill={h.stoneShade} />
+        <path
+          d="M9 111 Q12 104 15 110 Q18 105 21 111 Z"
+          fill={isDead ? '#343630' : '#3a4f34'}
+        />
+        <path
+          d="M112 109 Q116 102 119 108 Q123 103 126 109 Z"
+          fill={isDead ? '#343630' : '#374a31'}
+        />
+        {!isDead && (
+          <g opacity="0.85">
+            <circle cx="16" cy="108" r="1.15" fill="#f3ebd8" />
+            <circle cx="118" cy="106.5" r="1.05" fill="#e8cf8e" />
+          </g>
+        )}
+      </g>
+
+      {/* ── STONE CHIMNEY + SOFT CURLING HEARTH SMOKE ──────────────────────── */}
+      {h.kind === 'forge' ? (
         <g>
-          <rect x="83" y="16" width="12" height="30" rx="1" fill="#752f28" stroke={INK} strokeWidth="2.2" />
-          <rect x="97" y="19" width="10" height="27" rx="1" fill="#5e231e" stroke={INK} strokeWidth="2.2" />
-          <rect x="80" y="13" width="18" height="5" rx="1" fill="#d6cbb8" stroke={INK} strokeWidth="1.8" />
-          <rect x="95" y="16" width="14" height="4.5" rx="1" fill="#c2b59f" stroke={INK} strokeWidth="1.8" />
+          <rect x="81" y="15" width="13" height="31" rx="1" fill="#6b4036" stroke={LINE} strokeWidth="1.2" />
+          <rect x="97" y="19" width="10.5" height="27" rx="1" fill="#543129" stroke={LINE} strokeWidth="1.2" />
+          {/* Stone chimney caps */}
+          <rect x="78.5" y="12.5" width="18" height="4.2" rx="1" fill="#9c958a" stroke={LINE} strokeWidth="1.05" />
+          <rect x="94.5" y="16.5" width="15" height="3.8" rx="1" fill="#857e74" stroke={LINE} strokeWidth="1.05" />
+          {/* Subtle masonry lines */}
+          <path d="M82 23 H93 M82 31 H93 M98 27 H106" stroke={LINE_SOFT} strokeWidth="0.7" />
         </g>
       ) : (
         <g>
           <polygon
-            points="84,18 98,18 98,48 84,48"
-            fill={h.wallShade}
-            stroke={INK}
-            strokeWidth="2.2"
+            points="84,18 97.5,18 97.5,48 84,48"
+            fill={`url(#stone-${uid})`}
+            stroke={LINE}
+            strokeWidth="1.2"
           />
-          <polygon points="98,18 104,21 104,48 98,48" fill="#3a332d" stroke={INK} strokeWidth="2" />
-          <rect x="81" y="14" width="25" height="5.5" rx="1.2" fill={h.roofShade} stroke={INK} strokeWidth="2" />
+          <polygon points="97.5,18 103.5,21 103.5,48 97.5,48" fill={h.stoneShade} stroke={LINE} strokeWidth="1.1" />
+          <path d="M85 25 H97 M85 32 H97 M91 19 V25 M88 25 V32" stroke={LINE_SOFT} strokeWidth="0.65" />
+          <rect x="81.5" y="14.5" width="24" height="4.6" rx="1" fill={h.roofShade} stroke={LINE} strokeWidth="1.1" />
+          {h.snowDust && (
+            <path d="M83 15.2 Q92 13.8 101 15.3" stroke="#ece8df" strokeWidth="1.5" strokeLinecap="round" opacity="0.58" />
+          )}
         </g>
       )}
       {!isDead && (
         <g>
-          <circle cx="91" cy="11" r="5" fill="#e2e8f0" className="anim-tos-smoke" />
+          <circle cx="91" cy="11" r="4.6" fill="#d9e0e8" opacity="0.55" className="anim-tos-smoke" />
           <circle
             cx="96"
             cy="7"
-            r="4"
-            fill="#cbd5e1"
+            r="3.8"
+            fill="#c7d1dc"
+            opacity="0.45"
             className="anim-tos-smoke"
-            style={{ animationDelay: '1.1s' }}
+            style={{ animationDelay: '1.15s' }}
           />
           <circle
             cx="89"
             cy="8"
-            r="3.2"
-            fill="#f1f5f9"
+            r="3"
+            fill="#e8edf2"
+            opacity="0.45"
             className="anim-tos-smoke"
-            style={{ animationDelay: '2.2s' }}
+            style={{ animationDelay: '2.3s' }}
           />
         </g>
       )}
 
-      {/* ── MAIN 3/4 ISOMETRIC WALLS ─────────────────────────────────────────── */}
-      {/* Right angled shaded side wall */}
-      {!isTurret && (
+      {/* ── MAIN 3/4 ISOMETRIC WALLS ───────────────────────────────────────── */}
+      {!isTower && (
         <g>
           <polygon
-            points={`${wx1},${wyTop} ${sideX},${wyTop - 6} ${sideX},${wyBot - 7} ${wx1},${wyBot}`}
-            fill={h.wallShade}
-            stroke={INK}
-            strokeWidth="2.6"
+            points={`${wx1},${wyTop} ${sideX},${wyTop - 6.5} ${sideX},${wyBot - 7.5} ${wx1},${wyBot}`}
+            fill={`url(#side-${uid})`}
+            stroke={LINE}
+            strokeWidth="1.35"
             strokeLinejoin="round"
           />
-          {/* Small side window */}
-          <polygon
-            points="103,72 113,70 113,84 103,86"
-            fill={winFill}
-            stroke={INK}
-            strokeWidth="1.8"
-          />
-          {isDead && (
-            <line x1="102" y1="73" x2="114" y2="83" stroke="#5c4033" strokeWidth="2.5" />
+          {/* Subtle half-timber bracing on shaded side wall for chalet/inn */}
+          {(h.kind === 'chalet' || h.kind === 'inn') && (
+            <g stroke={h.trim} strokeWidth="2" opacity="0.72">
+              <line x1={wx1} y1="74" x2={sideX} y2="68" />
+              <line x1={wx1} y1="90" x2={sideX} y2="83.5" />
+              <line x1="108" y1={wyTop - 3} x2="108" y2={wyBot - 12} />
+            </g>
           )}
-          {/* Side foundation plinth */}
+          {/* Stone blocks on shaded side wall */}
+          {(h.kind === 'manor' || h.kind === 'chapel' || h.kind === 'guildhall') && (
+            <g stroke="rgba(18,20,24,0.35)" strokeWidth="0.7">
+              <line x1={wx1 + 1} y1="68" x2={sideX - 1} y2="62" />
+              <line x1={wx1 + 1} y1="79" x2={sideX - 1} y2="73" />
+              <line x1={wx1 + 1} y1="90" x2={sideX - 1} y2="84" />
+            </g>
+          )}
+          {/* Side arched/leaded window */}
           <polygon
-            points={`${wx1},${wyBot - 6} ${sideX},${wyBot - 13} ${sideX},${wyBot - 6} ${wx1},${wyBot + 1}`}
-            fill="#57534e"
-            stroke={INK}
-            strokeWidth="1.8"
+            points="103.5,72 113,70 113,83.5 103.5,85.5"
+            fill={winFill}
+            stroke={LINE}
+            strokeWidth="1.15"
+          />
+          {!isDead ? (
+            <line x1="108.2" y1="71" x2="108.2" y2="84.5" stroke={h.trim} strokeWidth="0.9" />
+          ) : (
+            <line x1="102.5" y1="73" x2="114" y2="82.5" stroke="#523b2c" strokeWidth="2.3" />
+          )}
+          {/* Side stone foundation */}
+          <polygon
+            points={`${wx1},${wyBot - 11} ${sideX},${wyBot - 18} ${sideX},${wyBot - 7} ${wx1},${wyBot + 1}`}
+            fill={h.stoneShade}
+            stroke={LINE}
+            strokeWidth="1.1"
           />
         </g>
       )}
@@ -304,42 +408,84 @@ export const HouseSprite: React.FC<HouseSpriteProps> = ({
         width={wx1 - wx0}
         height={wyBot - wyTop}
         fill={`url(#wall-${uid})`}
-        stroke={INK}
-        strokeWidth="2.7"
+        stroke={LINE}
+        strokeWidth="1.4"
       />
 
-      {/* Cobblestone foundation row */}
+      {/* Soft painterly warm plaster / stone light modulation */}
+      <rect
+        x={wx0 + 1}
+        y={wyTop + 1}
+        width={(wx1 - wx0) * 0.48}
+        height={wyBot - wyTop - 12}
+        fill="#fff7e2"
+        opacity="0.09"
+      />
+
+      {/* Heavy alpine river-stone foundation plinth */}
       <g>
-        <rect x={wx0 - 1} y={wyBot - 7} width={wx1 - wx0 + 2} height="8.5" rx="1" fill="#64605b" stroke={INK} strokeWidth="2" />
-        <line x1={wx0 + 13} y1={wyBot - 7} x2={wx0 + 13} y2={wyBot + 1} stroke="#36322d" strokeWidth="1.3" />
-        <line x1={wx0 + 27} y1={wyBot - 7} x2={wx0 + 27} y2={wyBot + 1} stroke="#36322d" strokeWidth="1.3" />
-        <line x1={wx0 + 51} y1={wyBot - 7} x2={wx0 + 51} y2={wyBot + 1} stroke="#36322d" strokeWidth="1.3" />
-        <line x1={wx0 + 66} y1={wyBot - 7} x2={wx0 + 66} y2={wyBot + 1} stroke="#36322d" strokeWidth="1.3" />
+        <rect
+          x={wx0 - 1}
+          y={wyBot - 11}
+          width={wx1 - wx0 + 2}
+          height="12.5"
+          rx="1"
+          fill={`url(#stone-${uid})`}
+          stroke={LINE}
+          strokeWidth="1.25"
+        />
+        {/* Staggered rubble-stone masonry lines */}
+        <g stroke="rgba(26,24,22,0.48)" strokeWidth="0.85">
+          <line x1={wx0} y1={wyBot - 5} x2={wx1} y2={wyBot - 5} />
+          <line x1={wx0 + 11} y1={wyBot - 11} x2={wx0 + 11} y2={wyBot - 5} />
+          <line x1={wx0 + 24} y1={wyBot - 11} x2={wx0 + 24} y2={wyBot - 5} />
+          <line x1={wx0 + 50} y1={wyBot - 11} x2={wx0 + 50} y2={wyBot - 5} />
+          <line x1={wx0 + 64} y1={wyBot - 11} x2={wx0 + 64} y2={wyBot - 5} />
+          <line x1={wx0 + 17} y1={wyBot - 5} x2={wx0 + 17} y2={wyBot + 1} />
+          <line x1={wx0 + 57} y1={wyBot - 5} x2={wx0 + 57} y2={wyBot + 1} />
+        </g>
+        {/* Subtle stone highlight chips */}
+        <g fill="#d8d4c8" opacity="0.22">
+          <rect x={wx0 + 2} y={wyBot - 9.8} width="7" height="3.2" rx="0.6" />
+          <rect x={wx0 + 52} y={wyBot - 9.8} width="9" height="3.2" rx="0.6" />
+          <rect x={wx0 + 19} y={wyBot - 3.8} width="8" height="3" rx="0.6" />
+        </g>
+        {/* Subtle creeping moss on foundation */}
+        {!isDead && (
+          <g fill={h.moss} opacity="0.72">
+            <path d={`M${wx0 - 0.5} ${wyBot - 2} Q${wx0 + 6} ${wyBot - 6} ${wx0 + 12} ${wyBot + 1} Z`} />
+            <path d={`M${wx1 - 12} ${wyBot + 1} Q${wx1 - 5} ${wyBot - 5} ${wx1 + 0.5} ${wyBot - 1} Z`} />
+          </g>
+        )}
       </g>
 
-      {/* Architectural wall textures per style */}
-      {h.kind === 'tudor' && (
+      {/* ── ARCHITECTURAL DETAILS PER ALPINE STYLE ─────────────────────────── */}
+      {h.kind === 'chalet' && (
         <g>
-          <g stroke={h.trim} strokeWidth="3.8">
-            <line x1={wx0} y1="74" x2={wx1} y2="74" />
-            <line x1="42" y1={wyTop} x2="42" y2={wyBot - 7} />
-            <line x1="72" y1={wyTop} x2="72" y2={wyBot - 7} />
-            <line x1={wx0 + 1} y1={wyTop + 2} x2="42" y2="74" strokeWidth="2.8" />
-            <line x1={wx1 - 1} y1={wyTop + 2} x2="72" y2="74" strokeWidth="2.8" />
+          {/* Classic European alpine half-timber walnut framing */}
+          <g stroke={h.trim} strokeWidth="3.2" strokeLinecap="square">
+            <line x1={wx0} y1="72" x2={wx1} y2="72" />
+            <line x1={wx0} y1="97" x2={wx1} y2="97" />
+            <line x1="42" y1={wyTop} x2="42" y2={wyBot - 11} />
+            <line x1="72" y1={wyTop} x2="72" y2={wyBot - 11} />
+            <line x1={wx0 + 1} y1={wyTop + 1} x2="41" y2="72" strokeWidth="2.3" />
+            <line x1={wx1 - 1} y1={wyTop + 1} x2="73" y2="72" strokeWidth="2.3" />
           </g>
-          {/* Lush climbing ivy on left corner */}
-          <g fill={isDead ? '#3d3a30' : '#2e6e35'} stroke={INK} strokeWidth="1">
-            <circle cx="21" cy="68" r="4.5" />
-            <circle cx="25" cy="75" r="3.8" />
-            <circle cx="20" cy="83" r="4.2" />
-            <circle cx="24" cy="91" r="3.5" />
-            <circle cx="20" cy="98" r="4" />
+          {/* Soft wood highlight along horizontal beam */}
+          <line x1={wx0 + 1} y1="70.8" x2={wx1 - 1} y2="70.8" stroke={h.trimLight} strokeWidth="0.8" opacity="0.65" />
+          {/* Soft painted alpine ivy climbing left corner */}
+          <g fill={isDead ? '#3d3c34' : h.moss} opacity="0.92">
+            <circle cx="21" cy="68" r="4" />
+            <circle cx="24.5" cy="74.5" r="3.4" />
+            <circle cx="20.5" cy="82" r="3.8" />
+            <circle cx="23.5" cy="89.5" r="3.1" />
+            <circle cx="20" cy="96" r="3.5" />
           </g>
           {!isDead && (
-            <g fill="#facc15">
-              <circle cx="22" cy="70" r="1.4" />
-              <circle cx="21" cy="84" r="1.3" />
-              <circle cx="23" cy="93" r="1.4" />
+            <g fill="#73875c" opacity="0.7">
+              <circle cx="20" cy="67" r="1.8" />
+              <circle cx="20" cy="81" r="1.6" />
+              <circle cx="22.5" cy="89" r="1.4" />
             </g>
           )}
         </g>
@@ -347,324 +493,520 @@ export const HouseSprite: React.FC<HouseSpriteProps> = ({
 
       {h.kind === 'manor' && (
         <g>
-          {/* Corner stone quoins */}
-          {[61, 71, 81, 91].map((qy) => (
-            <g key={qy} fill="#cbd5e1" opacity="0.55" stroke="#475569" strokeWidth="0.9">
-              <rect x={wx0 + 1} y={qy} width="8" height="6" rx="0.5" />
-              <rect x={wx1 - 9} y={qy} width="8" height="6" rx="0.5" />
+          {/* Ashlar masonry joints */}
+          <g stroke="rgba(26,32,40,0.28)" strokeWidth="0.75">
+            <line x1={wx0 + 1} y1="68" x2={wx1 - 1} y2="68" />
+            <line x1={wx0 + 1} y1="79" x2={wx1 - 1} y2="79" />
+            <line x1={wx0 + 1} y1="90" x2={wx1 - 1} y2="90" />
+          </g>
+          {/* Dressed limestone corner quoins */}
+          {[60, 70, 80, 90].map((qy, qi) => (
+            <g key={qy} fill="#c4c8cc" opacity="0.52" stroke="#454d56" strokeWidth="0.65">
+              <rect x={wx0 + 0.8} y={qy} width={qi % 2 === 0 ? 8.5 : 6} height="6.2" rx="0.4" />
+              <rect
+                x={wx1 - (qi % 2 === 0 ? 9.3 : 6.8)}
+                y={qy}
+                width={qi % 2 === 0 ? 8.5 : 6}
+                height="6.2"
+                rx="0.4"
+              />
             </g>
           ))}
-          {/* Wrought-iron balcony above door */}
-          <rect x="42" y="65" width="30" height="3" fill="#1e293b" />
-          <path d="M44 59 L44 66 M49 59 L49 66 M57 59 L57 66 M65 59 L65 66 M70 59 L70 66 M42 59 L72 59" stroke="#0f172a" strokeWidth="1.6" />
+          {/* Forged iron Juliet balcony */}
+          <rect x="42" y="66" width="30" height="2.8" fill="#232a32" />
+          <path
+            d="M44 59 V66 M49 59 V66 M57 59 V66 M65 59 V66 M70 59 V66 M42 59 H72"
+            stroke="#1b2026"
+            strokeWidth="1.25"
+          />
+          <circle cx="57" cy="62.5" r="2.2" fill="none" stroke="#c9a35b" strokeWidth="0.7" opacity="0.7" />
         </g>
       )}
 
-      {h.kind === 'brick' && (
-        <g fill="#7d2c24" opacity="0.55">
-          <rect x="22" y="66" width="9" height="4" />
-          <rect x="34" y="69" width="8" height="4" />
-          <rect x="76" y="66" width="10" height="4" />
-          <rect x="23" y="94" width="10" height="4" />
-          <rect x="78" y="94" width="10" height="4" />
-          <rect x="83" y="72" width="9" height="4" />
-        </g>
-      )}
-
-      {h.kind === 'colonial' && (
-        <g stroke="#2a3747" strokeWidth="1.2" opacity="0.5">
-          {[65, 72, 79, 86, 93, 100].map((sy) => (
-            <line key={sy} x1={wx0 + 1} y1={sy} x2={wx1 - 1} y2={sy} />
-          ))}
+      {h.kind === 'chapel' && (
+        <g>
+          {/* Weathered stone buttresses on outer corners */}
+          <polygon points="15,109 21,109 21,62 17,67" fill={h.stoneBase} stroke={LINE} strokeWidth="1" />
+          <polygon points="93,109 99,109 97,67 93,62" fill={h.stoneShade} stroke={LINE} strokeWidth="1" />
+          {/* Soft stone courses */}
+          <g stroke="rgba(30,28,26,0.28)" strokeWidth="0.7">
+            <line x1={wx0 + 3} y1="69" x2={wx1 - 3} y2="69" />
+            <line x1={wx0 + 3} y1="81" x2={wx1 - 3} y2="81" />
+            <line x1={wx0 + 3} y1="92" x2={wx1 - 3} y2="92" />
+          </g>
+          {/* Delicate antique limestone molding under eave */}
+          <rect x={wx0} y={wyTop} width={wx1 - wx0} height="3" fill="#b8b2a6" opacity="0.55" />
         </g>
       )}
 
       {h.kind === 'inn' && (
         <g>
-          {/* Wooden beams */}
-          <line x1={wx0} y1="70" x2={wx1} y2="70" stroke={h.trim} strokeWidth="3.4" />
-          {/* Oak barrel leaning by right corner */}
-          <g transform="translate(88, 92)">
-            <ellipse cx="7" cy="9" rx="7" ry="9" fill="#7c4a21" stroke={INK} strokeWidth="1.8" />
-            <line x1="1" y1="6" x2="13" y2="6" stroke="#292524" strokeWidth="2" />
-            <line x1="1" y1="12" x2="13" y2="12" stroke="#292524" strokeWidth="2" />
+          {/* Half-timber beams */}
+          <g stroke={h.trim} strokeWidth="3">
+            <line x1={wx0} y1="70" x2={wx1} y2="70" />
+            <line x1="43" y1={wyTop} x2="43" y2={wyBot - 11} strokeWidth="2.3" />
+            <line x1="72" y1={wyTop} x2="72" y2={wyBot - 11} strokeWidth="2.3" />
           </g>
-          {/* Hanging painted tavern sign */}
-          <g transform="translate(4, 66)">
-            <line x1="2" y1="2" x2="15" y2="2" stroke="#1c1917" strokeWidth="2.4" />
-            <line x1="14" y1="2" x2="8" y2="8" stroke="#1c1917" strokeWidth="1.5" />
-            <rect x="2" y="6" width="12" height="10" rx="1.5" fill="#451a03" stroke="#eab308" strokeWidth="1.5" />
-            <circle cx="8" cy="11" r="2.6" fill="#fde047" />
+          {/* Aged oak ale barrels by corner */}
+          <g transform="translate(86, 92)">
+            <ellipse cx="7" cy="9" rx="6.8" ry="8.8" fill="#6b4426" stroke={LINE} strokeWidth="1.1" />
+            <ellipse cx="5.4" cy="8.5" rx="3" ry="7" fill="#855732" opacity="0.45" />
+            <line x1="1" y1="6" x2="13" y2="6" stroke="#2c2926" strokeWidth="1.5" />
+            <line x1="1" y1="12" x2="13" y2="12" stroke="#2c2926" strokeWidth="1.5" />
+          </g>
+          {/* Wrought-iron hanging tavern sign (brass stag/star crest) */}
+          <g transform="translate(3, 64)">
+            <line x1="2" y1="2" x2="16" y2="2" stroke="#26221e" strokeWidth="1.8" />
+            <path d="M15 2 Q10 4 9 7" fill="none" stroke="#26221e" strokeWidth="1.1" />
+            <rect x="2.5" y="6" width="12" height="10.5" rx="1.5" fill="#3a2315" stroke="#c9a35b" strokeWidth="1.1" />
+            <path d="M8.5 8.5 L9.4 10.8 L11.5 11.2 L9.4 11.9 L8.5 14 L7.6 11.9 L5.5 11.2 L7.6 10.8 Z" fill="#ebd29b" />
           </g>
         </g>
       )}
 
-      {h.kind === 'barn' && (
+      {h.kind === 'forge' && (
         <g>
-          {/* Vertical timber planks */}
-          <g stroke="#6e4d20" strokeWidth="1.3" opacity="0.5">
-            {[28, 38, 76, 86].map((bx) => (
-              <line key={bx} x1={bx} y1={wyTop} x2={bx} y2={wyBot - 7} />
+          {/* Subtle aged brick patches */}
+          <g fill="#5e2f26" opacity="0.48">
+            <rect x="21" y="65" width="9" height="3.5" rx="0.3" />
+            <rect x="33" y="68" width="7.5" height="3.5" rx="0.3" />
+            <rect x="76" y="65" width="9.5" height="3.5" rx="0.3" />
+            <rect x="22" y="92" width="9.5" height="3.5" rx="0.3" />
+            <rect x="78" y="92" width="9" height="3.5" rx="0.3" />
+            <rect x="82" y="72" width="8.5" height="3.5" rx="0.3" />
+          </g>
+          {/* Forged iron anvil on oak stump by right corner */}
+          <g transform="translate(101, 95)">
+            <rect x="3" y="7" width="8" height="8" rx="1" fill="#523723" stroke={LINE} strokeWidth="0.9" />
+            <path d="M0 5 H14 L12 8 H3 Z" fill="#464b52" stroke={LINE} strokeWidth="0.9" />
+            <path d="M-2 4.5 L2 4.5 L2 6.5 Z" fill="#636970" />
+          </g>
+        </g>
+      )}
+
+      {h.kind === 'guildhall' && (
+        <g>
+          {/* Subtle dressed stone paneling */}
+          <g stroke="rgba(26,34,42,0.28)" strokeWidth="0.8">
+            <line x1={wx0 + 1} y1="69" x2={wx1 - 1} y2="69" />
+            <line x1={wx0 + 1} y1="81" x2={wx1 - 1} y2="81" />
+            <line x1={wx0 + 1} y1="93" x2={wx1 - 1} y2="93" />
+          </g>
+          {/* Pale carved limestone stringcourse */}
+          <rect x={wx0} y="66" width={wx1 - wx0} height="2.6" fill={h.trim} opacity="0.65" />
+          {/* Tiny antique brass crest plaque over portico */}
+          <polygon points="57,60 61,63 57,66 53,63" fill="#c9a35b" opacity="0.85" />
+        </g>
+      )}
+
+      {h.kind === 'lodge' && (
+        <g>
+          {/* Horizontal stacked alpine larch logs with rounded notches */}
+          <g stroke="#3d2715" strokeWidth="0.95" opacity="0.58">
+            {[63, 69, 75, 81, 87, 93].map((ly) => (
+              <line key={ly} x1={wx0 - 1} y1={ly} x2={wx1 + 1} y2={ly} />
             ))}
           </g>
-          {/* Wooden wagon wheel resting on left */}
-          <g transform="translate(15, 97)">
-            <circle cx="0" cy="0" r="9.5" fill="none" stroke="#4a2c16" strokeWidth="2.8" />
-            <circle cx="0" cy="0" r="2.2" fill="#292524" />
-            <line x1="-9" y1="0" x2="9" y2="0" stroke="#4a2c16" strokeWidth="1.4" />
-            <line x1="0" y1="-9" x2="0" y2="9" stroke="#4a2c16" strokeWidth="1.4" />
-            <line x1="-6" y1="-6" x2="6" y2="6" stroke="#4a2c16" strokeWidth="1.2" />
-            <line x1="6" y1="-6" x2="-6" y2="6" stroke="#4a2c16" strokeWidth="1.2" />
+          <g fill={h.wallLight} opacity="0.24">
+            {[60.5, 66.5, 72.5, 78.5, 84.5, 90.5].map((ly) => (
+              <rect key={ly} x={wx0 + 1} y={ly} width={wx1 - wx0 - 2} height="2" />
+            ))}
           </g>
-          {/* Stacked firewood by side wall */}
-          <g transform="translate(103, 94)" fill="#7c4a21" stroke={INK} strokeWidth="1.2">
-            <circle cx="3" cy="6" r="3" />
-            <circle cx="9" cy="6" r="3" />
-            <circle cx="15" cy="6" r="3" />
-            <circle cx="6" cy="1.5" r="3" />
-            <circle cx="12" cy="1.5" r="3" />
+          {/* Protruding log corner ends */}
+          {[61, 67, 73, 79, 85, 91].map((ly) => (
+            <circle key={ly} cx={wx0 - 0.5} cy={ly} r="2.2" fill="#6b492c" stroke={LINE} strokeWidth="0.7" />
+          ))}
+          {/* Aged wooden wagon wheel resting left */}
+          <g transform="translate(15.5, 99)">
+            <circle cx="0" cy="0" r="8.5" fill="none" stroke="#4a311d" strokeWidth="2.4" />
+            <circle cx="0" cy="0" r="8.5" fill="none" stroke="#755236" strokeWidth="0.7" opacity="0.5" />
+            <circle cx="0" cy="0" r="1.9" fill="#2e241c" />
+            <g stroke="#4a311d" strokeWidth="1.1">
+              <line x1="-8" y1="0" x2="8" y2="0" />
+              <line x1="0" y1="-8" x2="0" y2="8" />
+              <line x1="-5.5" y1="-5.5" x2="5.5" y2="5.5" />
+              <line x1="5.5" y1="-5.5" x2="-5.5" y2="5.5" />
+            </g>
+          </g>
+          {/* Winter firewood stack */}
+          <g transform="translate(102, 95)" fill="#7d5836" stroke={LINE} strokeWidth="0.8">
+            <circle cx="3" cy="6" r="2.8" />
+            <circle cx="8.6" cy="6" r="2.8" />
+            <circle cx="14.2" cy="6" r="2.8" />
+            <circle cx="5.8" cy="1.8" r="2.8" />
+            <circle cx="11.4" cy="1.8" r="2.8" />
           </g>
         </g>
       )}
 
-      {/* Soft diagonal shadow under overhanging roof eave */}
+      {/* Deep natural shadow cast under roof overhang */}
       <polygon
-        points={`${wx0},${wyTop} ${wx1},${wyTop} ${wx1},${wyTop + 9} ${wx0},${wyTop + 6}`}
-        fill="rgba(0,0,0,0.32)"
+        points={`${wx0},${wyTop} ${wx1},${wyTop} ${wx1},${wyTop + 9.5} ${wx0},${wyTop + 6.5}`}
+        fill="rgba(12, 10, 9, 0.36)"
       />
 
-      {/* ── ROUND OBSERVATORY TURRET (house style 5) ─────────────────────────── */}
-      {isTurret && (
+      {/* ── ROUND ALPINE WATCHTOWER (style 5 — matches home-alpine.jpg!) ──── */}
+      {isTower && (
         <g>
           <path
-            d="M84 48 L119 48 L119 106 Q101.5 113 84 106 Z"
+            d="M84 46 L119 46 L119 106 Q101.5 113 84 106 Z"
             fill={`url(#wall-${uid})`}
-            stroke={INK}
-            strokeWidth="2.6"
+            stroke={LINE}
+            strokeWidth="1.4"
           />
-          {/* Rounded shade */}
-          <path d="M104 48 L119 48 L119 106 Q111 110 104 109 Z" fill={h.wallShade} opacity="0.55" />
-          {/* Stone turret base */}
-          <path d="M84 99 Q101.5 105 119 99 L119 106 Q101.5 113 84 106 Z" fill="#64605b" stroke={INK} strokeWidth="1.8" />
-          {/* Tall arched turret window */}
+          {/* Cylindrical oil-like shadow wrap */}
+          <path d="M103 46 L119 46 L119 106 Q111 110 103 109 Z" fill={h.wallShade} opacity="0.62" />
+          <path d="M85 46 L94 46 L94 107 Q89 107 85 106 Z" fill="#fff7e2" opacity="0.14" />
+          {/* Masonry blocks on tower */}
+          <g stroke="rgba(28,26,24,0.34)" strokeWidth="0.7" fill="none">
+            <path d="M85 57 Q101.5 60 118 57" />
+            <path d="M85 69 Q101.5 72 118 69" />
+            <path d="M85 82 Q101.5 85 118 82" />
+            <path d="M85 93 Q101.5 96 118 93" />
+          </g>
+          {/* Corbelled stone ring beneath eaves */}
+          <path d="M82 47 Q101.5 52 121 47 L119 52 Q101.5 56 84 52 Z" fill={h.stoneBase} stroke={LINE} strokeWidth="0.9" />
+          {/* Heavy stone base */}
+          <path d="M84 97 Q101.5 103 119 97 L119 106 Q101.5 113 84 106 Z" fill={`url(#stone-${uid})`} stroke={LINE} strokeWidth="1.2" />
+          {/* Narrow arched tower window */}
           <path
-            d="M96 84 L96 66 Q101.5 58 107 66 L107 84 Z"
+            d="M96.5 84 L96.5 66 Q101.5 59 106.5 66 L106.5 84 Z"
             fill={winFill}
-            stroke={INK}
-            strokeWidth="2"
+            stroke={LINE}
+            strokeWidth="1.2"
           />
+          {lit && <circle cx="101.5" cy="73" r="14" fill={`url(#halo-${uid})`} />}
           {!isDead && (
-            <line x1="101.5" y1="62" x2="101.5" y2="84" stroke={h.trim} strokeWidth="1.3" />
+            <line x1="101.5" y1="62" x2="101.5" y2="84" stroke={h.trim} strokeWidth="1" />
           )}
-          {/* Conical shingled turret roof */}
+          {/* Steep conical slate roof */}
           <path
-            d="M78 51 L101.5 9 L126 51 Q101.5 56 78 51 Z"
+            d="M77 50 L101.5 7 L126 50 Q101.5 56 77 50 Z"
             fill={`url(#roof-${uid})`}
-            stroke={INK}
-            strokeWidth="2.6"
+            stroke={LINE}
+            strokeWidth="1.45"
             strokeLinejoin="round"
           />
-          <path d="M88 36 Q101.5 40 116 36 M83 45 Q101.5 49 121 45" fill="none" stroke={h.roofShade} strokeWidth="1.6" opacity="0.7" />
-          {/* Fluttering golden pennant flag */}
-          <line x1="101.5" y1="9" x2="101.5" y2="0" stroke={INK} strokeWidth="2" />
-          <polygon points="101.5,1 117,4.5 101.5,8" fill={isDead ? '#475569' : '#dc2626'} stroke={INK} strokeWidth="1.3" />
+          <path d="M101.5 7 L126 50 Q114 53 103 52 Z" fill="#0f1720" opacity="0.34" />
+          <path
+            d="M89 34 Q101.5 38 115 34 M83 43 Q101.5 47 121 43"
+            fill="none"
+            stroke={h.roofShade}
+            strokeWidth="1.15"
+            opacity="0.7"
+          />
+          {h.snowDust && (
+            <path d="M84 41 L97 16 L101 12" fill="none" stroke="#ece8df" strokeWidth="1.6" strokeLinecap="round" opacity="0.45" />
+          )}
+          {/* Antique brass finial & muted crimson-gold alpine pennant */}
+          <line x1="101.5" y1="7" x2="101.5" y2="-2" stroke="#c9a35b" strokeWidth="1.5" />
+          <polygon
+            points="101.5,-1 116.5,2.5 113,4.2 116.5,6 101.5,7"
+            fill={isDead ? '#4f555c' : '#7d242a'}
+            stroke={LINE}
+            strokeWidth="0.9"
+          />
+          {!isDead && <line x1="102.5" y1="3" x2="112" y2="3.3" stroke="#e2c382" strokeWidth="0.9" />}
         </g>
       )}
 
-      {/* ── LAYERED SHINGLED 3/4 ISOMETRIC ROOF ──────────────────────────────── */}
-      {h.kind === 'gothic' ? (
+      {/* ── LAYERED ALPINE SLATE / SHINGLE 3/4 ROOFS ───────────────────────── */}
+      {h.kind === 'chapel' ? (
         <g>
-          {/* Right sloped back roof */}
-          <polygon points="57,6 125,52 96,60 57,6" fill={h.roofShade} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
-          {/* Steep front gothic gable */}
-          <polygon points="9,61 57,5 104,61" fill={`url(#roof-${uid})`} stroke={INK} strokeWidth="2.8" strokeLinejoin="round" />
-          {/* Inner dark wood gable */}
-          <polygon points="21,59 57,17 92,59" fill="#3a334a" stroke={INK} strokeWidth="2" />
-          {/* Iron spire finial */}
-          <line x1="57" y1="5" x2="57" y2="-4" stroke={INK} strokeWidth="2.4" />
-          <circle cx="57" cy="-1" r="2.4" fill="#d4af37" />
-          {/* Glowing stained-glass rose window */}
-          <circle cx="57" cy="40" r="9.5" fill={isDead ? '#0c0f15' : lit ? '#c084fc' : '#4c1d95'} stroke={INK} strokeWidth="2.2" />
-          <circle cx="57" cy="40" r="4.5" fill={isDead ? '#1e293b' : '#fde047'} opacity={lit ? 0.9 : 0.45} />
-          <path d="M57 30.5 L57 49.5 M47.5 40 L66.5 40" stroke={INK} strokeWidth="1.4" />
-        </g>
-      ) : h.kind === 'barn' ? (
-        <g>
-          <polygon points="57,16 108,22 125,53 96,60" fill={h.roofShade} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
-          <path
-            d="M8 61 L22 33 L57 15 L91 33 L104 61 Z"
-            fill={`url(#roof-${uid})`}
-            stroke={INK}
-            strokeWidth="2.8"
+          <polygon
+            points="57,4 125,52 96,60 57,4"
+            fill={`url(#roof-side-${uid})`}
+            stroke={LINE}
+            strokeWidth="1.4"
             strokeLinejoin="round"
           />
-          {/* Shingle course lines */}
-          <path d="M16 48 L97 48 M25 36 L88 36" stroke={h.roofShade} strokeWidth="1.5" opacity="0.65" />
-          {/* Hayloft beam & pulley */}
-          <rect x="49" y="25" width="16" height="4" fill="#3a2112" stroke={INK} strokeWidth="1.3" />
-          <circle cx="57" cy="39" r="7.5" fill={winFill} stroke={INK} strokeWidth="2.1" />
-          <path d="M57 31.5 L57 46.5 M49.5 39 L64.5 39" stroke={h.trim} strokeWidth="1.4" />
+          {/* Steep alpine chapel gable */}
+          <polygon
+            points="8,61 57,3 105,61"
+            fill={`url(#roof-${uid})`}
+            stroke={LINE}
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          {/* Stone inner gable wall */}
+          <polygon points="21,59 57,16 92,59" fill="#7c7770" stroke={LINE} strokeWidth="1.15" />
+          <polygon points="57,16 92,59 57,59" fill="#4f4b47" opacity="0.35" />
+          {/* Bronze finial cross */}
+          <line x1="57" y1="3" x2="57" y2="-7" stroke="#c9a35b" strokeWidth="1.8" />
+          <line x1="53.5" y1="-3.5" x2="60.5" y2="-3.5" stroke="#c9a35b" strokeWidth="1.5" />
+          {/* Illuminated antique stained-glass rose window */}
+          <circle
+            cx="57"
+            cy="40"
+            r="9.2"
+            fill={isDead ? '#14161c' : lit ? '#b789d6' : '#4a3d63'}
+            stroke="#3a3532"
+            strokeWidth="2"
+          />
+          <circle cx="57" cy="40" r="4.4" fill={isDead ? '#242933' : '#f2cf7e'} opacity={lit ? 0.92 : 0.42} />
+          <path
+            d="M57 31 V49 M48 40 H66 M50.5 33.5 L63.5 46.5 M63.5 33.5 L50.5 46.5"
+            stroke="#2a2524"
+            strokeWidth="0.95"
+          />
+          {h.snowDust && (
+            <path d="M13 56 L55 6" stroke="#ece8df" strokeWidth="1.7" strokeLinecap="round" opacity="0.45" />
+          )}
+        </g>
+      ) : h.kind === 'lodge' ? (
+        <g>
+          <polygon
+            points="57,16 108,21 126,53 96,60"
+            fill={`url(#roof-side-${uid})`}
+            stroke={LINE}
+            strokeWidth="1.4"
+            strokeLinejoin="round"
+          />
+          {/* Traditional pitched mountain log-chalet roof */}
+          <path
+            d="M7 61 L22 33 L57 15 L91 33 L105 61 Z"
+            fill={`url(#roof-${uid})`}
+            stroke={LINE}
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          {/* Shingle slats + authentic alpine weighting stones on roof! */}
+          <path d="M15 48 H98 M25 36 H89" stroke={h.roofShade} strokeWidth="1.3" opacity="0.7" />
+          <g fill="#8c8982" stroke={LINE_SOFT} strokeWidth="0.6">
+            <ellipse cx="30" cy="46.5" rx="2.6" ry="1.4" />
+            <ellipse cx="42" cy="46.5" rx="2.2" ry="1.3" />
+            <ellipse cx="73" cy="46.5" rx="2.5" ry="1.4" />
+            <ellipse cx="83" cy="34.8" rx="2.1" ry="1.2" />
+          </g>
+          {h.snowDust && (
+            <path d="M24 33 L57 16 L80 28" fill="none" stroke="#eeeae1" strokeWidth="1.7" strokeLinecap="round" opacity="0.48" />
+          )}
+          {/* Round loft window & ridge beam */}
+          <rect x="49" y="25" width="16" height="3.2" fill="#362214" stroke={LINE} strokeWidth="0.85" />
+          <circle cx="57" cy="40" r="7.2" fill={winFill} stroke={h.trim} strokeWidth="1.8" />
+          <path d="M57 32.8 V47.2 M49.8 40 H64.2" stroke={h.trim} strokeWidth="1.1" />
         </g>
       ) : (
         <g>
-          {/* Right sloped hip/side roof plane */}
-          {!isTurret && (
+          {/* Shaded right hip/side roof plane */}
+          {!isTower && (
             <polygon
-              points="57,18 106,18 126,53 96,61"
-              fill={h.roofShade}
-              stroke={INK}
-              strokeWidth="2.6"
+              points="57,17 107,17 127,53 96,61"
+              fill={`url(#roof-side-${uid})`}
+              stroke={LINE}
+              strokeWidth="1.4"
               strokeLinejoin="round"
             />
           )}
-          {/* Shingle arcs on right roof */}
-          {!isTurret && (
-            <g stroke={h.roof} strokeWidth="1.3" opacity="0.48">
-              <line x1="74" y1="31" x2="113" y2="31" strokeDasharray="5 3" />
-              <line x1="84" y1="43" x2="120" y2="43" strokeDasharray="5 3" />
+          {!isTower && (
+            <g stroke={h.roofLight} strokeWidth="0.9" opacity="0.28">
+              <line x1="72" y1="28" x2="112" y2="28" strokeDasharray="5 3" />
+              <line x1="80" y1="39" x2="118" y2="39" strokeDasharray="6 3" />
+              <line x1="88" y1="50" x2="123" y2="50" strokeDasharray="5 4" />
             </g>
           )}
-          {/* Front gable / pitched roof */}
+          {/* Front gable / pitched slate roof */}
           <polygon
-            points={isTurret ? '6,61 49,18 90,61' : '9,61 57,17 104,61'}
+            points={isTower ? '6,61 49,18 90,61' : '8,61 57,16 105,61'}
             fill={`url(#roof-${uid})`}
-            stroke={INK}
-            strokeWidth="2.8"
+            stroke={LINE}
+            strokeWidth="1.5"
             strokeLinejoin="round"
           />
-          {/* Layered shingle tile rows */}
-          <g
-            stroke={h.roofShade}
-            strokeWidth="1.6"
-            fill="none"
-            opacity="0.6"
-            strokeLinecap="round"
-          >
+          {/* Subtle oil-painted slate shingle texture rows */}
+          <g stroke={h.roofShade} strokeWidth="1.2" fill="none" opacity="0.62" strokeLinecap="round">
             <path
               d={
-                isTurret
-                  ? 'M31 38 Q37 42 43 38 Q49 42 55 38 Q61 42 67 38'
-                  : 'M34 38 Q41 42 48 38 Q56 42 64 38 Q71 42 79 38'
+                isTower
+                  ? 'M31 37 Q37 40.5 43 37 Q49 40.5 55 37 Q61 40.5 67 37'
+                  : 'M34 37 Q41 40.5 48 37 Q56 40.5 64 37 Q71 40.5 79 37'
               }
             />
             <path
               d={
-                isTurret
-                  ? 'M20 50 Q27 54 34 50 Q41 54 48 50 Q56 54 63 50 Q70 54 78 50'
-                  : 'M21 50 Q29 54 37 50 Q46 54 55 50 Q64 54 73 50 Q82 54 91 50'
+                isTower
+                  ? 'M20 49 Q27 52.5 34 49 Q41 52.5 48 49 Q56 52.5 63 49 Q70 52.5 78 49'
+                  : 'M20 49 Q28 52.5 36 49 Q45 52.5 54 49 Q63 52.5 72 49 Q81 52.5 92 49'
               }
             />
           </g>
-          {/* Decorative ridge trim */}
+          {/* Moss patches on aged shingles */}
+          {!isDead && (
+            <g fill={h.moss} opacity="0.48">
+              <ellipse cx={isTower ? 31 : 33} cy="52" rx="6" ry="2.2" />
+              <ellipse cx={isTower ? 66 : 75} cy="44" rx="4.5" ry="1.8" />
+            </g>
+          )}
+          {/* Sunlit ridge rim / gentle mountain frost dusting */}
           <path
-            d={isTurret ? 'M6 61 L49 18 L90 61' : 'M9 61 L57 17 L104 61'}
+            d={isTower ? 'M10 57 L49 18.5' : 'M12 57 L57 16.8'}
             fill="none"
-            stroke={h.roofLight}
-            strokeWidth="2"
-            opacity="0.55"
+            stroke={h.snowDust ? '#ede9e0' : h.roofLight}
+            strokeWidth={h.snowDust ? 1.9 : 1.5}
+            opacity={h.snowDust ? 0.56 : 0.65}
+            strokeLinecap="round"
           />
-          {/* Attic round/dormer window for Manor / Brick / Colonial */}
-          {(h.kind === 'manor' || h.kind === 'colonial' || h.kind === 'tudor') && (
+          {!isTower && h.snowDust && (
+            <line x1="58" y1="17" x2="104" y2="17" stroke="#ede9e0" strokeWidth="1.6" strokeLinecap="round" opacity="0.45" />
+          )}
+          {/* Carved alpine timber bargeboard overhang */}
+          {(h.kind === 'chalet' || h.kind === 'inn') && (
+            <path
+              d="M8 61 L57 16 L105 61"
+              fill="none"
+              stroke={h.trim}
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+          )}
+          {/* Attic round/arched dormer window */}
+          {(h.kind === 'manor' || h.kind === 'guildhall' || h.kind === 'chalet') && (
             <g>
-              <circle cx="57" cy="40" r="7.5" fill={winFill} stroke={h.trim} strokeWidth="2.5" />
-              <circle cx="57" cy="40" r="8.2" fill="none" stroke={INK} strokeWidth="1.2" />
-              <path d="M57 32.5 L57 47.5 M49.5 40 L64.5 40" stroke={h.trim} strokeWidth="1.3" />
+              <circle cx="57" cy="40" r="7.2" fill={winFill} stroke={h.trim} strokeWidth="2.1" />
+              <circle cx="57" cy="40" r="7.8" fill="none" stroke={LINE_SOFT} strokeWidth="0.9" />
+              <path d="M57 32.8 V47.2 M49.8 40 H64.2" stroke={h.trim} strokeWidth="1.1" />
             </g>
           )}
         </g>
       )}
 
-      {/* ── FRONT WINDOWS WITH SHUTTERS & FLOWER BOXES ───────────────────────── */}
-      {[isTurret ? 21 : 25, isTurret ? 64 : 74].map((x, idx) => (
+      {/* ── LEADED FRONT WINDOWS, SHUTTERS & MUTED ALPINE FLOWERBOXES ──────── */}
+      {[isTower ? 21 : 24.5, isTower ? 63.5 : 74].map((x, idx) => (
         <g key={idx}>
-          {/* Ambient glow halo */}
-          {lit && <circle cx={x + 8} cy="84" r="18" fill={`url(#halo-${uid})`} />}
-          {/* Shutters */}
-          <rect x={x - 3.8} y="75" width="3.8" height="17" rx="0.8" fill={h.shutter} stroke={INK} strokeWidth="1.2" />
-          <rect x={x + 15.5} y="75" width="3.8" height="17" rx="0.8" fill={h.shutter} stroke={INK} strokeWidth="1.2" />
-          {/* White stone keystone arch for brick house */}
-          {h.kind === 'brick' && (
-            <path d={`M${x - 1} 75 Q${x + 8} 69 ${x + 17} 75 Z`} fill="#ebe1cf" stroke={INK} strokeWidth="1.3" />
+          {lit && <circle cx={x + 8} cy="83" r="19" fill={`url(#halo-${uid})`} />}
+          {/* Timber shutters */}
+          <rect
+            x={x - 3.6}
+            y="75"
+            width="3.6"
+            height="16.5"
+            rx="0.6"
+            fill={h.shutter}
+            stroke={LINE}
+            strokeWidth="0.9"
+          />
+          <rect
+            x={x + 15.5}
+            y="75"
+            width="3.6"
+            height="16.5"
+            rx="0.6"
+            fill={h.shutter}
+            stroke={LINE}
+            strokeWidth="0.9"
+          />
+          {/* Carved stone keystone arch for forge & guildhall */}
+          {(h.kind === 'forge' || h.kind === 'guildhall') && (
+            <path
+              d={`M${x - 1} 75 Q${x + 7.8} 69.5 ${x + 16.5} 75 Z`}
+              fill={h.trimLight}
+              stroke={LINE}
+              strokeWidth="0.9"
+            />
           )}
           {/* Glass pane */}
-          <rect x={x} y="75" width="15.5" height="17" rx="1.5" fill={winFill} stroke={INK} strokeWidth="2.1" />
+          <rect
+            x={x}
+            y="75"
+            width="15.5"
+            height="16.5"
+            rx="1.2"
+            fill={winFill}
+            stroke={LINE}
+            strokeWidth="1.25"
+          />
           {isDead ? (
-            /* Nailed wooden boards when owner is dead! */
+            /* Weathered oak boards nailed shut */
             <g>
-              <line x1={x - 3} y1="77" x2={x + 18} y2="90" stroke="#5c4033" strokeWidth="3.8" strokeLinecap="round" />
-              <line x1={x - 3} y1="77" x2={x + 18} y2="90" stroke={INK} strokeWidth="0.9" />
-              <line x1={x + 18} y1="77" x2={x - 3} y2="90" stroke="#4a3226" strokeWidth="3.8" strokeLinecap="round" />
-              <circle cx={x} cy="79" r="0.9" fill="#cbd5e1" />
-              <circle cx={x + 15} cy="88" r="0.9" fill="#cbd5e1" />
+              <line x1={x - 2.8} y1="77" x2={x + 18} y2="89.5" stroke="#523a2b" strokeWidth="3.3" strokeLinecap="round" />
+              <line x1={x - 2.8} y1="77" x2={x + 18} y2="89.5" stroke={LINE_SOFT} strokeWidth="0.7" />
+              <line x1={x + 18} y1="77" x2={x - 2.8} y2="89.5" stroke="#422e22" strokeWidth="3.3" strokeLinecap="round" />
+              <circle cx={x + 0.2} cy="79" r="0.8" fill="#a8b0b8" />
+              <circle cx={x + 15} cy="88" r="0.8" fill="#a8b0b8" />
             </g>
           ) : (
             <g>
-              {/* Mullion crossbars */}
-              <line x1={x + 7.75} y1="75" x2={x + 7.75} y2="92" stroke={h.trim} strokeWidth="1.6" />
-              <line x1={x} y1="83.5" x2={x + 15.5} y2="83.5" stroke={h.trim} strokeWidth="1.6" />
-              {/* Daylight glass sheen */}
+              {/* Medieval leaded mullion crossbars */}
+              <line x1={x + 7.75} y1="75" x2={x + 7.75} y2="91.5" stroke={h.trim} strokeWidth="1.25" />
+              <line x1={x} y1="83.2" x2={x + 15.5} y2="83.2" stroke={h.trim} strokeWidth="1.25" />
               {!lit && (
-                <path d={`M${x + 2.5} 80 L${x + 6} 76.5 M${x + 10} 89 L${x + 13} 86`} stroke="#ffffff" strokeWidth="1.4" opacity="0.35" strokeLinecap="round" />
+                <path
+                  d={`M${x + 2.4} 79.8 L${x + 5.6} 76.6 M${x + 10} 88.8 L${x + 12.8} 86`}
+                  stroke="#e8eff5"
+                  strokeWidth="1.1"
+                  opacity="0.32"
+                  strokeLinecap="round"
+                />
               )}
             </g>
           )}
-          {/* Sill / Flowerbox */}
-          <rect x={x - 2} y="91.5" width="19.5" height="3.8" rx="1" fill={h.trim} stroke={INK} strokeWidth="1.2" />
-          {!isDead && (h.kind === 'tudor' || h.kind === 'colonial' || h.kind === 'inn') && (
+          {/* Carved sill & muted oil-painted alpine geraniums (no neon colors!) */}
+          <rect
+            x={x - 2}
+            y="91"
+            width="19.5"
+            height="3.4"
+            rx="0.8"
+            fill={h.trim}
+            stroke={LINE}
+            strokeWidth="0.85"
+          />
+          {!isDead && (h.kind === 'chalet' || h.kind === 'inn' || h.kind === 'guildhall') && (
             <g>
-              <circle cx={x + 3} cy="91" r="2.2" fill="#22c55e" />
-              <circle cx={x + 8} cy="90.5" r="2.4" fill="#ef4444" />
-              <circle cx={x + 13} cy="91" r="2.1" fill="#facc15" />
+              <circle cx={x + 3.2} cy="90.6" r="2.1" fill="#466341" />
+              <circle cx={x + 12.5} cy="90.6" r="2" fill="#4f6d48" />
+              <circle cx={x + 7.8} cy="90" r="2.2" fill="#a8443d" />
+              <circle cx={x + 4.2} cy="89.8" r="1.2" fill="#e8dcc4" />
+              <circle cx={x + 11.8} cy="89.9" r="1.2" fill="#d9b466" />
             </g>
           )}
         </g>
       ))}
 
-      {/* ── ARCHED TIMBER DOOR + PORCH DETAILS ───────────────────────────────── */}
+      {/* ── ARCHED MEDIEVAL TIMBER DOOR & STONE PORTAL ─────────────────────── */}
       <g>
-        {/* Colonial white pillared porch */}
-        {h.kind === 'colonial' && (
+        {/* Carved stone portico for Guildhall */}
+        {h.kind === 'guildhall' && (
           <g>
-            <rect x={doorX - 5} y="73" width="3.8" height="35" fill="#e2e8f0" stroke={INK} strokeWidth="1.4" />
-            <rect x={doorX + 21} y="73" width="3.8" height="35" fill="#e2e8f0" stroke={INK} strokeWidth="1.4" />
+            <rect x={doorX - 4.5} y="73" width="3.5" height="35" fill={h.trim} stroke={LINE} strokeWidth="0.95" />
+            <rect x={doorX + 21} y="73" width="3.5" height="35" fill={h.trim} stroke={LINE} strokeWidth="0.95" />
             <polygon
-              points={`${doorX - 8},74 ${doorX + 10},65 ${doorX + 28},74`}
-              fill="#e2e8f0"
-              stroke={INK}
-              strokeWidth="1.7"
+              points={`${doorX - 7.5},74 ${doorX + 10},65.5 ${doorX + 27.5},74`}
+              fill={h.roofLight}
+              stroke={LINE}
+              strokeWidth="1.1"
             />
           </g>
         )}
 
-        {/* Stone frame */}
+        {/* Carved stone archway surround */}
         <path
-          d={`M${doorX - 2} 109 L${doorX - 2} 81 Q${doorX + 10} 72 ${doorX + 22} 81 L${doorX + 22} 109 Z`}
-          fill={h.trim}
-          stroke={INK}
-          strokeWidth="2"
+          d={`M${doorX - 2.4} 109 L${doorX - 2.4} 81 Q${doorX + 10} 71.5 ${doorX + 22.4} 81 L${doorX + 22.4} 109 Z`}
+          fill={h.kind === 'chalet' || h.kind === 'inn' || h.kind === 'lodge' ? h.trim : h.stoneBase}
+          stroke={LINE}
+          strokeWidth="1.2"
         />
-        {/* Warm lit or dark interior behind door */}
+        {/* Warm hearth interior / dark interior */}
         <path
           d={`M${doorX} 109 L${doorX} 82 Q${doorX + 10} 74 ${doorX + 20} 82 L${doorX + 20} 109 Z`}
-          fill={!isDead && (lightsOn || doorOpen) ? '#b45309' : '#09090b'}
-          stroke={INK}
-          strokeWidth="1.8"
+          fill={!isDead && (lightsOn || doorOpen) ? '#9e5619' : '#101216'}
+          stroke={LINE}
+          strokeWidth="1.1"
         />
         {doorOpen && !isDead && (
           <path
             d={`M${doorX + 2} 109 L${doorX + 2} 86 Q${doorX + 10} 80 ${doorX + 18} 86 L${doorX + 18} 109 Z`}
-            fill="#fbbf24"
-            opacity="0.5"
+            fill="#f2c46d"
+            opacity="0.55"
           />
         )}
 
         {doorOpen ? (
-          /* Swung open door leaf */
           <path
             d={`M${doorX} 109 L${doorX} 82 L${doorX - 10} 86 L${doorX - 10} 112 Z`}
             fill={h.door}
-            stroke={INK}
-            strokeWidth="2"
+            stroke={LINE}
+            strokeWidth="1.25"
             strokeLinejoin="round"
           />
         ) : (
@@ -672,58 +1014,71 @@ export const HouseSprite: React.FC<HouseSpriteProps> = ({
             <path
               d={`M${doorX} 109 L${doorX} 82 Q${doorX + 10} 74 ${doorX + 20} 82 L${doorX + 20} 109 Z`}
               fill={h.door}
-              stroke={INK}
-              strokeWidth="2"
+              stroke={LINE}
+              strokeWidth="1.2"
             />
-            {/* Plank lines & iron hinge straps */}
-            <line x1={doorX + 7} y1="79" x2={doorX + 7} y2="109" stroke={INK} strokeWidth="0.9" opacity="0.45" />
-            <line x1={doorX + 13} y1="79" x2={doorX + 13} y2="109" stroke={INK} strokeWidth="0.9" opacity="0.45" />
-            <line x1={doorX + 1} y1="87" x2={doorX + 9} y2="87" stroke="#1f2937" strokeWidth="2.2" />
-            <line x1={doorX + 1} y1="101" x2={doorX + 9} y2="101" stroke="#1f2937" strokeWidth="2.2" />
-            {/* Brass ring handle */}
-            <circle cx={doorX + 15.5} cy="95" r="2.2" fill="none" stroke="#eab308" strokeWidth="1.6" />
-            {/* Semicircular fanlight on colonial door */}
-            {h.kind === 'colonial' && (
+            {/* Aged oak plank seams */}
+            <line x1={doorX + 6.7} y1="79" x2={doorX + 6.7} y2="109" stroke={LINE_SOFT} strokeWidth="0.75" />
+            <line x1={doorX + 13.3} y1="79" x2={doorX + 13.3} y2="109" stroke={LINE_SOFT} strokeWidth="0.75" />
+            {/* Wrought-iron strap hinges */}
+            <line x1={doorX + 1} y1="87" x2={doorX + 9.5} y2="87" stroke="#22252a" strokeWidth="1.8" />
+            <line x1={doorX + 1} y1="100.5" x2={doorX + 9.5} y2="100.5" stroke="#22252a" strokeWidth="1.8" />
+            {/* Antique brass ring knocker */}
+            <circle cx={doorX + 15.5} cy="94.5" r="2" fill="none" stroke="#c9a35b" strokeWidth="1.3" />
+            {h.kind === 'guildhall' && (
               <path
                 d={`M${doorX + 3} 84 Q${doorX + 10} 77 ${doorX + 17} 84 Z`}
                 fill={winFill}
-                stroke="#e2e8f0"
-                strokeWidth="1"
+                stroke={h.trim}
+                strokeWidth="0.85"
               />
             )}
-            {/* Crossed plank on dead house door */}
             {isDead && (
               <line
-                x1={doorX - 3}
+                x1={doorX - 2.5}
                 y1="91"
-                x2={doorX + 23}
-                y2="99"
-                stroke="#5c4033"
-                strokeWidth="4"
+                x2={doorX + 22.5}
+                y2="98.5"
+                stroke="#4d3729"
+                strokeWidth="3.5"
                 strokeLinecap="round"
               />
             )}
           </g>
         )}
 
-        {/* Porch lantern beside door */}
+        {/* Wrought-iron porch lantern beside archway */}
         {!isDead && (
-          <g transform={`translate(${doorX + 23}, 81)`}>
-            {lit && <circle cx="2" cy="4" r="9" fill={`url(#halo-${uid})`} />}
-            <rect x="0" y="1" width="4" height="6" rx="1" fill={lit ? '#fef08a' : '#d97706'} stroke={INK} strokeWidth="1" />
+          <g transform={`translate(${doorX + 23}, 80.5)`}>
+            {lit && <circle cx="2" cy="4" r="10" fill={`url(#halo-${uid})`} />}
+            <line x1="-1" y1="1" x2="3.5" y2="1" stroke="#262422" strokeWidth="1.1" />
+            <rect
+              x="0.2"
+              y="1.5"
+              width="3.8"
+              height="5.6"
+              rx="0.8"
+              fill={lit ? '#ffefc2' : '#9c7138'}
+              stroke={LINE}
+              strokeWidth="0.75"
+            />
           </g>
         )}
 
-        {/* Carved stone doorstep */}
-        <rect x={doorX - 4} y="108" width="28" height="4.5" rx="1.5" fill="#78716c" stroke={INK} strokeWidth="1.5" />
-        <rect x={doorX - 7} y="112" width="34" height="3.5" rx="1.5" fill="#57534e" stroke={INK} strokeWidth="1.3" />
+        {/* Weathered alpine flagstone steps */}
+        <rect x={doorX - 4} y="108" width="28" height="4.2" rx="1.4" fill={h.stoneBase} stroke={LINE} strokeWidth="1" />
+        <rect x={doorX - 7} y="111.8" width="34" height="3.2" rx="1.4" fill={h.stoneShade} stroke={LINE} strokeWidth="0.9" />
       </g>
 
-      {/* Cobwebs when owner is DEAD! */}
+      {/* Delicate silver cobwebs when owner is fallen */}
       {isDead && (
-        <g stroke="#cbd5e1" strokeWidth="0.9" opacity="0.55" fill="none">
-          <path d={`M${wx0} ${wyTop} L${wx0 + 16} ${wyTop + 12} M${wx0} ${wyTop} L${wx0 + 10} ${wyTop + 18} M${wx0 + 4} ${wyTop + 9} Q${wx0 + 8} ${wyTop + 8} ${wx0 + 11} ${wyTop + 4}`} />
-          <path d={`M${wx1} ${wyTop} L${wx1 - 14} ${wyTop + 13} M${wx1 - 10} ${wyTop + 4} Q${wx1 - 8} ${wyTop + 9} ${wx1 - 3} ${wyTop + 10}`} />
+        <g stroke="#c4ccd4" strokeWidth="0.75" opacity="0.48" fill="none">
+          <path
+            d={`M${wx0} ${wyTop} L${wx0 + 16} ${wyTop + 12} M${wx0} ${wyTop} L${wx0 + 10} ${wyTop + 18} M${wx0 + 4} ${wyTop + 9} Q${wx0 + 8} ${wyTop + 8} ${wx0 + 11} ${wyTop + 4}`}
+          />
+          <path
+            d={`M${wx1} ${wyTop} L${wx1 - 14} ${wyTop + 13} M${wx1 - 10} ${wyTop + 4} Q${wx1 - 8} ${wyTop + 9} ${wx1 - 3} ${wyTop + 10}`}
+          />
         </g>
       )}
     </svg>

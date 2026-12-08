@@ -3,32 +3,32 @@ import React, { useId } from 'react';
 export type CharacterPose = 'idle' | 'walking' | 'fallen' | 'tombstone' | 'celebrate';
 
 type HatType =
-  | 'fedora'
+  | 'brimmed'
   | 'hood'
-  | 'victorian'
-  | 'tricorn'
+  | 'hennin'
+  | 'furcap'
   | 'helm'
-  | 'witch'
-  | 'tophat'
-  | 'ranger'
+  | 'magehat'
+  | 'chaperon'
+  | 'bycocket'
   | 'cowl'
-  | 'bandana'
+  | 'coif'
   | 'beret'
-  | 'bonnet'
-  | 'bowler'
+  | 'wimple'
+  | 'roundlet'
   | 'furhood'
-  | 'pirate'
+  | 'sellsword'
   | 'bun'
-  | 'newsboy'
+  | 'flatcap'
   | 'plaguehat'
   | 'traveler'
-  | 'guardcap';
+  | 'kettlehelm';
 
 type PropType =
   | 'magnifier'
   | 'potion'
   | 'fan'
-  | 'spyglass'
+  | 'falcon'
   | 'shield'
   | 'staff'
   | 'cane'
@@ -39,9 +39,9 @@ type PropType =
   | 'basket'
   | 'shears'
   | 'hatchet'
-  | 'cutlass'
+  | 'falchion'
   | 'books'
-  | 'tape'
+  | 'spool'
   | 'censer'
   | 'mapstaff'
   | 'halberd';
@@ -71,6 +71,7 @@ export interface CharacterSkin {
   hairStyle: 'short' | 'long_wavy' | 'bob' | 'wild' | 'hidden' | 'bun' | 'braids';
   dress?: boolean;
   cape?: boolean;
+  furCollar?: boolean;
   blush?: boolean;
   eyewear?: 'glasses' | 'goggles' | 'monocle' | 'eyepatch' | 'plaguemask';
 }
@@ -78,42 +79,43 @@ export interface CharacterSkin {
 export const CHARACTER_SKINS: readonly CharacterSkin[] = [
   {
     id: 0,
-    nameRo: 'Detectiv',
-    taglineRo: 'Trenchcoat & lupă',
-    skin: '#f4ccaa',
-    skinShade: '#d9a47b',
-    hair: '#3a2518',
-    hairLight: '#63432d',
-    eyeColor: '#4b5563',
-    coat: '#c29b6a',
-    coatLight: '#dfc092',
-    coatDark: '#7c5d36',
-    lining: '#5c1919',
-    accent: '#b91c1c',
-    hat: 'fedora',
-    hatColor: '#4e3c2e',
-    hatShade: '#2c2017',
+    nameRo: 'Ispravnic',
+    taglineRo: 'Mantelă & lupă de alamă',
+    skin: '#ebd0b3',
+    skinShade: '#c7a27d',
+    hair: '#3b291d',
+    hairLight: '#634836',
+    eyeColor: '#47515c',
+    coat: '#9e7e56',
+    coatLight: '#bda078',
+    coatDark: '#5e472c',
+    lining: '#571f22',
+    accent: '#8a2b30',
+    hat: 'brimmed',
+    hatColor: '#4c3c2e',
+    hatShade: '#2c2219',
     prop: 'magnifier',
     brow: 'serious',
     hairStyle: 'short',
+    cape: true,
   },
   {
     id: 1,
     nameRo: 'Alchimist',
-    taglineRo: 'Elixir fosforescent',
-    skin: '#ecc19e',
-    skinShade: '#cf9b73',
-    hair: '#241c1a',
-    hairLight: '#4b3b36',
-    eyeColor: '#059669',
-    coat: '#136f59',
-    coatLight: '#1f967a',
-    coatDark: '#0a4033',
-    lining: '#1e293b',
-    accent: '#f59e0b',
+    taglineRo: 'Elixir de ierburi',
+    skin: '#e5c4a3',
+    skinShade: '#bf9771',
+    hair: '#29211d',
+    hairLight: '#4f4039',
+    eyeColor: '#2d6352',
+    coat: '#27594a',
+    coatLight: '#3c7866',
+    coatDark: '#14332a',
+    lining: '#242c33',
+    accent: '#c9a35b',
     hat: 'hood',
-    hatColor: '#0e5242',
-    hatShade: '#062b22',
+    hatColor: '#1f473b',
+    hatShade: '#0f261f',
     prop: 'potion',
     brow: 'mysterious',
     hairStyle: 'hidden',
@@ -122,21 +124,21 @@ export const CHARACTER_SKINS: readonly CharacterSkin[] = [
   },
   {
     id: 2,
-    nameRo: 'Contesă',
-    taglineRo: 'Evantai & voal',
-    skin: '#fae1cc',
-    skinShade: '#e3b89a',
-    hair: '#291522',
-    hairLight: '#592e4b',
-    eyeColor: '#7c2d12',
-    coat: '#8f1239',
-    coatLight: '#be185d',
-    coatDark: '#4c0519',
-    lining: '#fce7f3',
-    accent: '#f6d57a',
-    hat: 'victorian',
-    hatColor: '#3b091c',
-    hatShade: '#1d030d',
+    nameRo: 'Castelană',
+    taglineRo: 'Voal medieval & evantai',
+    skin: '#f2dcc7',
+    skinShade: '#d1b094',
+    hair: '#2d1c24',
+    hairLight: '#593b49',
+    eyeColor: '#5c382c',
+    coat: '#6e2330',
+    coatLight: '#913847',
+    coatDark: '#3d1018',
+    lining: '#e8dcc8',
+    accent: '#d6b672',
+    hat: 'hennin',
+    hatColor: '#471520',
+    hatShade: '#260a10',
     prop: 'fan',
     brow: 'smug',
     hairStyle: 'long_wavy',
@@ -145,43 +147,45 @@ export const CHARACTER_SKINS: readonly CharacterSkin[] = [
   },
   {
     id: 3,
-    nameRo: 'Căpitan',
-    taglineRo: 'Lunetă & papagal',
-    skin: '#e0a97e',
-    skinShade: '#ba7f54',
-    hair: '#241812',
-    hairLight: '#4e382b',
-    eyeColor: '#1d4ed8',
-    coat: '#1e3c64',
-    coatLight: '#2f5a91',
-    coatDark: '#0f1f36',
-    lining: '#991b1b',
-    accent: '#facc15',
-    hat: 'tricorn',
-    hatColor: '#1a2333',
-    hatShade: '#0b1019',
-    prop: 'spyglass',
+    nameRo: 'Comandant',
+    taglineRo: 'Șoim alpin & lunetă',
+    skin: '#dbb08a',
+    skinShade: '#b0825d',
+    hair: '#2c2019',
+    hairLight: '#543f33',
+    eyeColor: '#364f6e',
+    coat: '#2a3e57',
+    coatLight: '#425d7d',
+    coatDark: '#172333',
+    lining: '#662426',
+    accent: '#cfa960',
+    hat: 'furcap',
+    hatColor: '#243142',
+    hatShade: '#131b26',
+    prop: 'falcon',
     brow: 'fierce',
     beard: 'short',
     hairStyle: 'short',
+    cape: true,
+    furCollar: true,
   },
   {
     id: 4,
     nameRo: 'Cavaler',
-    taglineRo: 'Scut heraldic',
-    skin: '#f0c6a4',
-    skinShade: '#d09d78',
-    hair: '#4d301e',
-    hairLight: '#7c5238',
-    eyeColor: '#2563eb',
-    coat: '#7c8ba1',
-    coatLight: '#cbd5e1',
-    coatDark: '#334155',
-    lining: '#991b1b',
-    accent: '#dc2626',
+    taglineRo: 'Armură oțel & scut',
+    skin: '#e8c8a9',
+    skinShade: '#c29c7a',
+    hair: '#4a3222',
+    hairLight: '#75533c',
+    eyeColor: '#3b5470',
+    coat: '#78828c',
+    coatLight: '#adb6bf',
+    coatDark: '#3b434c',
+    lining: '#6e2226',
+    accent: '#8c2a2f',
     hat: 'helm',
-    hatColor: '#94a3b8',
-    hatShade: '#475569',
+    hatColor: '#8d969f',
+    hatShade: '#4a525c',
     prop: 'shield',
     brow: 'fierce',
     hairStyle: 'hidden',
@@ -189,23 +193,23 @@ export const CHARACTER_SKINS: readonly CharacterSkin[] = [
   },
   {
     id: 5,
-    nameRo: 'Vrăjitoare',
-    taglineRo: 'Toiag cu cristal',
-    skin: '#f7dac7',
-    skinShade: '#dfb29a',
-    hair: '#c2491b',
-    hairLight: '#ea7744',
-    eyeColor: '#9333ea',
-    coat: '#51219e',
-    coatLight: '#7c3aed',
-    coatDark: '#2a0f59',
-    lining: '#1e1b4b',
-    accent: '#fde047',
-    hat: 'witch',
-    hatColor: '#2f145c',
-    hatShade: '#15072b',
+    nameRo: 'Magă din Nord',
+    taglineRo: 'Mantelă & toiag antic',
+    skin: '#f2e0d0',
+    skinShade: '#d1b59e',
+    hair: '#d2cdc4',
+    hairLight: '#edeae2',
+    eyeColor: '#4c6d63',
+    coat: '#dfd6c5',
+    coatLight: '#f2ece0',
+    coatDark: '#9e937f',
+    lining: '#333b54',
+    accent: '#c9a35b',
+    hat: 'magehat',
+    hatColor: '#343c52',
+    hatShade: '#1c2130',
     prop: 'staff',
-    brow: 'smug',
+    brow: 'gentle',
     hairStyle: 'long_wavy',
     dress: true,
     cape: true,
@@ -213,44 +217,46 @@ export const CHARACTER_SKINS: readonly CharacterSkin[] = [
   },
   {
     id: 6,
-    nameRo: 'Aristocrat',
-    taglineRo: 'Joben & baston',
-    skin: '#f5d4bc',
-    skinShade: '#d9ae90',
-    hair: '#6b6763',
-    hairLight: '#a8a29e',
-    eyeColor: '#374151',
-    coat: '#262321',
-    coatLight: '#44403c',
-    coatDark: '#0e0c0b',
-    lining: '#991b1b',
-    accent: '#f59e0b',
-    hat: 'tophat',
-    hatColor: '#211e1d',
-    hatShade: '#090808',
+    nameRo: 'Nobil de Munte',
+    taglineRo: 'Blană argintie & baston',
+    skin: '#edd3bd',
+    skinShade: '#c7a488',
+    hair: '#696560',
+    hairLight: '#9e9992',
+    eyeColor: '#42474d',
+    coat: '#2f2d2c',
+    coatLight: '#4f4b48',
+    coatDark: '#171514',
+    lining: '#662426',
+    accent: '#cfa960',
+    hat: 'chaperon',
+    hatColor: '#3b2427',
+    hatShade: '#1f1113',
     prop: 'cane',
     brow: 'smug',
     beard: 'imperial',
     hairStyle: 'short',
+    cape: true,
+    furCollar: true,
     eyewear: 'monocle',
   },
   {
     id: 7,
-    nameRo: 'Vânător',
-    taglineRo: 'Arc & săgeți',
-    skin: '#e2b086',
-    skinShade: '#bf885b',
-    hair: '#4a2e1a',
-    hairLight: '#7a5030',
-    eyeColor: '#15803d',
-    coat: '#2f6136',
-    coatLight: '#488551',
-    coatDark: '#19381d',
-    lining: '#5c3c22',
-    accent: '#f5efe0',
-    hat: 'ranger',
-    hatColor: '#244d2a',
-    hatShade: '#112915',
+    nameRo: 'Arcaș Alpin',
+    taglineRo: 'Arc de tisă & tolbă',
+    skin: '#deb690',
+    skinShade: '#b58a63',
+    hair: '#4a3322',
+    hairLight: '#75543a',
+    eyeColor: '#355c3c',
+    coat: '#345238',
+    coatLight: '#4e7353',
+    coatDark: '#1d3020',
+    lining: '#4d3724',
+    accent: '#e0d6c1',
+    hat: 'bycocket',
+    hatColor: '#2a452e',
+    hatShade: '#162618',
     prop: 'bow',
     brow: 'serious',
     hairStyle: 'wild',
@@ -259,20 +265,20 @@ export const CHARACTER_SKINS: readonly CharacterSkin[] = [
   {
     id: 8,
     nameRo: 'Călugăr',
-    taglineRo: 'Felinar & carte',
-    skin: '#ebc09b',
-    skinShade: '#c9966f',
-    hair: '#61432e',
-    hairLight: '#8c6548',
-    eyeColor: '#5c3d2e',
-    coat: '#6e472d',
-    coatLight: '#946342',
-    coatDark: '#3d2414',
-    lining: '#2b180c',
-    accent: '#eab308',
+    taglineRo: 'Rasă de lână & felinar',
+    skin: '#e5c3a2',
+    skinShade: '#bd9470',
+    hair: '#5c422e',
+    hairLight: '#856348',
+    eyeColor: '#543c2c',
+    coat: '#61432d',
+    coatLight: '#825d42',
+    coatDark: '#362315',
+    lining: '#26180e',
+    accent: '#c9a35b',
     hat: 'cowl',
-    hatColor: '#593721',
-    hatShade: '#2e1a0e',
+    hatColor: '#523724',
+    hatShade: '#2b1b10',
     prop: 'lantern',
     brow: 'gentle',
     hairStyle: 'hidden',
@@ -281,20 +287,20 @@ export const CHARACTER_SKINS: readonly CharacterSkin[] = [
   {
     id: 9,
     nameRo: 'Fierar',
-    taglineRo: 'Ciocan forjat',
-    skin: '#cc9065',
-    skinShade: '#a16941',
-    hair: '#1e140f',
-    hairLight: '#453127',
-    eyeColor: '#3b2416',
-    coat: '#78716c',
-    coatLight: '#a8a29e',
-    coatDark: '#3f3a36',
-    lining: '#451a03',
-    accent: '#dc2626',
-    hat: 'bandana',
-    hatColor: '#991b1b',
-    hatShade: '#5c0e0e',
+    taglineRo: 'Șorț de piele & baros',
+    skin: '#c9966f',
+    skinShade: '#9c6e4b',
+    hair: '#241a15',
+    hairLight: '#47362c',
+    eyeColor: '#3d281b',
+    coat: '#635f59',
+    coatLight: '#878179',
+    coatDark: '#36332f',
+    lining: '#422717',
+    accent: '#8f342d',
+    hat: 'coif',
+    hatColor: '#732924',
+    hatShade: '#421613',
     prop: 'hammer',
     brow: 'fierce',
     beard: 'braided',
@@ -302,21 +308,21 @@ export const CHARACTER_SKINS: readonly CharacterSkin[] = [
   },
   {
     id: 10,
-    nameRo: 'Bard',
-    taglineRo: 'Lăută medievală',
-    skin: '#f4c9a8',
-    skinShade: '#d8a37c',
-    hair: '#854d1b',
-    hairLight: '#be7935',
-    eyeColor: '#0d9488',
-    coat: '#86198f',
-    coatLight: '#b832c4',
-    coatDark: '#4a044e',
-    lining: '#115e59',
-    accent: '#2dd4bf',
+    nameRo: 'Menestrel',
+    taglineRo: 'Lăută de nuc & pană',
+    skin: '#ebd0b5',
+    skinShade: '#c7a280',
+    hair: '#784c27',
+    hairLight: '#a67141',
+    eyeColor: '#2f665f',
+    coat: '#5c2d4f',
+    coatLight: '#80456f',
+    coatDark: '#33152b',
+    lining: '#234a45',
+    accent: '#5c9c90',
     hat: 'beret',
-    hatColor: '#701a75',
-    hatShade: '#3b0764',
+    hatColor: '#4f2443',
+    hatShade: '#291022',
     prop: 'lute',
     brow: 'cheerful',
     hairStyle: 'bob',
@@ -325,21 +331,21 @@ export const CHARACTER_SKINS: readonly CharacterSkin[] = [
   },
   {
     id: 11,
-    nameRo: 'Doamna Salem',
-    taglineRo: 'Coș cu lavandă',
-    skin: '#f8dac3',
-    skinShade: '#e0b394',
-    hair: '#5c3820',
-    hairLight: '#8c5a37',
-    eyeColor: '#2563eb',
-    coat: '#345270',
-    coatLight: '#50769c',
-    coatDark: '#1b2e42',
-    lining: '#f8fafc',
-    accent: '#f8fafc',
-    hat: 'bonnet',
-    hatColor: '#f3ede0',
-    hatShade: '#c9bfab',
+    nameRo: 'Herboristă',
+    taglineRo: 'Coș cu flori de munte',
+    skin: '#f0d7c2',
+    skinShade: '#cfa98c',
+    hair: '#5c3c24',
+    hairLight: '#875c3c',
+    eyeColor: '#3c5a75',
+    coat: '#42596e',
+    coatLight: '#607a91',
+    coatDark: '#233240',
+    lining: '#ebe3d3',
+    accent: '#e8decb',
+    hat: 'wimple',
+    hatColor: '#e8dfd0',
+    hatShade: '#bfb39f',
     prop: 'basket',
     brow: 'gentle',
     hairStyle: 'braids',
@@ -348,21 +354,21 @@ export const CHARACTER_SKINS: readonly CharacterSkin[] = [
   },
   {
     id: 12,
-    nameRo: 'Bărbier',
-    taglineRo: 'Foarfecă argintie',
-    skin: '#f2c8a4',
-    skinShade: '#d4a076',
-    hair: '#261b15',
-    hairLight: '#4e392d',
-    eyeColor: '#44403c',
-    coat: '#a6143c',
-    coatLight: '#d42c5a',
-    coatDark: '#5e081f',
-    lining: '#fef3c7',
-    accent: '#fde68a',
-    hat: 'bowler',
-    hatColor: '#272529',
-    hatShade: '#111013',
+    nameRo: 'Spiter',
+    taglineRo: 'Foarfecă & elixir',
+    skin: '#e8c7a7',
+    skinShade: '#c29b76',
+    hair: '#2b2019',
+    hairLight: '#523e32',
+    eyeColor: '#423f3c',
+    coat: '#732934',
+    coatLight: '#963f4c',
+    coatDark: '#40141b',
+    lining: '#e8dec8',
+    accent: '#d6b672',
+    hat: 'roundlet',
+    hatColor: '#332e33',
+    hatShade: '#1a171a',
     prop: 'shears',
     brow: 'cheerful',
     beard: 'mustache',
@@ -371,20 +377,20 @@ export const CHARACTER_SKINS: readonly CharacterSkin[] = [
   {
     id: 13,
     nameRo: 'Pădurar',
-    taglineRo: 'Toporișcă & blană',
-    skin: '#eec29f',
-    skinShade: '#ce9970',
-    hair: '#8f4f20',
-    hairLight: '#c4793f',
-    eyeColor: '#047857',
-    coat: '#9e3814',
-    coatLight: '#c95428',
-    coatDark: '#591c07',
-    lining: '#f0e6d2',
-    accent: '#f0e6d2',
+    taglineRo: 'Blană de lup & secure',
+    skin: '#e5c1a0',
+    skinShade: '#bd926c',
+    hair: '#7d4a26',
+    hairLight: '#ab6e41',
+    eyeColor: '#2e5942',
+    coat: '#7d3e24',
+    coatLight: '#a15838',
+    coatDark: '#472011',
+    lining: '#d9ceb8',
+    accent: '#d6cbb5',
     hat: 'furhood',
-    hatColor: '#7d2d10',
-    hatShade: '#451605',
+    hatColor: '#63301b',
+    hatShade: '#36180c',
     prop: 'hatchet',
     brow: 'cheerful',
     hairStyle: 'hidden',
@@ -392,44 +398,45 @@ export const CHARACTER_SKINS: readonly CharacterSkin[] = [
   },
   {
     id: 14,
-    nameRo: 'Corsar',
-    taglineRo: 'Sabie curbă',
-    skin: '#d99e74',
-    skinShade: '#b0754b',
-    hair: '#171210',
-    hairLight: '#3c302b',
-    eyeColor: '#78350f',
-    coat: '#2d2927',
-    coatLight: '#524b47',
-    coatDark: '#12100f',
-    lining: '#be123c',
-    accent: '#f43f5e',
-    hat: 'pirate',
-    hatColor: '#1f1b1a',
-    hatShade: '#0b0909',
-    prop: 'cutlass',
+    nameRo: 'Mercenar',
+    taglineRo: 'Brigandină & spadă',
+    skin: '#d4a37c',
+    skinShade: '#a67651',
+    hair: '#211b18',
+    hairLight: '#453933',
+    eyeColor: '#5c3c22',
+    coat: '#363230',
+    coatLight: '#57514d',
+    coatDark: '#1a1817',
+    lining: '#6e232a',
+    accent: '#99373f',
+    hat: 'sellsword',
+    hatColor: '#2b2624',
+    hatShade: '#141211',
+    prop: 'falchion',
     brow: 'fierce',
     beard: 'short',
     hairStyle: 'wild',
+    cape: true,
     eyewear: 'eyepatch',
   },
   {
     id: 15,
-    nameRo: 'Bibliotecară',
-    taglineRo: 'Cărți & pană',
-    skin: '#f6d6bf',
-    skinShade: '#dcaf92',
-    hair: '#a66510',
-    hairLight: '#d99636',
-    eyeColor: '#059669',
-    coat: '#c28308',
-    coatLight: '#e5a929',
-    coatDark: '#784c04',
-    lining: '#065f46',
-    accent: '#10b981',
+    nameRo: 'Arhivară',
+    taglineRo: 'Cronici vechi & pană',
+    skin: '#f0d6c0',
+    skinShade: '#cca689',
+    hair: '#8a5923',
+    hairLight: '#b57e40',
+    eyeColor: '#36614e',
+    coat: '#946c2b',
+    coatLight: '#b88b42',
+    coatDark: '#573d14',
+    lining: '#24473a',
+    accent: '#4f856f',
     hat: 'bun',
-    hatColor: '#a66510',
-    hatShade: '#693d05',
+    hatColor: '#8a5923',
+    hatShade: '#543512',
     prop: 'books',
     brow: 'gentle',
     hairStyle: 'bun',
@@ -439,42 +446,42 @@ export const CHARACTER_SKINS: readonly CharacterSkin[] = [
   },
   {
     id: 16,
-    nameRo: 'Croitor',
-    taglineRo: 'Metru & fir de aur',
-    skin: '#e6b78f',
-    skinShade: '#c28e64',
-    hair: '#3e291c',
-    hairLight: '#6b4934',
-    eyeColor: '#1d4ed8',
-    coat: '#dcd2be',
-    coatLight: '#f3ece0',
-    coatDark: '#9e9078',
-    lining: '#1e3a8a',
-    accent: '#2563eb',
-    hat: 'newsboy',
-    hatColor: '#475569',
-    hatShade: '#1e293b',
-    prop: 'tape',
+    nameRo: 'Țesător',
+    taglineRo: 'In natural & fir de aur',
+    skin: '#e0ba96',
+    skinShade: '#b88f69',
+    hair: '#422f22',
+    hairLight: '#6b4f3a',
+    eyeColor: '#3c5673',
+    coat: '#cfc4ad',
+    coatLight: '#e6decb',
+    coatDark: '#8f836d',
+    lining: '#2d3f59',
+    accent: '#3e5473',
+    hat: 'flatcap',
+    hatColor: '#48525e',
+    hatShade: '#262d36',
+    prop: 'spool',
     brow: 'cheerful',
     hairStyle: 'short',
   },
   {
     id: 17,
-    nameRo: 'Mască Ciumă',
-    taglineRo: 'Cădelniță & cioc',
-    skin: '#ede5d2',
-    skinShade: '#c4b89c',
-    hair: '#141414',
-    hairLight: '#2e2e2e',
-    eyeColor: '#f59e0b',
-    coat: '#1d1d22',
-    coatLight: '#3a3a45',
-    coatDark: '#09090b',
-    lining: '#450a0a',
-    accent: '#e2b857',
+    nameRo: 'Vindecător',
+    taglineRo: 'Mască de piele & cădelniță',
+    skin: '#e2d8c3',
+    skinShade: '#b5a88e',
+    hair: '#1c1a18',
+    hairLight: '#36332f',
+    eyeColor: '#c9933b',
+    coat: '#26272c',
+    coatLight: '#43454d',
+    coatDark: '#121317',
+    lining: '#4d1b1d',
+    accent: '#c9a35b',
     hat: 'plaguehat',
-    hatColor: '#1e1b18',
-    hatShade: '#090807',
+    hatColor: '#24211e',
+    hatShade: '#110f0e',
     prop: 'censer',
     brow: 'mysterious',
     hairStyle: 'hidden',
@@ -483,42 +490,43 @@ export const CHARACTER_SKINS: readonly CharacterSkin[] = [
   },
   {
     id: 18,
-    nameRo: 'Călător',
-    taglineRo: 'Poncho & hartă',
-    skin: '#c4885e',
-    skinShade: '#96613b',
-    hair: '#1c130e',
-    hairLight: '#473328',
-    eyeColor: '#451a03',
-    coat: '#c94510',
-    coatLight: '#eb6c34',
-    coatDark: '#7a2606',
-    lining: '#78350f',
-    accent: '#fbbf24',
+    nameRo: 'Drumeț Alpin',
+    taglineRo: 'Raniță & toiag de drum',
+    skin: '#c4926c',
+    skinShade: '#966948',
+    hair: '#241a14',
+    hairLight: '#4a382c',
+    eyeColor: '#472c18',
+    coat: '#8c4427',
+    coatLight: '#b05f3d',
+    coatDark: '#522412',
+    lining: '#593b22',
+    accent: '#cfa960',
     hat: 'traveler',
-    hatColor: '#6d4428',
-    hatShade: '#3d2312',
+    hatColor: '#5c402c',
+    hatShade: '#332216',
     prop: 'mapstaff',
     brow: 'gentle',
     hairStyle: 'long_wavy',
+    cape: true,
   },
   {
     id: 19,
-    nameRo: 'Paznic',
-    taglineRo: 'Halebardă & chei',
-    skin: '#e8bb96',
-    skinShade: '#c4916a',
-    hair: '#9ca3af',
-    hairLight: '#e5e7eb',
-    eyeColor: '#0f766e',
-    coat: '#12645e',
-    coatLight: '#1f8c84',
-    coatDark: '#083633',
-    lining: '#1f2937',
-    accent: '#f59e0b',
-    hat: 'guardcap',
-    hatColor: '#134e4a',
-    hatShade: '#062624',
+    nameRo: 'Străjer',
+    taglineRo: 'Coif de fier & halebardă',
+    skin: '#e0bc9b',
+    skinShade: '#b8906e',
+    hair: '#969ba1',
+    hairLight: '#cdd2d6',
+    eyeColor: '#2c5954',
+    coat: '#274f4c',
+    coatLight: '#3e6e6a',
+    coatDark: '#142b29',
+    lining: '#2d3338',
+    accent: '#c9a35b',
+    hat: 'kettlehelm',
+    hatColor: '#7c848c',
+    hatShade: '#424952',
     prop: 'halberd',
     brow: 'serious',
     beard: 'full',
@@ -527,83 +535,83 @@ export const CHARACTER_SKINS: readonly CharacterSkin[] = [
   },
 ];
 
-const INK = '#15100c';
+// Soft painterly dark-umber contour — matches oil-and-gouache backdrops & map
+const LINE = '#261d17';
+const LINE_SOFT = 'rgba(38, 29, 23, 0.55)';
 
 function renderBackProps(s: CharacterSkin) {
   switch (s.prop) {
     case 'bow':
       return (
         <g>
-          {/* Quiver + feathered arrows over back */}
-          <path d="M58 46 L72 28 L77 32 L63 52 Z" fill="#6b4226" stroke={INK} strokeWidth="2.2" />
-          <line x1="69" y1="29" x2="77" y2="18" stroke="#d6ccb8" strokeWidth="2.2" />
-          <path d="M74 21 L80 15 L79 23 Z" fill="#f8fafc" stroke={INK} strokeWidth="1" />
-          <line x1="73" y1="32" x2="82" y2="23" stroke="#d6ccb8" strokeWidth="2.2" />
-          <path d="M79 25 L85 20 L83 28 Z" fill="#dc2626" stroke={INK} strokeWidth="1" />
-          {/* Recurve bow */}
+          {/* Leather quiver + natural fletched arrows */}
+          <path d="M58 46 L72 28 L77 32 L63 52 Z" fill="#5c3d26" stroke={LINE} strokeWidth="1.25" />
+          <line x1="69" y1="29" x2="77" y2="18" stroke="#cfc4ad" strokeWidth="1.7" />
+          <path d="M74 21 L80 15 L79 23 Z" fill="#ebe5d8" stroke={LINE_SOFT} strokeWidth="0.7" />
+          <line x1="73" y1="32" x2="82" y2="23" stroke="#cfc4ad" strokeWidth="1.7" />
+          <path d="M79 25 L85 20 L83 28 Z" fill="#8f322f" stroke={LINE_SOFT} strokeWidth="0.7" />
+          {/* Yew recurve bow */}
           <path
-            d="M22 24 C8 40, 8 72, 23 88"
+            d="M22 23 C8 40, 8 73, 23 89"
             fill="none"
-            stroke="#5c361a"
-            strokeWidth="4.2"
+            stroke="#4f331d"
+            strokeWidth="3.6"
             strokeLinecap="round"
           />
           <path
-            d="M22 24 C8 40, 8 72, 23 88"
+            d="M22 23 C8 40, 8 73, 23 89"
             fill="none"
-            stroke="#a16c3e"
-            strokeWidth="1.5"
+            stroke="#8f623d"
+            strokeWidth="1.2"
             strokeLinecap="round"
           />
-          <line x1="22" y1="25" x2="23" y2="87" stroke="#e7e5e4" strokeWidth="1.2" opacity="0.85" />
+          <line x1="22" y1="24" x2="23" y2="88" stroke="#ddd6c8" strokeWidth="0.9" opacity="0.78" />
         </g>
       );
     case 'halberd':
       return (
         <g>
-          <line x1="78" y1="12" x2="74" y2="104" stroke="#4a2e1a" strokeWidth="3.8" strokeLinecap="round" />
-          <line x1="78" y1="12" x2="74" y2="104" stroke="#15100c" strokeWidth="1.2" opacity="0.4" />
+          <line x1="78" y1="11" x2="74" y2="106" stroke="#47301e" strokeWidth="3.2" strokeLinecap="round" />
+          <line x1="77.2" y1="11" x2="73.2" y2="106" stroke="#755237" strokeWidth="0.9" opacity="0.55" />
+          <path d="M78 10 L81.5 1.5 L83.5 18 L77 18 Z" fill="#b4bcc4" stroke={LINE} strokeWidth="1.05" />
           <path
-            d="M78 10 L82 2 L84 18 L77 18 Z"
-            fill="#cbd5e1"
-            stroke={INK}
-            strokeWidth="1.8"
+            d="M78 18 C88.5 15, 91 26, 86.5 34.5 C82.5 30.5, 80 28, 77 28 Z"
+            fill="#8b949e"
+            stroke={LINE}
+            strokeWidth="1.1"
           />
-          <path
-            d="M78 18 C89 15, 92 26, 87 35 C83 31, 80 28, 77 28 Z"
-            fill="#94a3b8"
-            stroke={INK}
-            strokeWidth="2"
-          />
-          <path d="M77 20 L70 23 L77 25 Z" fill="#cbd5e1" stroke={INK} strokeWidth="1.5" />
-          <path d="M74 30 Q81 32 76 37" fill="none" stroke="#dc2626" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M86 20 C89 24, 88 29, 86 33" fill="none" stroke="#dbe1e6" strokeWidth="1.1" opacity="0.7" />
+          <path d="M77 20 L70.5 23 L77 25 Z" fill="#a8b1ba" stroke={LINE} strokeWidth="0.9" />
+          {/* Muted burgundy tassel */}
+          <path d="M74.5 29.5 Q80 31.5 76 37" fill="none" stroke="#7d252a" strokeWidth="2.1" strokeLinecap="round" />
         </g>
       );
     case 'mapstaff':
       return (
         <g>
-          {/* Backpack + rolled map peeking out */}
-          <rect x="20" y="54" width="16" height="28" rx="6" fill="#5c381f" stroke={INK} strokeWidth="2.2" />
-          <path d="M18 52 L28 43 L34 49 L24 58 Z" fill="#f3e5c3" stroke={INK} strokeWidth="1.8" />
-          <line x1="24" y1="49" x2="28" y2="53" stroke="#b91c1c" strokeWidth="2" />
+          {/* Weathered leather alpine rucksack + rolled parchment map */}
+          <rect x="19" y="54" width="16" height="28" rx="5.5" fill="#523723" stroke={LINE} strokeWidth="1.25" />
+          <line x1="20" y1="64" x2="34" y2="64" stroke="#362214" strokeWidth="1.3" />
+          <path d="M17.5 52.5 L27.5 43.5 L33.5 49.5 L23.5 58.5 Z" fill="#e6d7b6" stroke={LINE} strokeWidth="1" />
+          <line x1="23.5" y1="49" x2="27.5" y2="53" stroke="#7d2629" strokeWidth="1.7" />
         </g>
       );
     case 'hammer':
       return (
         <g>
-          <line x1="68" y1="68" x2="86" y2="26" stroke="#5c381f" strokeWidth="4.2" strokeLinecap="round" />
+          <line x1="68" y1="68" x2="86" y2="26" stroke="#523621" strokeWidth="3.6" strokeLinecap="round" />
           <rect
             x="72"
             y="18"
-            width="20"
-            height="13"
-            rx="2.5"
-            transform="rotate(-67 82 24.5)"
-            fill="#64748b"
-            stroke={INK}
-            strokeWidth="2.3"
+            width="19"
+            height="12"
+            rx="2"
+            transform="rotate(-67 81.5 24)"
+            fill="#606770"
+            stroke={LINE}
+            strokeWidth="1.25"
           />
-          <line x1="77" y1="21" x2="86" y2="25" stroke="#cbd5e1" strokeWidth="2" />
+          <line x1="77" y1="20.5" x2="85.5" y2="24.5" stroke="#a6aeb8" strokeWidth="1.5" opacity="0.7" />
         </g>
       );
     default:
@@ -615,62 +623,58 @@ function renderFrontProps(s: CharacterSkin, uid: string) {
   switch (s.prop) {
     case 'magnifier':
       return (
-        <g transform="translate(62, 62) rotate(-18)">
-          <line x1="8" y1="15" x2="17" y2="30" stroke="#4a2b17" strokeWidth="4.8" strokeLinecap="round" />
-          <line x1="8" y1="15" x2="17" y2="30" stroke="#85583a" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="5" cy="7" r="10" fill="#bae6fd" fillOpacity="0.45" stroke="#d4af37" strokeWidth="3.2" />
-          <circle cx="5" cy="7" r="10.8" fill="none" stroke={INK} strokeWidth="1.2" />
-          <path d="M0 3 Q3 -1 8 2" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" opacity="0.85" />
+        <g transform="translate(62, 63) rotate(-18)">
+          <line x1="8" y1="14" x2="16.5" y2="29" stroke="#472d1b" strokeWidth="4" strokeLinecap="round" />
+          <line x1="7.5" y1="14.5" x2="15.5" y2="28" stroke="#7d5539" strokeWidth="1.2" strokeLinecap="round" />
+          <circle cx="5" cy="7" r="9.2" fill="#cddfe8" fillOpacity="0.38" stroke="#c9a35b" strokeWidth="2.6" />
+          <circle cx="5" cy="7" r="10.2" fill="none" stroke={LINE_SOFT} strokeWidth="0.9" />
+          <path d="M0.5 3.5 Q3 -0.5 7.5 2" fill="none" stroke="#f7f4ec" strokeWidth="1.6" strokeLinecap="round" opacity="0.75" />
         </g>
       );
     case 'potion':
       return (
         <g transform="translate(67, 68)">
-          <circle cx="10" cy="14" r="16" fill={`url(#glow-g-${uid})`} />
-          <rect x="6.5" y="0" width="7" height="5" rx="1.5" fill="#92400e" stroke={INK} strokeWidth="1.6" />
+          <circle cx="10" cy="14" r="15" fill={`url(#glow-g-${uid})`} />
+          <rect x="6.8" y="0.5" width="6.4" height="4.8" rx="1.2" fill="#754c29" stroke={LINE} strokeWidth="0.95" />
           <path
-            d="M7 5 L7 10 C1 13, 0 23, 10 24 C20 23, 19 13, 13 10 L13 5 Z"
-            fill="#34d399"
-            stroke={INK}
-            strokeWidth="2.1"
+            d="M7.2 5.2 L7.2 10 C1.8 13, 1 22.5, 10 23.5 C19 22.5, 18.2 13, 12.8 10 L12.8 5.2 Z"
+            fill="#4d997b"
+            stroke={LINE}
+            strokeWidth="1.2"
           />
-          <path d="M5 17 Q10 14 15 17 C16 21, 13 22.5, 10 22.5 C7 22.5, 4 21, 5 17 Z" fill="#6ee7b7" />
-          <circle cx="8" cy="18" r="1.4" fill="#ffffff" opacity="0.85" />
-          <circle cx="12.5" cy="15" r="1" fill="#ffffff" opacity="0.75" />
-          <path d="M5 14 Q6 11 8 10" fill="none" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" opacity="0.7" />
+          <path d="M5 17 Q10 14.5 15 17 C16 20.5, 13 22, 10 22 C7 22, 4 20.5, 5 17 Z" fill="#82c7ab" opacity="0.82" />
+          <circle cx="8" cy="17.5" r="1.1" fill="#edf7f2" opacity="0.8" />
+          <path d="M5 14 Q6 11 8 10" fill="none" stroke="#f2f7f4" strokeWidth="1.1" strokeLinecap="round" opacity="0.6" />
         </g>
       );
     case 'fan':
       return (
         <g transform="translate(56, 68) rotate(-14)">
-          <path
-            d="M12 20 L0 4 Q12 -6 27 4 Z"
-            fill="#9f1239"
-            stroke={INK}
-            strokeWidth="2"
-          />
-          <path d="M12 20 L4 2 M12 20 L10 0 M12 20 L16 0 M12 20 L22 2" stroke="#f6d57a" strokeWidth="1.1" />
-          <path d="M2 5 Q12 -3 25 5" fill="none" stroke="#fce7f3" strokeWidth="2.2" strokeDasharray="2 1.8" />
-          <circle cx="12" cy="19.5" r="2.2" fill="#f6d57a" stroke={INK} strokeWidth="1" />
+          <path d="M12 20 L0.5 4.5 Q12 -5 26 4.5 Z" fill="#6e2330" stroke={LINE} strokeWidth="1.15" />
+          <path d="M12 20 L4.5 2.5 M12 20 L10 0.5 M12 20 L16 0.5 M12 20 L21.5 2.5" stroke="#d6b672" strokeWidth="0.85" />
+          <path d="M2 5.2 Q12 -2.5 24.5 5.2" fill="none" stroke="#ebe0ce" strokeWidth="1.7" strokeDasharray="2 1.6" />
+          <circle cx="12" cy="19.5" r="1.9" fill="#d6b672" stroke={LINE} strokeWidth="0.75" />
         </g>
       );
-    case 'spyglass':
+    case 'falcon':
       return (
         <g>
-          {/* Cute miniature captain's parrot perched on left shoulder! */}
-          <g transform="translate(15, 42)">
-            <ellipse cx="9" cy="13" rx="6" ry="7.5" fill="#dc2626" stroke={INK} strokeWidth="1.9" />
-            <path d="M4 13 Q9 16 14 11 L11 19 Z" fill="#2563eb" stroke={INK} strokeWidth="1.3" />
-            <circle cx="10" cy="6" r="4.8" fill="#ef4444" stroke={INK} strokeWidth="1.9" />
-            <path d="M14 5 L18 7.5 L14 9 Z" fill="#facc15" stroke={INK} strokeWidth="1.2" />
-            <circle cx="11.5" cy="5.5" r="1.1" fill={INK} />
-            <path d="M8 1 L10 3 L12 0" fill="none" stroke="#facc15" strokeWidth="1.6" strokeLinecap="round" />
+          {/* Perched alpine falcon on commander's shoulder */}
+          <g transform="translate(13, 42)">
+            <ellipse cx="9" cy="13.5" rx="5.5" ry="7.6" fill="#66584a" stroke={LINE} strokeWidth="1.05" />
+            {/* Speckled pale breast & dark slate wing */}
+            <path d="M9.5 8 Q14 12 12.5 19 Q9.5 19.5 8.5 14 Z" fill="#dfd5c3" opacity="0.85" />
+            <path d="M4.2 12 Q8.5 14.5 11 20 L5.5 21 Z" fill="#423932" />
+            <circle cx="9.8" cy="6.4" r="4.3" fill="#574a3e" stroke={LINE} strokeWidth="1" />
+            <path d="M13.5 5.6 Q17 6.5 15.8 9 L13.2 8.2 Z" fill="#c9a35b" stroke={LINE} strokeWidth="0.7" />
+            <circle cx="11.4" cy="5.9" r="0.95" fill="#171412" />
+            <circle cx="11.1" cy="5.6" r="0.3" fill="#f2d99d" />
           </g>
-          {/* Brass spyglass telescope in right hand */}
-          <g transform="translate(65, 70) rotate(22)">
-            <rect x="0" y="0" width="10" height="6" rx="1" fill="#b45309" stroke={INK} strokeWidth="1.7" />
-            <rect x="9" y="-1" width="12" height="8" rx="1.2" fill="#facc15" stroke={INK} strokeWidth="1.7" />
-            <ellipse cx="21" cy="3" rx="1.8" ry="3.8" fill="#bae6fd" stroke={INK} strokeWidth="1.2" />
+          {/* Antique brass spyglass */}
+          <g transform="translate(65, 71) rotate(22)">
+            <rect x="0" y="0" width="10" height="5.5" rx="0.9" fill="#5e3e22" stroke={LINE} strokeWidth="1" />
+            <rect x="9" y="-0.9" width="11.5" height="7.3" rx="1" fill="#c9a35b" stroke={LINE} strokeWidth="1" />
+            <ellipse cx="20.5" cy="2.75" rx="1.6" ry="3.4" fill="#b8ced9" stroke={LINE} strokeWidth="0.85" />
           </g>
         </g>
       );
@@ -678,199 +682,228 @@ function renderFrontProps(s: CharacterSkin, uid: string) {
       return (
         <g transform="translate(56, 62)">
           <path
-            d="M2 4 L17 0 L32 4 L30 20 C29 29, 22 35, 17 38 C12 35, 5 29, 4 20 Z"
-            fill="#94a3b8"
-            stroke={INK}
-            strokeWidth="2.4"
+            d="M2.5 4 L17 0.5 L31.5 4 L29.5 20 C28.5 29, 22 35, 17 38 C12 35, 5.5 29, 4.5 20 Z"
+            fill="#8b949e"
+            stroke={LINE}
+            strokeWidth="1.35"
           />
           <path
             d="M6 7 L17 4 L28 7 L26.5 19 C25.5 26, 20.5 31, 17 33.5 C13.5 31, 8.5 26, 7.5 19 Z"
-            fill="#991b1b"
+            fill="#6e2226"
           />
-          <path d="M17 5 L17 32 M8 16 L26 16" stroke="#facc15" strokeWidth="3.4" />
-          <path d="M9 8 L14 28" stroke="#ffffff" strokeWidth="1.5" opacity="0.22" />
+          {/* Heraldic golden alpine mountain peak emblem! */}
+          <polygon points="9.5,24 17,11 24.5,24" fill="#c9a35b" />
+          <polygon points="17,11 14,16 17,15 20,16" fill="#f2e7d0" />
+          <circle cx="17" cy="8.2" r="1.4" fill="#ebd29b" />
+          <path d="M9 8 L13.5 28" stroke="#ffffff" strokeWidth="1.3" opacity="0.16" />
         </g>
       );
     case 'staff':
       return (
         <g>
+          {/* Frieren-inspired classic European gnarled oak mage staff */}
           <path
-            d="M78 104 C76 80, 81 56, 77 32 C76 24, 83 18, 86 24"
+            d="M78 106 C76.5 82, 80 56, 77 32 C76.5 24, 80 20, 80 20"
             fill="none"
-            stroke="#422614"
-            strokeWidth="4.4"
+            stroke="#593a24"
+            strokeWidth="3.4"
             strokeLinecap="round"
           />
-          <path d="M77 32 C72 24, 72 15, 78 14" fill="none" stroke="#422614" strokeWidth="2.8" strokeLinecap="round" />
-          {/* Glowing amethyst crystal */}
-          <circle cx="80" cy="21" r="14" fill={`url(#glow-p-${uid})`} />
-          <polygon
-            points="80,10 86,21 80,31 74,21"
-            fill="#c084fc"
-            stroke={INK}
-            strokeWidth="1.7"
+          <path
+            d="M78 106 C76.5 82, 80 56, 77 32"
+            fill="none"
+            stroke="#8f6342"
+            strokeWidth="1"
+            strokeLinecap="round"
+            opacity="0.5"
           />
-          <polygon points="80,10 83,21 80,31 76,21" fill="#f3e8ff" opacity="0.6" />
-          <circle cx="71" cy="14" r="1.4" fill="#fde047" />
-          <circle cx="89" cy="17" r="1.1" fill="#fde047" />
+          {/* Antique brass crescent cradle holding moonstone */}
+          <path
+            d="M71.5 24 C70 15, 76 11, 80 11 C84 11, 90 15, 88.5 24"
+            fill="none"
+            stroke="#c9a35b"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+          />
+          <circle cx="80" cy="20" r="13.5" fill={`url(#glow-a-${uid})`} />
+          <polygon points="80,12.5 84.8,20 80,27.5 75.2,20" fill="#a83c3c" stroke={LINE} strokeWidth="0.95" />
+          <polygon points="80,12.5 82.5,20 80,27.5 77.5,20" fill="#f2c4a2" opacity="0.58" />
+          <circle cx="72" cy="13.5" r="1.1" fill="#f2d99d" opacity="0.85" />
+          <circle cx="88.5" cy="16" r="0.9" fill="#f2d99d" opacity="0.75" />
         </g>
       );
     case 'cane':
       return (
         <g>
-          <line x1="74" y1="68" x2="80" y2="106" stroke="#1c1917" strokeWidth="3.6" strokeLinecap="round" />
-          <line x1="74" y1="68" x2="77" y2="85" stroke="#57534e" strokeWidth="1.1" />
-          <circle cx="73.5" cy="65.5" r="5" fill="#facc15" stroke={INK} strokeWidth="1.9" />
-          <circle cx="72" cy="64" r="1.4" fill="#fef9c3" />
+          <line x1="74" y1="68" x2="79.5" y2="107" stroke="#29201a" strokeWidth="3" strokeLinecap="round" />
+          <line x1="73.5" y1="68" x2="76.5" y2="85" stroke="#69594c" strokeWidth="0.9" />
+          <circle cx="73.5" cy="65.5" r="4.5" fill="#c9a35b" stroke={LINE} strokeWidth="1.1" />
+          <circle cx="72.2" cy="64.2" r="1.2" fill="#f5e6c4" />
         </g>
       );
     case 'lantern':
       return (
         <g transform="translate(67, 68)">
-          <circle cx="10" cy="16" r="16" fill={`url(#glow-a-${uid})`} />
-          <path d="M6 4 Q10 -2 14 4" fill="none" stroke="#292524" strokeWidth="2.2" />
-          <polygon points="4,5 16,5 13,2 7,2" fill="#44403c" stroke={INK} strokeWidth="1.5" />
-          <rect x="5" y="5" width="10" height="15" rx="2" fill="#fde047" stroke={INK} strokeWidth="2" />
-          <ellipse cx="10" cy="13" rx="2.6" ry="4.5" fill="#ffffff" className="anim-tos-candle" style={{ transformOrigin: '10px 15px' }} />
-          <line x1="10" y1="5" x2="10" y2="20" stroke="#44403c" strokeWidth="1.2" />
-          <rect x="4" y="20" width="12" height="3.2" rx="1" fill="#44403c" stroke={INK} strokeWidth="1.5" />
+          <circle cx="10" cy="15" r="16" fill={`url(#glow-a-${uid})`} />
+          <path d="M6.5 4 Q10 -1.5 13.5 4" fill="none" stroke="#2c2926" strokeWidth="1.6" />
+          <polygon points="4,5 16,5 13,2 7,2" fill="#3a3632" stroke={LINE} strokeWidth="0.95" />
+          <rect x="5" y="5" width="10" height="14.5" rx="1.6" fill="#f2c464" stroke={LINE} strokeWidth="1.15" />
+          <ellipse
+            cx="10"
+            cy="12.5"
+            rx="2.4"
+            ry="4.2"
+            fill="#fff8dc"
+            className="anim-tos-candle"
+            style={{ transformOrigin: '10px 14.5px' }}
+          />
+          <line x1="10" y1="5" x2="10" y2="19.5" stroke="#3a3632" strokeWidth="0.9" />
+          <rect x="4" y="19.5" width="12" height="2.8" rx="0.8" fill="#3a3632" stroke={LINE} strokeWidth="0.95" />
         </g>
       );
     case 'lute':
       return (
-        <g transform="translate(26, 62) rotate(-25)">
-          {/* Lute neck */}
-          <rect x="28" y="8" width="24" height="5.5" rx="1.5" fill="#5c361a" stroke={INK} strokeWidth="1.8" />
-          <rect x="49" y="6" width="8" height="9" rx="1.5" fill="#42240f" stroke={INK} strokeWidth="1.6" />
-          {/* Pear body */}
-          <ellipse cx="17" cy="11" rx="15" ry="12" fill="#c27a38" stroke={INK} strokeWidth="2.2" />
-          <ellipse cx="15" cy="10" rx="12" ry="9" fill="#d99552" opacity="0.55" />
-          <circle cx="19" cy="11" r="4.2" fill="#3a200e" stroke="#f6d57a" strokeWidth="1.1" />
-          <line x1="9" y1="9.5" x2="48" y2="9.5" stroke="#fef3c7" strokeWidth="0.7" />
-          <line x1="9" y1="12.5" x2="48" y2="12.5" stroke="#fef3c7" strokeWidth="0.7" />
+        <g transform="translate(26, 63) rotate(-25)">
+          <rect x="28" y="8" width="23.5" height="5" rx="1.2" fill="#4f321c" stroke={LINE} strokeWidth="1.05" />
+          <rect x="49" y="6.2" width="7.5" height="8.5" rx="1.2" fill="#3b2312" stroke={LINE} strokeWidth="0.95" />
+          <ellipse cx="17" cy="11" rx="14.5" ry="11.5" fill="#9c6638" stroke={LINE} strokeWidth="1.25" />
+          <ellipse cx="14.5" cy="9.8" rx="10.5" ry="7.8" fill="#bd8450" opacity="0.52" />
+          <circle cx="19" cy="11" r="3.9" fill="#331e0f" stroke="#d6b672" strokeWidth="0.85" />
+          <line x1="9" y1="9.6" x2="48" y2="9.6" stroke="#efe6d3" strokeWidth="0.6" />
+          <line x1="9" y1="12.4" x2="48" y2="12.4" stroke="#efe6d3" strokeWidth="0.6" />
         </g>
       );
     case 'basket':
       return (
         <g transform="translate(56, 70)">
-          <path d="M5 10 C5 -2, 23 -2, 23 10" fill="none" stroke="#855226" strokeWidth="2.6" />
-          {/* Lavender & roses */}
-          <circle cx="9" cy="9" r="3.6" fill="#a855f7" stroke={INK} strokeWidth="1.1" />
-          <circle cx="15" cy="7" r="4" fill="#e11d48" stroke={INK} strokeWidth="1.1" />
-          <circle cx="20" cy="9.5" r="3.4" fill="#c084fc" stroke={INK} strokeWidth="1.1" />
-          <circle cx="12" cy="11" r="2.6" fill="#22c55e" />
-          {/* Woven basket */}
-          <path d="M3 11 L25 11 L22 23 Q14 26 6 23 Z" fill="#c89248" stroke={INK} strokeWidth="2" />
-          <path d="M4 15 L24 15 M5 19 L23 19 M10 11 L10 24 M18 11 L18 24" stroke="#7c4e18" strokeWidth="1.2" />
+          <path d="M5 10 C5 -1, 23 -1, 23 10" fill="none" stroke="#754d2b" strokeWidth="2.1" />
+          {/* Alpine herbs, poppies, lavender & white edelweiss */}
+          <circle cx="12" cy="10.5" r="3.2" fill="#496643" />
+          <circle cx="18" cy="10.5" r="2.8" fill="#3e5939" />
+          <circle cx="8.5" cy="8.8" r="3.1" fill="#8b6fa3" stroke={LINE_SOFT} strokeWidth="0.65" />
+          <circle cx="14.8" cy="7.2" r="3.4" fill="#a63c3a" stroke={LINE_SOFT} strokeWidth="0.65" />
+          <circle cx="20.2" cy="9.2" r="2.7" fill="#efe9da" stroke={LINE_SOFT} strokeWidth="0.6" />
+          <circle cx="20.2" cy="9.2" r="0.9" fill="#c9a35b" />
+          {/* Woven willow basket */}
+          <path d="M3 11 L25 11 L22 22.8 Q14 25.5 6 22.8 Z" fill="#a37a47" stroke={LINE} strokeWidth="1.15" />
+          <path d="M4 15 H24 M5 19 H23 M10 11 V23.8 M18 11 V23.8" stroke="#664823" strokeWidth="0.9" />
         </g>
       );
     case 'shears':
       return (
         <g transform="translate(65, 62) rotate(12)">
-          <path d="M10 18 L2 0 L8 15 Z" fill="#e2e8f0" stroke={INK} strokeWidth="1.6" />
-          <path d="M10 18 L18 0 L12 15 Z" fill="#cbd5e1" stroke={INK} strokeWidth="1.6" />
-          <circle cx="10" cy="17" r="1.8" fill="#facc15" stroke={INK} strokeWidth="1" />
-          <circle cx="6.5" cy="24" r="3.8" fill="none" stroke="#facc15" strokeWidth="2.4" />
-          <circle cx="13.5" cy="24" r="3.8" fill="none" stroke="#facc15" strokeWidth="2.4" />
+          <path d="M10 18 L2.5 1 L8 15 Z" fill="#bfc7cf" stroke={LINE} strokeWidth="0.95" />
+          <path d="M10 18 L17.5 1 L12 15 Z" fill="#9da6b0" stroke={LINE} strokeWidth="0.95" />
+          <circle cx="10" cy="17" r="1.6" fill="#c9a35b" stroke={LINE} strokeWidth="0.65" />
+          <circle cx="6.5" cy="24" r="3.5" fill="none" stroke="#c9a35b" strokeWidth="1.9" />
+          <circle cx="13.5" cy="24" r="3.5" fill="none" stroke="#c9a35b" strokeWidth="1.9" />
         </g>
       );
     case 'hatchet':
       return (
         <g transform="translate(66, 56) rotate(16)">
-          <rect x="6" y="6" width="4.5" height="32" rx="2" fill="#6b4226" stroke={INK} strokeWidth="1.9" />
-          <path
-            d="M8 4 L21 1 C24 8, 23 15, 19 20 L8 15 Z"
-            fill="#94a3b8"
-            stroke={INK}
-            strokeWidth="2.1"
-          />
-          <path d="M19 3 C22 8, 21 14, 18 18" fill="none" stroke="#f8fafc" strokeWidth="1.8" />
+          <rect x="6" y="6" width="4" height="32" rx="1.6" fill="#5c3b23" stroke={LINE} strokeWidth="1.1" />
+          <path d="M8 4 L20.5 1.5 C23.5 8, 22.5 15, 18.5 19.5 L8 15 Z" fill="#7c858f" stroke={LINE} strokeWidth="1.15" />
+          <path d="M18.8 3.2 C21.5 8, 20.5 14, 17.5 17.8" fill="none" stroke="#dbe1e6" strokeWidth="1.3" opacity="0.78" />
         </g>
       );
-    case 'cutlass':
+    case 'falchion':
       return (
-        <g transform="translate(66, 36) rotate(14)">
+        <g transform="translate(66, 37) rotate(14)">
           <path
-            d="M12 44 C22 28, 21 12, 13 0 C11 14, 13 28, 7 42 Z"
-            fill="#e2e8f0"
-            stroke={INK}
-            strokeWidth="2.1"
+            d="M12 43 C21 28, 20 12, 13 1 C11 14, 13 28, 7 41 Z"
+            fill="#b8c0c8"
+            stroke={LINE}
+            strokeWidth="1.2"
             strokeLinejoin="round"
           />
-          <path d="M14 6 C17 18, 17 28, 11 40" fill="none" stroke="#ffffff" strokeWidth="1.3" opacity="0.8" />
-          <path d="M3 42 Q10 38 17 44 Q14 52 7 50" fill="none" stroke="#eab308" strokeWidth="3.2" strokeLinecap="round" />
-          <line x1="8" y1="43" x2="5" y2="52" stroke="#451a03" strokeWidth="4" strokeLinecap="round" />
+          <path d="M14 6 C17 18, 16.5 28, 11 39.5" fill="none" stroke="#eef2f5" strokeWidth="1" opacity="0.7" />
+          <path d="M3.5 41.5 Q10 38.5 17 43.5" fill="none" stroke="#c9a35b" strokeWidth="2.6" strokeLinecap="round" />
+          <line x1="8" y1="42.5" x2="5.5" y2="51.5" stroke="#422616" strokeWidth="3.3" strokeLinecap="round" />
+          <circle cx="5.2" cy="52" r="2" fill="#c9a35b" stroke={LINE} strokeWidth="0.7" />
         </g>
       );
     case 'books':
       return (
         <g transform="translate(55, 65) rotate(-8)">
-          <rect x="2" y="16" width="24" height="7" rx="1.5" fill="#7f1d1d" stroke={INK} strokeWidth="1.8" />
-          <line x1="5" y1="19.5" x2="23" y2="19.5" stroke="#fef3c7" strokeWidth="1.8" />
-          <rect x="0" y="9" width="24" height="7" rx="1.5" fill="#065f46" stroke={INK} strokeWidth="1.8" />
-          <line x1="3" y1="12.5" x2="21" y2="12.5" stroke="#fde68a" strokeWidth="1.5" />
-          <rect x="3" y="2" width="21" height="7" rx="1.5" fill="#1e3a8a" stroke={INK} strokeWidth="1.8" />
-          {/* White feather quill */}
-          <path d="M18 3 Q28 -10 32 -14 Q26 -2 19 4" fill="#f8fafc" stroke={INK} strokeWidth="1.3" />
+          <rect x="2" y="16" width="23.5" height="6.8" rx="1.2" fill="#632325" stroke={LINE} strokeWidth="1.05" />
+          <line x1="5" y1="19.4" x2="22.5" y2="19.4" stroke="#e8dcc0" strokeWidth="1.5" />
+          <rect x="0" y="9.2" width="23.5" height="6.8" rx="1.2" fill="#244a3c" stroke={LINE} strokeWidth="1.05" />
+          <line x1="3" y1="12.6" x2="20.5" y2="12.6" stroke="#decfa8" strokeWidth="1.3" />
+          <rect x="3" y="2.4" width="20.5" height="6.8" rx="1.2" fill="#2b3d59" stroke={LINE} strokeWidth="1.05" />
+          <path d="M18 3 Q27 -9 31 -13 Q25 -2 19 4" fill="#efeae0" stroke={LINE_SOFT} strokeWidth="0.8" />
         </g>
       );
-    case 'tape':
+    case 'spool':
       return (
         <g>
-          {/* Draped yellow tailor's measuring tape around neck */}
+          {/* Draped parchment weaver's ribbon */}
           <path
-            d="M36 58 L33 88 L39 88 L41 61 M56 61 L58 84 L64 84 L60 58"
-            fill="#facc15"
-            stroke={INK}
-            strokeWidth="1.6"
+            d="M36 58 L33.5 87 L38.5 87 L40.8 61 M56.2 61 L58.2 83 L63.2 83 L60 58"
+            fill="#d9c28a"
+            stroke={LINE}
+            strokeWidth="0.95"
           />
-          <g stroke={INK} strokeWidth="1">
-            <line x1="34" y1="68" x2="37" y2="68" />
-            <line x1="34" y1="75" x2="37" y2="75" />
-            <line x1="33.5" y1="82" x2="36.5" y2="82" />
-            <line x1="59" y1="68" x2="62" y2="68" />
-            <line x1="59" y1="76" x2="62" y2="76" />
+          <g stroke={LINE_SOFT} strokeWidth="0.75">
+            <line x1="34.2" y1="68" x2="36.8" y2="68" />
+            <line x1="34.2" y1="75" x2="36.8" y2="75" />
+            <line x1="33.8" y1="82" x2="36.4" y2="82" />
+            <line x1="59" y1="68" x2="61.5" y2="68" />
+            <line x1="59" y1="76" x2="61.5" y2="76" />
           </g>
-          {/* Golden spool in hand */}
+          {/* Burgundy & bronze thread spool */}
           <g transform="translate(69, 73)">
-            <rect x="0" y="2" width="11" height="12" rx="1" fill="#dc2626" stroke={INK} strokeWidth="1.6" />
-            <rect x="-1.5" y="0" width="14" height="3" rx="1" fill="#d97706" stroke={INK} strokeWidth="1.3" />
-            <rect x="-1.5" y="13" width="14" height="3" rx="1" fill="#d97706" stroke={INK} strokeWidth="1.3" />
+            <rect x="0" y="2" width="10.5" height="11.5" rx="0.9" fill="#82292d" stroke={LINE} strokeWidth="0.95" />
+            <rect x="-1.2" y="0.2" width="13" height="2.6" rx="0.8" fill="#8c6230" stroke={LINE} strokeWidth="0.8" />
+            <rect x="-1.2" y="12.6" width="13" height="2.6" rx="0.8" fill="#8c6230" stroke={LINE} strokeWidth="0.8" />
           </g>
         </g>
       );
     case 'censer':
       return (
         <g>
-          {/* Doctor's tall cane on left */}
-          <line x1="18" y1="42" x2="15" y2="106" stroke="#1c1917" strokeWidth="3.6" strokeLinecap="round" />
-          <circle cx="18" cy="40" r="4.2" fill="#e2b857" stroke={INK} strokeWidth="1.6" />
-          {/* Swinging golden incense censer on right */}
+          {/* Dark ash cane on left */}
+          <line x1="18" y1="42" x2="15" y2="107" stroke="#26211e" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="18" cy="40" r="3.8" fill="#c9a35b" stroke={LINE} strokeWidth="0.95" />
+          {/* Swinging antique brass censer */}
           <g transform="translate(68, 66)">
-            <circle cx="10" cy="22" r="14" fill={`url(#glow-a-${uid})`} />
-            <line x1="10" y1="0" x2="10" y2="14" stroke="#e2b857" strokeWidth="1.8" strokeDasharray="2 1.2" />
-            <circle cx="10" cy="21" r="7" fill="#d4af37" stroke={INK} strokeWidth="1.9" />
-            <circle cx="8" cy="19" r="1.2" fill="#fef08a" />
-            <circle cx="12" cy="21" r="1.2" fill="#fef08a" />
-            <path d="M9 13 Q14 8 10 3" fill="none" stroke="#fde68a" strokeWidth="1.8" opacity="0.65" className="anim-tos-smoke" />
+            <circle cx="10" cy="21" r="14" fill={`url(#glow-a-${uid})`} />
+            <line x1="10" y1="0" x2="10" y2="14" stroke="#c9a35b" strokeWidth="1.3" strokeDasharray="2 1.2" />
+            <circle cx="10" cy="21" r="6.5" fill="#b89044" stroke={LINE} strokeWidth="1.1" />
+            <circle cx="8" cy="19.2" r="1" fill="#f7e3a8" />
+            <circle cx="12" cy="21" r="1" fill="#f7e3a8" />
+            <path
+              d="M9 13 Q14 8 10 3"
+              fill="none"
+              stroke="#e8dec6"
+              strokeWidth="1.5"
+              opacity="0.58"
+              className="anim-tos-smoke"
+            />
           </g>
         </g>
       );
     case 'mapstaff':
       return (
         <g>
-          <line x1="78" y1="24" x2="74" y2="106" stroke="#5c361a" strokeWidth="3.8" strokeLinecap="round" />
-          <path d="M77 30 L85 34" stroke="#5c361a" strokeWidth="2.4" strokeLinecap="round" />
-          <circle cx="85" cy="38" r="3.4" fill="#fbbf24" stroke={INK} strokeWidth="1.4" />
+          <path
+            d="M78 24 C76 52, 77 78, 74 107"
+            fill="none"
+            stroke="#543822"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          <path d="M77 30 L85 34" stroke="#543822" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="85" cy="38" r="8" fill={`url(#glow-a-${uid})`} />
+          <circle cx="85" cy="38" r="3" fill="#e8bf68" stroke={LINE} strokeWidth="0.9" />
         </g>
       );
     case 'halberd':
       return (
-        <g transform="translate(24, 78)">
-          {/* Ring of iron keys at belt */}
-          <circle cx="0" cy="0" r="4.5" fill="none" stroke="#d4af37" strokeWidth="2" />
-          <line x1="-2" y1="4" x2="-4" y2="13" stroke="#94a3b8" strokeWidth="2" />
-          <line x1="2" y1="4" x2="4" y2="12" stroke="#cbd5e1" strokeWidth="2" />
+        <g transform="translate(24, 79)">
+          <circle cx="0" cy="0" r="4" fill="none" stroke="#c9a35b" strokeWidth="1.5" />
+          <line x1="-1.8" y1="3.5" x2="-3.6" y2="12" stroke="#8b949e" strokeWidth="1.6" />
+          <line x1="1.8" y1="3.5" x2="3.6" y2="11" stroke="#b0b8c0" strokeWidth="1.6" />
         </g>
       );
     default:
@@ -880,20 +913,16 @@ function renderFrontProps(s: CharacterSkin, uid: string) {
 
 function renderHat(s: CharacterSkin) {
   switch (s.hat) {
-    case 'fedora':
+    case 'brimmed':
       return (
         <g>
-          <ellipse cx="48" cy="30" rx="29" ry="7" fill={s.hatShade} stroke={INK} strokeWidth="2.6" />
-          <ellipse cx="48" cy="29" rx="28" ry="5.5" fill={s.hatColor} />
-          <path
-            d="M27 28 C29 10, 38 7, 48 12 C58 7, 67 10, 69 28 Z"
-            fill={s.hatColor}
-            stroke={INK}
-            strokeWidth="2.6"
-          />
-          <path d="M48 12 C58 7, 67 10, 69 28 L55 29 Z" fill={s.hatShade} opacity="0.45" />
-          <path d="M27.5 24.5 Q48 29.5 68.5 24.5" fill="none" stroke={s.accent} strokeWidth="4.6" />
-          <path d="M33 17 Q41 13 46 15" fill="none" stroke="#ffffff" strokeWidth="1.6" opacity="0.2" strokeLinecap="round" />
+          <ellipse cx="48" cy="30" rx="28" ry="6.2" fill={s.hatShade} stroke={LINE} strokeWidth="1.35" />
+          <ellipse cx="48" cy="29" rx="26.5" ry="4.8" fill={s.hatColor} />
+          <path d="M27.5 28 C30 11, 66 11, 68.5 28 Z" fill={s.hatColor} stroke={LINE} strokeWidth="1.35" />
+          <path d="M49 14 C60 14, 67 19, 68.5 28 L53 29 Z" fill={s.hatShade} opacity="0.45" />
+          <path d="M28 24.8 Q48 29 68 24.8" fill="none" stroke={s.accent} strokeWidth="3.8" />
+          {/* Brass buckle on hatband */}
+          <rect x="44.5" y="23.8" width="7" height="4.4" rx="0.8" fill="#c9a35b" stroke={LINE} strokeWidth="0.7" />
         </g>
       );
     case 'hood':
@@ -901,204 +930,215 @@ function renderHat(s: CharacterSkin) {
       return (
         <g>
           <path
-            d="M19 52 C15 18, 31 5, 48 5 C65 5, 81 18, 77 52 C71 33, 62 22, 48 22 C34 22, 25 33, 19 52 Z"
+            d="M20 52 C16 19, 31 6, 48 6 C65 6, 80 19, 76 52 C70 33, 61 23, 48 23 C35 23, 26 33, 20 52 Z"
             fill={s.hatColor}
-            stroke={INK}
-            strokeWidth="2.6"
+            stroke={LINE}
+            strokeWidth="1.4"
             strokeLinejoin="round"
           />
           <path
-            d="M48 5 C65 5, 81 18, 77 52 C71 33, 62 22, 48 22 Z"
+            d="M48 6 C65 6, 80 19, 76 52 C70 33, 61 23, 48 23 Z"
             fill={s.hatShade}
-            opacity="0.38"
+            opacity="0.42"
           />
-          <path d="M25 27 Q36 16 48 16 Q60 16 71 27" fill="none" stroke={s.accent} strokeWidth="2" opacity="0.7" />
+          <path d="M26 27 Q36 17 48 17 Q60 17 70 27" fill="none" stroke={s.accent} strokeWidth="1.5" opacity="0.72" />
           {s.hat === 'hood' && (
-            <path d="M39 7 L48 1 L57 7" fill={s.hatColor} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+            <path d="M40 8 L48 2 L56 8" fill={s.hatColor} stroke={LINE} strokeWidth="1.15" strokeLinejoin="round" />
           )}
         </g>
       );
-    case 'victorian':
+    case 'hennin':
       return (
         <g>
-          <ellipse cx="48" cy="27" rx="31" ry="7.5" fill={s.hatColor} stroke={INK} strokeWidth="2.5" />
-          <path d="M28 26 Q48 4 68 26 Z" fill={s.hatColor} stroke={INK} strokeWidth="2.5" />
-          <path d="M29 24 Q48 28 67 24" fill="none" stroke={s.accent} strokeWidth="2.5" />
-          {/* Rose & feather on brim */}
-          <path d="M60 19 Q74 6 77 14 Q68 20 62 22 Z" fill="#f43f5e" stroke={INK} strokeWidth="1.4" />
-          <circle cx="59" cy="21" r="5" fill="#e11d48" stroke={INK} strokeWidth="1.5" />
-          <circle cx="59" cy="21" r="2.2" fill="#fda4af" />
-          {/* Sheer veil */}
-          <path d="M21 29 Q15 44 26 51" fill="none" stroke="#fbcfe8" strokeWidth="2.6" opacity="0.55" />
-        </g>
-      );
-    case 'tricorn':
-      return (
-        <g>
+          {/* Flowing gossamer ivory medieval veil */}
           <path
-            d="M14 31 C20 12, 37 8, 48 5 C59 8, 76 12, 82 31 Q63 25 48 31 Q33 25 14 31 Z"
+            d="M48 3 C29 14, 17 30, 14 55 Q20 56 24 52 C26 35, 34 22, 48 16 Z"
+            fill="#ebe3d5"
+            fillOpacity="0.62"
+            stroke={LINE_SOFT}
+            strokeWidth="0.8"
+          />
+          {/* Graceful conical medieval velvet hennin */}
+          <path
+            d="M32 27 L48 2 L64 27 Q48 23 32 27 Z"
             fill={s.hatColor}
-            stroke={INK}
-            strokeWidth="2.6"
+            stroke={LINE}
+            strokeWidth="1.3"
             strokeLinejoin="round"
           />
-          <path d="M18 28 Q48 11 78 28" fill="none" stroke={s.accent} strokeWidth="2.8" />
-          <path d="M48 9 L48 25" stroke={s.hatShade} strokeWidth="2" opacity="0.6" />
-          <circle cx="48" cy="18" r="3.6" fill={s.accent} stroke={INK} strokeWidth="1.3" />
+          <path d="M48 2 L64 27 Q56 25 48 25 Z" fill={s.hatShade} opacity="0.48" />
+          {/* Golden pearl circlet brow band */}
+          <path d="M27 29 Q48 22 69 29" fill="none" stroke={s.accent} strokeWidth="2.8" strokeLinecap="round" />
+          <circle cx="48" cy="24.8" r="2.2" fill="#8f2934" stroke={s.accent} strokeWidth="0.9" />
+        </g>
+      );
+    case 'furcap':
+      return (
+        <g>
+          {/* Noble alpine fur-trimmed wool cap */}
+          <path d="M24 28 C25 11, 71 11, 72 28 Z" fill={s.hatColor} stroke={LINE} strokeWidth="1.35" />
+          <path d="M49 12 C62 13, 71 19, 72 28 H49 Z" fill={s.hatShade} opacity="0.42" />
+          {/* Muted sable-fur brim */}
+          <path
+            d="M20 30 Q48 21 76 30 Q74 37 48 33 Q22 37 20 30 Z"
+            fill="#4d3f34"
+            stroke={LINE}
+            strokeWidth="1.2"
+          />
+          {/* Brass crest clasp & feather */}
+          <path d="M58 21 Q71 7 76 13 Q68 19 60 23 Z" fill="#e6dcc8" stroke={LINE_SOFT} strokeWidth="0.8" />
+          <polygon points="48,18 52,23 48,27 44,23" fill={s.accent} stroke={LINE} strokeWidth="0.8" />
         </g>
       );
     case 'helm':
       return (
         <g>
-          {/* Flowing red crest plume */}
+          {/* Flowing muted burgundy horsehair crest */}
           <path
-            d="M46 1 C67 -1, 75 11, 70 23 C63 17, 55 15, 46 17 Z"
+            d="M46 2 C66 0, 74 11, 69 23 C62 17, 54 15, 46 17 Z"
             fill={s.accent}
-            stroke={INK}
-            strokeWidth="2.2"
+            stroke={LINE}
+            strokeWidth="1.2"
           />
-          <path d="M51 5 C63 5, 68 12, 65 18" fill="none" stroke="#fca5a5" strokeWidth="2" opacity="0.55" />
-          {/* Steel helm */}
+          <path d="M51 6 C62 6, 67 12, 64 18" fill="none" stroke="#c97a7e" strokeWidth="1.3" opacity="0.45" />
+          {/* Open brushed-steel sallet/barbute helm */}
           <path
-            d="M23 41 C22 14, 33 9, 48 9 C63 9, 74 14, 73 41 L66 41 L66 30 L30 30 L30 41 Z"
+            d="M24 41 C23 15, 34 10, 48 10 C62 10, 73 15, 72 41 L65 41 L65 30 L31 30 L31 41 Z"
             fill={s.hatColor}
-            stroke={INK}
-            strokeWidth="2.6"
+            stroke={LINE}
+            strokeWidth="1.4"
           />
-          <path d="M48 9 C63 9, 74 14, 73 41 L66 41 L66 30 L48 30 Z" fill={s.hatShade} opacity="0.38" />
-          <path d="M32 15 Q38 11 45 12" fill="none" stroke="#f8fafc" strokeWidth="3" strokeLinecap="round" opacity="0.65" />
-          {/* Nose guard */}
-          <rect x="45.5" y="25" width="5" height="14" rx="1.5" fill="#cbd5e1" stroke={INK} strokeWidth="1.6" />
-          {/* Rivets */}
-          <circle cx="29" cy="27" r="1.4" fill="#1e293b" />
-          <circle cx="67" cy="27" r="1.4" fill="#1e293b" />
+          <path d="M48 10 C62 10, 73 15, 72 41 L65 41 L65 30 L48 30 Z" fill={s.hatShade} opacity="0.42" />
+          <path d="M32 16 Q38 12 45 13" fill="none" stroke="#eef2f5" strokeWidth="2.4" strokeLinecap="round" opacity="0.55" />
+          {/* Brass trim band & nasal guard */}
+          <path d="M27 29.5 H69" stroke="#c9a35b" strokeWidth="1.6" />
+          <rect x="46" y="25" width="4" height="13.5" rx="1.2" fill="#b4bcc4" stroke={LINE} strokeWidth="0.9" />
         </g>
       );
-    case 'witch':
+    case 'magehat':
       return (
         <g>
-          <ellipse cx="48" cy="30" rx="34" ry="7.5" fill={s.hatColor} stroke={INK} strokeWidth="2.6" />
-          <ellipse cx="48" cy="30" rx="31" ry="5.5" fill="none" stroke={s.accent} strokeWidth="1" opacity="0.4" />
+          <ellipse cx="48" cy="30" rx="33" ry="6.8" fill={s.hatShade} stroke={LINE} strokeWidth="1.35" />
+          <ellipse cx="48" cy="29.2" rx="31.5" ry="5.5" fill={s.hatColor} />
+          <ellipse cx="48" cy="29.2" rx="29.5" ry="4.5" fill="none" stroke={s.accent} strokeWidth="0.9" opacity="0.65" />
+          {/* Soft crooked antique European mage crown */}
           <path
-            d="M25 29 L41 2 L57 4 L52 10 L69 29 Z"
+            d="M26 28.5 L42 3 C48 2, 55 5, 58 8 L52 12 L68 28.5 Z"
             fill={s.hatColor}
-            stroke={INK}
-            strokeWidth="2.6"
+            stroke={LINE}
+            strokeWidth="1.35"
             strokeLinejoin="round"
           />
-          <path d="M27 26 Q48 30 67 26" fill="none" stroke="#7c3aed" strokeWidth="5" />
-          <rect x="41.5" y="22.5" width="13" height="6.5" rx="1.5" fill={s.accent} stroke={INK} strokeWidth="1.8" />
-          <rect x="44.5" y="24.5" width="7" height="2.6" fill="#2f145c" />
+          <path d="M48 4 L68 28.5 L51 29 Z" fill={s.hatShade} opacity="0.4" />
+          <path d="M28 26 Q48 30 66 26" fill="none" stroke="#c9a35b" strokeWidth="2.6" />
+          <circle cx="48" cy="27.2" r="2.1" fill="#ebe5d5" stroke="#c9a35b" strokeWidth="0.8" />
         </g>
       );
-    case 'tophat':
+    case 'chaperon':
       return (
         <g>
-          <ellipse cx="48" cy="29" rx="28" ry="6" fill={s.hatColor} stroke={INK} strokeWidth="2.6" />
-          <path d="M30 28 L27 2 Q48 -1 69 2 L66 28 Z" fill={s.hatColor} stroke={INK} strokeWidth="2.6" />
-          <path d="M32 6 L34 25" stroke="#ffffff" strokeWidth="4" opacity="0.16" strokeLinecap="round" />
-          <rect x="29.5" y="21.5" width="37" height="5.2" fill="#991b1b" stroke={INK} strokeWidth="1.2" />
-          <rect x="44" y="21.5" width="8" height="5.2" fill={s.accent} />
+          {/* Classic late-medieval velvet chaperon / noble bonnet */}
+          <path
+            d="M20 29 C17 14, 34 7, 48 8 C64 7, 79 14, 76 29 Q48 24 20 29 Z"
+            fill={s.hatColor}
+            stroke={LINE}
+            strokeWidth="1.35"
+          />
+          <path d="M49 8 C64 8, 79 14, 76 29 Q62 26 49 26 Z" fill={s.hatShade} opacity="0.44" />
+          <path d="M23 26 Q48 30 73 26" fill="none" stroke={s.accent} strokeWidth="2.2" />
+          {/* Subtle velvet liripipe fold hanging left */}
+          <path d="M22 26 Q15 36 20 45" fill="none" stroke={s.hatColor} strokeWidth="4.2" strokeLinecap="round" />
+          {/* Antique jewel brooch & cream plume */}
+          <path d="M56 17 Q70 3 76 11 Q67 16 58 19 Z" fill="#e8dfd0" stroke={LINE_SOFT} strokeWidth="0.75" />
+          <circle cx="56" cy="19" r="2.6" fill={s.accent} stroke={LINE} strokeWidth="0.7" />
         </g>
       );
-    case 'ranger':
+    case 'bycocket':
       return (
         <g>
-          <path d="M18 30 Q48 18 78 32 Q48 37 18 30 Z" fill={s.hatShade} stroke={INK} strokeWidth="2.5" />
-          <path d="M27 29 Q40 4 68 27 Z" fill={s.hatColor} stroke={INK} strokeWidth="2.5" />
-          <path d="M28 26 Q48 30 66 26" fill="none" stroke="#78350f" strokeWidth="3.2" />
-          {/* Pheasant feather */}
-          <path d="M59 20 Q76 1 81 10 Q72 17 61 23 Z" fill={s.accent} stroke={INK} strokeWidth="1.7" />
-          <path d="M62 21 Q72 12 78 9" fill="none" stroke="#b45309" strokeWidth="1.4" />
+          {/* Authentic medieval archer's bycocket hat */}
+          <path d="M17 30 Q48 18 79 31 Q48 36 17 30 Z" fill={s.hatShade} stroke={LINE} strokeWidth="1.3" />
+          <path d="M27 29 Q41 6 68 27 Z" fill={s.hatColor} stroke={LINE} strokeWidth="1.3" />
+          <path d="M29 26 Q48 29.5 66 26" fill="none" stroke="#5e3e22" strokeWidth="2.5" />
+          <path d="M59 20 Q74 3 80 11 Q71 17 61 23 Z" fill={s.accent} stroke={LINE_SOFT} strokeWidth="0.85" />
+          <path d="M62 21 Q71 12 77 10" fill="none" stroke="#8c5a2b" strokeWidth="1" />
         </g>
       );
-    case 'bandana':
-    case 'pirate':
+    case 'coif':
+    case 'sellsword':
       return (
         <g>
           <path
-            d="M23 36 C22 15, 35 10, 48 10 C61 10, 74 15, 73 36 Q48 27 23 36 Z"
+            d="M24 35 C23 16, 35 11, 48 11 C61 11, 73 16, 72 35 Q48 27 24 35 Z"
             fill={s.hatColor}
-            stroke={INK}
-            strokeWidth="2.5"
+            stroke={LINE}
+            strokeWidth="1.3"
           />
-          <path d="M70 29 L84 35 L78 41 L68 35 Z" fill={s.hatColor} stroke={INK} strokeWidth="2.1" />
-          <path d="M71 33 L82 44 L74 47 L67 37 Z" fill={s.hatShade} stroke={INK} strokeWidth="1.8" />
-          <path d="M25 32 Q48 24 71 32" fill="none" stroke={s.accent} strokeWidth="2.2" opacity="0.8" />
-          {s.hat === 'pirate' && (
-            <g transform="translate(48, 21)">
-              <circle cx="0" cy="-1" r="4.2" fill="#facc15" stroke={INK} strokeWidth="1.1" />
-              <line x1="-5" y1="3" x2="5" y2="-4" stroke="#facc15" strokeWidth="1.5" />
-              <line x1="5" y1="3" x2="-5" y2="-4" stroke="#facc15" strokeWidth="1.5" />
-            </g>
-          )}
+          <path d="M48 11 C61 11, 73 16, 72 35 Q60 31 48 31 Z" fill={s.hatShade} opacity="0.38" />
+          {/* Tied cloth tails */}
+          <path d="M69 29 L82 34 L77 39 L67 34 Z" fill={s.hatColor} stroke={LINE} strokeWidth="1" />
+          <path d="M70 33 L80 42 L73 45 L66 36 Z" fill={s.hatShade} stroke={LINE} strokeWidth="0.95" />
+          <path d="M25.5 31.5 Q48 24 70.5 31.5" fill="none" stroke={s.accent} strokeWidth="1.8" opacity="0.78" />
         </g>
       );
     case 'beret':
       return (
         <g>
           <path
-            d="M19 30 C16 11, 44 5, 72 17 C78 21, 74 30, 68 30 Q45 25 19 30 Z"
+            d="M20 30 C17 12, 44 6, 71 17 C77 21, 73 29.5, 67 29.5 Q45 25 20 30 Z"
             fill={s.hatColor}
-            stroke={INK}
-            strokeWidth="2.5"
+            stroke={LINE}
+            strokeWidth="1.3"
           />
-          <path d="M26 20 Q42 12 61 17" fill="none" stroke="#ffffff" strokeWidth="2.4" opacity="0.2" strokeLinecap="round" />
-          <path d="M61 17 Q79 2 83 12 Q72 18 63 21 Z" fill={s.accent} stroke={INK} strokeWidth="1.7" />
-          <circle cx="62" cy="19" r="3" fill="#facc15" stroke={INK} strokeWidth="1.2" />
+          <path d="M27 20 Q42 13 60 17" fill="none" stroke="#ffffff" strokeWidth="1.8" opacity="0.16" strokeLinecap="round" />
+          <path d="M60 17 Q77 3 81 12 Q71 18 62 21 Z" fill={s.accent} stroke={LINE_SOFT} strokeWidth="0.85" />
+          <circle cx="61" cy="19" r="2.4" fill="#c9a35b" stroke={LINE} strokeWidth="0.7" />
         </g>
       );
-    case 'bonnet':
+    case 'wimple':
       return (
         <g>
+          {/* Soft draped linen alpine headscarf / wimple */}
           <path
-            d="M18 46 C15 14, 31 6, 48 6 C65 6, 81 14, 78 46 C72 30, 64 21, 48 21 C32 21, 24 30, 18 46 Z"
+            d="M19 46 C16 15, 31 7, 48 7 C65 7, 80 15, 77 46 C71 30, 63 22, 48 22 C33 22, 25 30, 19 46 Z"
             fill={s.hatColor}
-            stroke={INK}
-            strokeWidth="2.5"
+            stroke={LINE}
+            strokeWidth="1.25"
           />
-          <path
-            d="M23 29 Q34 15 48 15 Q62 15 73 29"
-            fill="none"
-            stroke="#ffffff"
-            strokeWidth="3.5"
-            strokeDasharray="3 2"
-          />
-          <path d="M23 44 Q28 54 35 58 M73 44 Q68 54 61 58" fill="none" stroke={s.hatColor} strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M48 7 C65 7, 80 15, 77 46 C71 30, 63 22, 48 22 Z" fill={s.hatShade} opacity="0.34" />
+          <path d="M24 29 Q35 16 48 16 Q61 16 72 29" fill="none" stroke="#f7f3eb" strokeWidth="2.1" opacity="0.75" />
+          <path d="M24 44 Q29 53 35 57 M72 44 Q67 53 61 57" fill="none" stroke={s.hatColor} strokeWidth="2.6" strokeLinecap="round" />
         </g>
       );
-    case 'bowler':
+    case 'roundlet':
       return (
         <g>
-          <ellipse cx="48" cy="30" rx="26" ry="6" fill={s.hatColor} stroke={INK} strokeWidth="2.5" />
-          <path d="M27 29 C27 7, 69 7, 69 29 Z" fill={s.hatColor} stroke={INK} strokeWidth="2.5" />
-          <path d="M34 17 Q42 11 52 12" fill="none" stroke="#ffffff" strokeWidth="2.8" opacity="0.22" strokeLinecap="round" />
-          <path d="M28 26 Q48 30 68 26" fill="none" stroke={s.coat} strokeWidth="4.2" />
+          {/* Padded medieval physician/apothecary roundlet cap */}
+          <ellipse cx="48" cy="27.5" rx="25" ry="6.2" fill={s.hatShade} stroke={LINE} strokeWidth="1.3" />
+          <path d="M26 27 C27 11, 69 11, 70 27 Z" fill={s.hatColor} stroke={LINE} strokeWidth="1.3" />
+          <path d="M24 27 Q48 32 72 27" fill="none" stroke={s.coat} strokeWidth="4" strokeLinecap="round" />
+          <circle cx="48" cy="27.5" r="2" fill={s.accent} />
         </g>
       );
     case 'furhood':
       return (
         <g>
+          <path d="M18 52 C15 17, 30 7, 48 7 C66 7, 81 17, 78 52 Z" fill={s.hatColor} stroke={LINE} strokeWidth="1.4" />
+          <path d="M48 7 C66 7, 81 17, 78 52 H48 Z" fill={s.hatShade} opacity="0.32" />
+          {/* Natural textured shearling / wolf fur trim */}
           <path
-            d="M17 52 C14 16, 30 6, 48 6 C66 6, 82 16, 79 52 Z"
-            fill={s.hatColor}
-            stroke={INK}
-            strokeWidth="2.6"
-          />
-          {/* Fluffy wolf-fur rim */}
-          <path
-            d="M22 50 C19 25, 31 15, 48 15 C65 15, 77 25, 74 50"
+            d="M23 50 C20 26, 31 16, 48 16 C65 16, 76 26, 73 50"
             fill="none"
             stroke={s.accent}
-            strokeWidth="9.5"
+            strokeWidth="8.5"
             strokeLinecap="round"
           />
           <path
-            d="M22 50 C19 25, 31 15, 48 15 C65 15, 77 25, 74 50"
+            d="M23 50 C20 26, 31 16, 48 16 C65 16, 76 26, 73 50"
             fill="none"
-            stroke="#c9bda6"
-            strokeWidth="2.5"
-            strokeDasharray="4 4"
+            stroke="#9e927c"
+            strokeWidth="2.2"
+            strokeDasharray="3.5 3.5"
             strokeLinecap="round"
           />
         </g>
@@ -1106,64 +1146,63 @@ function renderHat(s: CharacterSkin) {
     case 'bun':
       return (
         <g>
-          <circle cx="48" cy="11" r="10.5" fill={s.hair} stroke={INK} strokeWidth="2.5" />
-          <path d="M41 8 Q47 3 54 7" fill="none" stroke={s.hairLight} strokeWidth="2.5" strokeLinecap="round" />
-          {/* Jade hairpin sticks */}
-          <line x1="34" y1="6" x2="64" y2="15" stroke={s.accent} strokeWidth="2.6" strokeLinecap="round" />
-          <circle cx="64" cy="15" r="2.8" fill={s.accent} stroke={INK} strokeWidth="1" />
+          <circle cx="48" cy="12" r="9.5" fill={s.hair} stroke={LINE} strokeWidth="1.25" />
+          <path d="M41.5 9 Q47 4.5 53.5 8" fill="none" stroke={s.hairLight} strokeWidth="1.9" strokeLinecap="round" />
+          {/* Antique jade & bronze hairpin */}
+          <line x1="35" y1="7.5" x2="63" y2="15.5" stroke="#c9a35b" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="63" cy="15.5" r="2.4" fill={s.accent} stroke={LINE} strokeWidth="0.7" />
           <path
-            d="M23 36 C23 17, 34 12, 48 12 C62 12, 73 17, 73 36 C65 26, 57 22, 48 22 C39 22, 31 26, 23 36 Z"
+            d="M24 36 C24 18, 35 13, 48 13 C61 13, 72 18, 72 36 C64 26, 56 23, 48 23 C40 23, 32 26, 24 36 Z"
             fill={s.hair}
-            stroke={INK}
-            strokeWidth="2.4"
+            stroke={LINE}
+            strokeWidth="1.25"
           />
-          <path d="M31 21 Q40 16 48 17" fill="none" stroke={s.hairLight} strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M31 22 Q40 17 48 18" fill="none" stroke={s.hairLight} strokeWidth="1.6" strokeLinecap="round" opacity="0.8" />
         </g>
       );
-    case 'newsboy':
+    case 'flatcap':
       return (
         <g>
-          <path
-            d="M21 31 C20 14, 34 10, 48 10 C63 10, 75 15, 73 30 Z"
-            fill={s.hatColor}
-            stroke={INK}
-            strokeWidth="2.5"
-          />
-          <path d="M48 10 L48 27 M34 12 L37 28 M62 12 L59 28" stroke={s.hatShade} strokeWidth="1.2" opacity="0.65" />
-          <circle cx="48" cy="10" r="2.4" fill={s.hatShade} stroke={INK} strokeWidth="1.2" />
-          <path d="M29 29 Q54 22 79 31 Q57 37 29 29 Z" fill={s.hatShade} stroke={INK} strokeWidth="2.3" />
+          {/* Medieval craftsman's soft wool flat cap */}
+          <ellipse cx="48" cy="24" rx="28" ry="10" fill={s.hatColor} stroke={LINE} strokeWidth="1.3" />
+          <path d="M22 25 Q48 18 74 25 Q62 32 48 31 Q34 32 22 25 Z" fill={s.hatShade} opacity="0.55" />
+          <path d="M27 29 Q48 25 69 29" fill="none" stroke="#c9a35b" strokeWidth="1.4" opacity="0.65" />
         </g>
       );
     case 'plaguehat':
       return (
         <g>
-          <ellipse cx="48" cy="29" rx="34" ry="7" fill={s.hatColor} stroke={INK} strokeWidth="2.6" />
-          <path d="M27 28 L31 9 Q48 5 65 9 L69 28 Z" fill={s.hatColor} stroke={INK} strokeWidth="2.6" />
-          <path d="M28 24.5 Q48 29 68 24.5" fill="none" stroke={s.accent} strokeWidth="3.8" />
-          <rect x="44" y="23" width="8" height="5" rx="1" fill="#facc15" stroke={INK} strokeWidth="1.2" />
+          <ellipse cx="48" cy="29" rx="33" ry="6.4" fill={s.hatShade} stroke={LINE} strokeWidth="1.35" />
+          <ellipse cx="48" cy="28.3" rx="31.5" ry="5.2" fill={s.hatColor} />
+          <path d="M28 28 L31.5 10 Q48 6 64.5 10 L68 28 Z" fill={s.hatColor} stroke={LINE} strokeWidth="1.35" />
+          <path d="M29 24.5 Q48 28.5 67 24.5" fill="none" stroke={s.accent} strokeWidth="3" />
+          <rect x="44.5" y="23.2" width="7" height="4.4" rx="0.8" fill="#dfc07b" stroke={LINE} strokeWidth="0.7" />
         </g>
       );
     case 'traveler':
       return (
         <g>
-          <path
-            d="M15 31 Q48 21 81 31 Q66 37 48 34 Q30 37 15 31 Z"
-            fill={s.hatShade}
-            stroke={INK}
-            strokeWidth="2.5"
-          />
-          <path d="M28 28 C29 12, 67 12, 68 28 Z" fill={s.hatColor} stroke={INK} strokeWidth="2.5" />
-          <path d="M29 25 Q48 29 67 25" fill="none" stroke={s.accent} strokeWidth="3.4" strokeDasharray="4 2" />
+          <path d="M15 31 Q48 21 81 31 Q66 36.5 48 33.5 Q30 36.5 15 31 Z" fill={s.hatShade} stroke={LINE} strokeWidth="1.3" />
+          <path d="M28.5 28.5 C29.5 13, 66.5 13, 67.5 28.5 Z" fill={s.hatColor} stroke={LINE} strokeWidth="1.3" />
+          <path d="M49 14 C60 15, 67 20, 67.5 28.5 H49 Z" fill={s.hatShade} opacity="0.38" />
+          <path d="M29.5 25.5 Q48 29 66.5 25.5" fill="none" stroke={s.accent} strokeWidth="2.6" strokeDasharray="4 2" />
         </g>
       );
-    case 'guardcap':
+    case 'kettlehelm':
       return (
         <g>
-          <path d="M22 32 C22 14, 34 10, 48 10 C62 10, 74 14, 74 32 Z" fill={s.hatColor} stroke={INK} strokeWidth="2.5" />
-          <rect x="21" y="27" width="54" height="6.5" rx="2.5" fill={s.hatShade} stroke={INK} strokeWidth="2.2" />
-          {/* Brass crest badge */}
-          <polygon points="48,14 53,20 48,26 43,20" fill={s.accent} stroke={INK} strokeWidth="1.4" />
-          <circle cx="48" cy="20" r="1.6" fill="#fef08a" />
+          {/* Classic European medieval steel kettle-hat watchman helmet */}
+          <path
+            d="M15 32 Q48 23 81 32 Q64 36 48 34 Q32 36 15 32 Z"
+            fill={s.hatShade}
+            stroke={LINE}
+            strokeWidth="1.3"
+          />
+          <path d="M24 29 C25 11, 35 8, 48 8 C61 8, 71 11, 72 29 Z" fill={s.hatColor} stroke={LINE} strokeWidth="1.35" />
+          <path d="M48 8 C61 8, 71 11, 72 29 H48 Z" fill={s.hatShade} opacity="0.4" />
+          <path d="M32 14 Q39 10.5 46 11.5" fill="none" stroke="#e8edf2" strokeWidth="2.2" strokeLinecap="round" opacity="0.52" />
+          <path d="M24 27.5 Q48 24 72 27.5" fill="none" stroke={s.accent} strokeWidth="2.1" />
+          <line x1="48" y1="8.5" x2="48" y2="26.5" stroke={s.hatShade} strokeWidth="1.3" opacity="0.6" />
         </g>
       );
   }
@@ -1194,7 +1233,7 @@ export const CharacterSprite: React.FC<CharacterSpriteProps> = ({
   const uid = rawId.replace(/:/g, '');
   const s = CHARACTER_SKINS[Math.abs(avatarId) % CHARACTER_SKINS.length];
 
-  // ── GOTHIC CARVED TOMBSTONE (previously dead) ───────────────────────────────
+  // ── MOSSY ALPINE MEMORIAL HEADSTONE (previously dead) ──────────────────────
   if (pose === 'tombstone') {
     return (
       <svg
@@ -1202,98 +1241,105 @@ export const CharacterSprite: React.FC<CharacterSpriteProps> = ({
         height={size * 1.12}
         viewBox="0 0 96 108"
         className={`overflow-visible ${className}`}
-        aria-label={`${s.nameRo} (decedat)`}
+        aria-label={`${s.nameRo} (căzut)`}
       >
         <defs>
-          <linearGradient id={`stone-${uid}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#94a3b8" />
-            <stop offset="55%" stopColor="#64748b" />
-            <stop offset="100%" stopColor="#334155" />
+          <linearGradient id={`stone-${uid}`} x1="0.1" y1="0" x2="0.95" y2="1">
+            <stop offset="0%" stopColor="#a8aeb2" />
+            <stop offset="55%" stopColor="#7b8287" />
+            <stop offset="100%" stopColor="#494f54" />
           </linearGradient>
           <radialGradient id={`c-glow-${uid}`} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#fde047" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+            <stop offset="0%" stopColor="#ffeeb3" stopOpacity="0.82" />
+            <stop offset="100%" stopColor="#d9932e" stopOpacity="0" />
           </radialGradient>
         </defs>
 
-        {/* Ground shadow */}
-        <ellipse cx="48" cy="96" rx="35" ry="9" fill="rgba(0,0,0,0.58)" />
-        {/* Fresh soil mound */}
-        <path d="M16 95 Q48 77 80 95 Z" fill="#3a2c22" stroke={INK} strokeWidth="2.2" />
-        <path d="M24 94 Q48 84 72 94 Z" fill="#4f3c2f" opacity="0.65" />
+        {/* Soft ground shadow */}
+        <ellipse cx="48" cy="96" rx="34" ry="8.5" fill="rgba(8,10,12,0.52)" />
+        {/* Earth & grass mound */}
+        <path d="M16 95 Q48 79 80 95 Z" fill="#3b3128" stroke={LINE} strokeWidth="1.2" />
+        <path d="M22 94 Q48 84 74 94 Z" fill="#47543c" opacity="0.58" />
 
-        {/* Stone pedestal base */}
-        <rect x="20" y="83" width="56" height="10" rx="2.5" fill="#475569" stroke={INK} strokeWidth="2.4" />
-        {/* Gothic arched headstone with 3D right bevel */}
+        {/* Carved limestone pedestal */}
+        <rect x="21" y="83" width="54" height="9.5" rx="2" fill="#5e6366" stroke={LINE} strokeWidth="1.25" />
+        {/* Beveled weathered alpine stele */}
         <path
-          d="M29 84 L29 41 C29 22, 48 16, 48 16 C48 16, 71 22, 71 41 L71 84 Z"
-          fill="#334155"
-          stroke={INK}
-          strokeWidth="2.6"
+          d="M29 84 L29 40 C29 22, 48 16, 48 16 C48 16, 70 22, 70 40 L70 84 Z"
+          fill="#4a5054"
+          stroke={LINE}
+          strokeWidth="1.35"
         />
         <path
-          d="M25 84 L25 41 C25 22, 48 16, 48 16 C48 16, 67 22, 67 41 L67 84 Z"
+          d="M25.5 84 L25.5 40 C25.5 22, 48 16, 48 16 C48 16, 66.5 22, 66.5 40 L66.5 84 Z"
           fill={`url(#stone-${uid})`}
-          stroke={INK}
-          strokeWidth="2.6"
+          stroke={LINE}
+          strokeWidth="1.35"
         />
-        {/* Recessed engraved frame */}
+        {/* Recessed gothic arch molding */}
         <path
-          d="M31 79 L31 43 C31 29, 48 24, 48 24 C48 24, 61 29, 61 43 L61 79 Z"
+          d="M31.5 78.5 L31.5 42.5 C31.5 29.5, 46.5 24, 46.5 24 C46.5 24, 60.5 29.5, 60.5 42.5 L60.5 78.5 Z"
           fill="none"
-          stroke="#334155"
-          strokeWidth="1.6"
+          stroke="#464b50"
+          strokeWidth="1.2"
         />
-        {/* Small gothic cross */}
-        <path d="M46 31 L46 41 M42 35 L50 35" stroke="#1e293b" strokeWidth="2.2" strokeLinecap="round" />
+        {/* Engraved alpine cross */}
+        <path d="M46 31.5 V47.5 M40.5 37.5 H51.5" stroke="#31363b" strokeWidth="2.1" strokeLinecap="round" />
+        <circle cx="46" cy="37.5" r="3.4" fill="none" stroke="#31363b" strokeWidth="0.9" opacity="0.7" />
         <text
           x="46"
-          y="58"
+          y="63"
           textAnchor="middle"
-          fontSize="13.5"
-          fontWeight="800"
+          fontSize="10.5"
+          fontWeight="700"
           fontFamily="Cinzel, Georgia, serif"
-          fill="#1e293b"
-          letterSpacing="1"
+          fill="#2d3236"
+          letterSpacing="1.6"
         >
-          R.I.P
+          PAX
         </text>
-        {/* Cracks & moss */}
-        <path d="M58 29 L52 38 L56 44 L51 49" fill="none" stroke="#1e293b" strokeWidth="1.4" opacity="0.7" />
-        <path d="M25 76 Q32 71 36 80 Q29 83 25 83 Z" fill="#3f6212" opacity="0.85" />
-        <path d="M56 80 Q63 75 68 82 Z" fill="#4d7c0f" opacity="0.75" />
+        {/* Fine weather crack & soft alpine moss */}
+        <path d="M57.5 29 L52 38 L55.5 44 L51 49" fill="none" stroke="#31363b" strokeWidth="0.95" opacity="0.6" />
+        <path d="M25.5 76 Q32 71 36 80 Q29 83 25.5 83 Z" fill="#4f6340" opacity="0.88" />
+        <path d="M56 80 Q62 75 67 82 Z" fill="#576b46" opacity="0.78" />
+        <path d="M35 21 Q41 16.5 47 17.5 Q40 20.5 36 23 Z" fill="#5b6e4a" opacity="0.6" />
 
-        {/* Signature cloak / scarf draped on left corner so you recognize whose grave it is! */}
-        <path
-          d="M20 44 Q28 36 35 45 L30 68 Q22 65 18 69 Z"
-          fill={s.coat}
-          stroke={INK}
-          strokeWidth="1.9"
-        />
-        <path d="M22 47 L28 49" stroke={s.accent} strokeWidth="2.2" />
+        {/* Draped corner of character's cloak so you recognize whose memorial it is */}
+        <path d="M20.5 44 Q28 36 34.5 45 L30 67 Q22.5 64.5 18.5 68.5 Z" fill={s.coat} stroke={LINE} strokeWidth="1.15" />
+        <path d="M22 47.5 L28.5 49.5" stroke={s.accent} strokeWidth="1.8" />
 
-        {/* Flickering vigil candle at base */}
+        {/* Warm beeswax vigil candle */}
         <g transform="translate(65, 76)">
           <circle cx="5" cy="2" r="11" fill={`url(#c-glow-${uid})`} />
-          <rect x="2" y="5" width="6" height="12" rx="1" fill="#f5ebd4" stroke={INK} strokeWidth="1.5" />
-          <ellipse cx="5" cy="2.5" rx="2.2" ry="3.8" fill="#fde047" className="anim-tos-candle" style={{ transformOrigin: '5px 5px' }} />
+          <rect x="2.2" y="5" width="5.6" height="11.5" rx="0.9" fill="#efe4c8" stroke={LINE} strokeWidth="0.9" />
+          <ellipse
+            cx="5"
+            cy="2.6"
+            rx="1.9"
+            ry="3.4"
+            fill="#f7d378"
+            className="anim-tos-candle"
+            style={{ transformOrigin: '5px 5px' }}
+          />
         </g>
 
-        {/* Wilted crimson rose */}
-        <path d="M35 90 Q42 82 49 84" fill="none" stroke="#365314" strokeWidth="2.2" strokeLinecap="round" />
-        <circle cx="50" cy="84" r="3.8" fill="#991b1b" stroke={INK} strokeWidth="1.2" />
-        <circle cx="49" cy="83" r="1.4" fill="#f87171" />
+        {/* Alpine poppy & white daisy at base */}
+        <path d="M35 90 Q42 83 48.5 84.5" fill="none" stroke="#465c3a" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="49.5" cy="84.5" r="3.2" fill="#8f2e30" stroke={LINE_SOFT} strokeWidth="0.7" />
+        <circle cx="49.5" cy="84.5" r="1" fill="#2c1c18" />
+        <circle cx="38" cy="88.5" r="2" fill="#efe9da" />
+        <circle cx="38" cy="88.5" r="0.7" fill="#c9a35b" />
 
-        {/* Rising spirit wisps */}
+        {/* Subtle silver-gold floating remembrance motes */}
         <g className="anim-tos-wisp">
-          <circle cx="44" cy="14" r="4.5" fill="#e2e8f0" opacity="0.45" />
-          <circle cx="51" cy="7" r="2.6" fill="#cbd5e1" opacity="0.35" />
+          <circle cx="44" cy="14" r="2.6" fill="#e8dfc8" opacity="0.52" />
+          <circle cx="52" cy="8" r="1.7" fill="#f2d99d" opacity="0.45" />
         </g>
       </svg>
     );
   }
 
-  // ── DRAMATIC FALLEN BODY (killed last night / just lynched — ToS style!) ────
+  // ── POETIC PAINTERLY FALLEN FIGURE (freshly killed / just lynched) ─────────
   if (pose === 'fallen') {
     return (
       <svg
@@ -1301,74 +1347,63 @@ export const CharacterSprite: React.FC<CharacterSpriteProps> = ({
         height={size * 1.05}
         viewBox="0 0 116 102"
         className={`overflow-visible ${className}`}
-        aria-label={`${s.nameRo} (mort)`}
+        aria-label={`${s.nameRo} (căzut)`}
       >
         <defs>
           <radialGradient id={`blood-${uid}`} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#991b1b" stopOpacity="0.92" />
-            <stop offset="68%" stopColor="#5c0a0a" stopOpacity="0.82" />
-            <stop offset="100%" stopColor="#450a0a" stopOpacity="0" />
+            <stop offset="0%" stopColor="#6b1a1f" stopOpacity="0.88" />
+            <stop offset="68%" stopColor="#420f12" stopOpacity="0.68" />
+            <stop offset="100%" stopColor="#2e0a0c" stopOpacity="0" />
           </radialGradient>
         </defs>
 
-        {/* Shaded crimson pool */}
-        <ellipse cx="56" cy="76" rx="45" ry="16" fill={`url(#blood-${uid})`} />
-        <ellipse cx="64" cy="79" rx="16" ry="5" fill="#b91c1c" opacity="0.45" />
-        <ellipse cx="48" cy="75" rx="34" ry="11" fill="rgba(0,0,0,0.3)" />
+        {/* Soft dark-crimson ground stain */}
+        <ellipse cx="56" cy="76" rx="43" ry="15" fill={`url(#blood-${uid})`} />
+        <ellipse cx="48" cy="75" rx="32" ry="10.5" fill="rgba(10,8,8,0.34)" />
 
-        {/* Fallen body */}
+        {/* Fallen cloaked figure */}
         <g transform="translate(10, 86) rotate(-78) scale(0.84)">
-          {/* Spread cloak */}
-          <path d="M18 58 L4 94 Q48 106 90 94 L76 58 Z" fill={s.coatDark} stroke={INK} strokeWidth="2.5" />
-          {/* Boots */}
-          <ellipse cx="36" cy="102" rx="9" ry="5.5" fill="#1a1310" stroke={INK} strokeWidth="2.4" />
-          <ellipse cx="60" cy="102" rx="9" ry="5.5" fill="#1a1310" stroke={INK} strokeWidth="2.4" />
-          {/* Torso */}
-          <path d="M24 60 C25 49, 71 49, 72 60 L77 95 Q48 102 19 95 Z" fill={s.coat} stroke={INK} strokeWidth="2.6" />
-          <path d="M48 56 L48 96" stroke={s.accent} strokeWidth="2.6" opacity="0.7" />
-          {/* Head (pale desaturated) */}
+          <path d="M18 58 L5 94 Q48 106 89 94 L76 58 Z" fill={s.coatDark} stroke={LINE} strokeWidth="1.4" />
+          <ellipse cx="36" cy="102" rx="8.5" ry="5" fill="#211813" stroke={LINE} strokeWidth="1.2" />
+          <ellipse cx="60" cy="102" rx="8.5" ry="5" fill="#211813" stroke={LINE} strokeWidth="1.2" />
+          <path d="M24 60 C25 49, 71 49, 72 60 L77 95 Q48 102 19 95 Z" fill={s.coat} stroke={LINE} strokeWidth="1.4" />
+          <path d="M48 56 V96" stroke={s.accent} strokeWidth="2.1" opacity="0.7" />
+          {/* Pale fallen face — calm closed eyes instead of cartoon X-eyes */}
           <path
-            d="M27 36 C27 21, 69 21, 69 36 C69 50, 59 59, 48 59 C37 59, 27 50, 27 36 Z"
+            d="M28 36 C28 21, 68 21, 68 36 C68 50, 58 58, 48 58 C38 58, 28 50, 28 36 Z"
             fill={s.skin}
-            stroke={INK}
-            strokeWidth="2.6"
+            stroke={LINE}
+            strokeWidth="1.35"
           />
           <path
-            d="M27 36 C27 21, 69 21, 69 36 C69 50, 59 59, 48 59 C37 59, 27 50, 27 36 Z"
-            fill="#cbd5e1"
+            d="M28 36 C28 21, 68 21, 68 36 C68 50, 58 58, 48 58 C38 58, 28 50, 28 36 Z"
+            fill="#b8c2cc"
             opacity="0.34"
           />
-          {/* X-eyes */}
-          <g stroke={INK} strokeWidth="3" strokeLinecap="round">
-            <line x1="35" y1="35" x2="43" y2="43" />
-            <line x1="43" y1="35" x2="35" y2="43" />
-            <line x1="53" y1="35" x2="61" y2="43" />
-            <line x1="61" y1="35" x2="53" y2="43" />
+          <g stroke={LINE} strokeWidth="1.8" strokeLinecap="round" fill="none">
+            <path d="M35 39 Q39 42 43 39" />
+            <path d="M53 39 Q57 42 61 39" />
           </g>
-          <ellipse cx="48" cy="50" rx="4.5" ry="3.2" fill="#450a0a" />
+          <path d="M43 49 Q48 48 53 49" fill="none" stroke={LINE_SOFT} strokeWidth="1.4" strokeLinecap="round" />
         </g>
 
-        {/* Knocked-off hat resting beside head on the ground! */}
-        <g transform="translate(6, 55) rotate(-26) scale(0.62)">{renderHat(s)}</g>
+        {/* Knocked-off hat / helm resting gently beside head */}
+        <g transform="translate(6, 55) rotate(-26) scale(0.6)">{renderHat(s)}</g>
 
-        {/* Floating ethereal translucent ghost */}
-        <g className="anim-tos-wisp" transform="translate(56, 12)">
-          <path
-            d="M6 26 C6 10, 28 10, 28 26 L28 38 L22 33 L17 38 L12 33 L6 38 Z"
-            fill="#e2e8f0"
-            fillOpacity="0.62"
-            stroke="#94a3b8"
-            strokeWidth="1.2"
-          />
-          <circle cx="13" cy="21" r="1.9" fill="#0f172a" />
-          <circle cx="21" cy="21" r="1.9" fill="#0f172a" />
-          <ellipse cx="17" cy="26.5" rx="2" ry="1.5" fill="#334155" />
+        {/* Quiet poetic ascending golden-silver spirit embers (no cartoon ghost!) */}
+        <g className="anim-tos-wisp">
+          <circle cx="58" cy="40" r="5" fill="#f2d99d" opacity="0.22" />
+          <circle cx="58" cy="40" r="2.1" fill="#fff2cc" opacity="0.78" />
+          <circle cx="67" cy="28" r="3.4" fill="#d9e2ec" opacity="0.24" />
+          <circle cx="67" cy="28" r="1.5" fill="#f5f0e2" opacity="0.7" />
+          <circle cx="51" cy="22" r="1.3" fill="#f2d99d" opacity="0.65" />
+          <path d="M58 46 Q62 34 66 24" fill="none" stroke="#efe6cf" strokeWidth="0.9" opacity="0.32" />
         </g>
       </svg>
     );
   }
 
-  // ── STANDING / WALKING / CELEBRATE POSES ────────────────────────────────────
+  // ── STANDING / WALKING / CELEBRATE POSES ───────────────────────────────────
   const animClass =
     pose === 'walking'
       ? 'anim-tos-walk'
@@ -1379,45 +1414,46 @@ export const CharacterSprite: React.FC<CharacterSpriteProps> = ({
   return (
     <svg
       width={size}
-      height={size * 1.18}
+      height={size * 1.2}
       viewBox="0 0 96 116"
       className={`overflow-visible ${className}`}
       style={{
         filter: dimmed
           ? 'brightness(0.72) saturate(0.76)'
-          : 'drop-shadow(0 4px 5px rgba(0,0,0,0.42))',
+          : 'drop-shadow(0 5px 6px rgba(8,10,12,0.46))',
       }}
       aria-label={s.nameRo}
     >
       <defs>
-        <linearGradient id={`coat-${uid}`} x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`coat-${uid}`} x1="0.1" y1="0" x2="0.95" y2="1">
           <stop offset="0%" stopColor={s.coatLight} />
-          <stop offset="48%" stopColor={s.coat} />
+          <stop offset="50%" stopColor={s.coat} />
           <stop offset="100%" stopColor={s.coatDark} />
         </linearGradient>
-        <radialGradient id={`skin-${uid}`} cx="36%" cy="32%" r="68%">
+        <radialGradient id={`skin-${uid}`} cx="35%" cy="32%" r="70%">
           <stop offset="0%" stopColor={s.skin} />
-          <stop offset="72%" stopColor={s.skin} />
+          <stop offset="68%" stopColor={s.skin} />
           <stop offset="100%" stopColor={s.skinShade} />
         </radialGradient>
         <radialGradient id={`glow-g-${uid}`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#34d399" stopOpacity="0.7" />
-          <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id={`glow-p-${uid}`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#c084fc" stopOpacity="0.78" />
-          <stop offset="100%" stopColor="#7e22ce" stopOpacity="0" />
+          <stop offset="0%" stopColor="#72c7a4" stopOpacity="0.62" />
+          <stop offset="100%" stopColor="#2e7a5c" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={`glow-a-${uid}`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#fde047" stopOpacity="0.72" />
-          <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+          <stop offset="0%" stopColor="#ffe9a8" stopOpacity="0.72" />
+          <stop offset="100%" stopColor="#d98e2b" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`cshadow-${uid}`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#090c0a" stopOpacity="0.55" />
+          <stop offset="70%" stopColor="#090c0a" stopOpacity="0.25" />
+          <stop offset="100%" stopColor="#090c0a" stopOpacity="0" />
         </radialGradient>
       </defs>
 
-      {/* Soft grounded shadow */}
-      <ellipse cx="48" cy="107" rx="26" ry="7" fill="rgba(0,0,0,0.48)" />
+      {/* Soft ambient occlusion ground shadow */}
+      <ellipse cx="48" cy="107" rx="28" ry="7.8" fill={`url(#cshadow-${uid})`} />
 
-      {/* Revealed Mayor golden magic ring */}
+      {/* Revealed Mayor antique-gold aura ring */}
       {mayorRevealed && (
         <ellipse
           cx="48"
@@ -1425,366 +1461,386 @@ export const CharacterSprite: React.FC<CharacterSpriteProps> = ({
           rx="32"
           ry="9.5"
           fill="none"
-          stroke="#facc15"
-          strokeWidth="3"
-          opacity="0.9"
+          stroke="#e5c06d"
+          strokeWidth="2.4"
+          opacity="0.92"
         />
       )}
 
       <g className={animClass} style={{ transformOrigin: '48px 104px' }}>
         <g transform={flipX ? 'translate(96, 0) scale(-1, 1)' : undefined}>
-          {/* Back Props (bow, halberd, hammer, backpack) */}
+          {/* Back Props */}
           {renderBackProps(s)}
 
-          {/* Billowing Cape */}
+          {/* Flowing Alpine Cloak / Cape */}
           {s.cape && (
             <g>
               <path
-                d="M24 60 L10 99 Q48 108 86 99 L72 60 Z"
+                d="M24 59 L10 99 Q48 108 86 99 L72 59 Z"
                 fill={s.lining}
-                stroke={INK}
-                strokeWidth="2.5"
+                stroke={LINE}
+                strokeWidth="1.35"
                 strokeLinejoin="round"
               />
-              <path d="M24 60 L12 96 Q24 98 30 96 L32 62 Z" fill={s.coatDark} opacity="0.65" />
+              <path d="M24 59 L12 96 Q24 98 30 96 L32 61 Z" fill={s.coatDark} opacity="0.58" />
+              <path d="M72 59 L84 96 Q72 98 66 96 L64 61 Z" fill="#0d0e12" opacity="0.28" />
             </g>
           )}
 
           {/* Back Hair */}
           {s.hairStyle === 'long_wavy' && (
             <path
-              d="M22 36 C16 54, 18 70, 26 76 L70 76 C78 70, 80 54, 74 36 Z"
+              d="M23 36 C17 54, 19 71, 27 77 L69 77 C77 71, 79 54, 73 36 Z"
               fill={s.hair}
-              stroke={INK}
-              strokeWidth="2.5"
+              stroke={LINE}
+              strokeWidth="1.25"
             />
           )}
           {s.hairStyle === 'bob' && (
             <path
-              d="M22 38 C19 49, 22 59, 28 62 L68 62 C74 59, 77 49, 74 38 Z"
+              d="M23 38 C20 49, 23 59, 29 62 L67 62 C73 59, 76 49, 73 38 Z"
               fill={s.hair}
-              stroke={INK}
-              strokeWidth="2.4"
+              stroke={LINE}
+              strokeWidth="1.2"
             />
           )}
           {s.hairStyle === 'wild' && (
             <path
-              d="M22 38 L16 53 L24 52 L21 63 L31 58 L65 58 L75 63 L72 52 L80 53 L74 38 Z"
+              d="M23 38 L17 53 L25 52 L22 62 L32 58 L64 58 L74 62 L71 52 L79 53 L73 38 Z"
               fill={s.hair}
-              stroke={INK}
-              strokeWidth="2.4"
+              stroke={LINE}
+              strokeWidth="1.2"
               strokeLinejoin="round"
             />
           )}
           {s.hairStyle === 'braids' && (
-            <g fill={s.hair} stroke={INK} strokeWidth="2.2">
-              <path d="M25 48 C21 56, 20 66, 24 75 C29 73, 30 62, 29 50 Z" />
-              <path d="M71 48 C75 56, 76 66, 72 75 C67 73, 66 62, 67 50 Z" />
-              <circle cx="24.5" cy="75" r="2.6" fill={s.accent} />
-              <circle cx="71.5" cy="75" r="2.6" fill={s.accent} />
+            <g fill={s.hair} stroke={LINE} strokeWidth="1.15">
+              <path d="M26 47 C22 56, 21 66, 25 75 C29.5 73, 30.5 62, 29.5 50 Z" />
+              <path d="M70 47 C74 56, 75 66, 71 75 C66.5 73, 65.5 62, 66.5 50 Z" />
+              <circle cx="25" cy="75" r="2.2" fill={s.accent} />
+              <circle cx="71" cy="75" r="2.2" fill={s.accent} />
             </g>
           )}
 
-          {/* Cuffed leather boots */}
+          {/* Weathered leather mountain boots */}
           <g>
-            <path d="M28 96 L43 96 L44 104 C44 108, 25 108, 26 103 Z" fill="#1e1511" stroke={INK} strokeWidth="2.3" />
-            <path d="M53 96 L68 96 L70 103 C71 108, 52 108, 52 104 Z" fill="#1e1511" stroke={INK} strokeWidth="2.3" />
-            <rect x="29" y="93" width="13" height="4.5" rx="1.5" fill="#3f2b20" stroke={INK} strokeWidth="1.6" />
-            <rect x="54" y="93" width="13" height="4.5" rx="1.5" fill="#3f2b20" stroke={INK} strokeWidth="1.6" />
+            <path d="M29 96 L43 96 L44 104 C44 107.5, 26.5 107.5, 27.5 103 Z" fill="#261c15" stroke={LINE} strokeWidth="1.2" />
+            <path d="M53 96 L67 96 L68.5 103 C69.5 107.5, 52 107.5, 52 104 Z" fill="#261c15" stroke={LINE} strokeWidth="1.2" />
+            <rect x="30" y="93" width="12.5" height="4.2" rx="1.2" fill="#473324" stroke={LINE} strokeWidth="0.9" />
+            <rect x="53.5" y="93" width="12.5" height="4.2" rx="1.2" fill="#473324" stroke={LINE} strokeWidth="0.9" />
           </g>
 
-          {/* Torso / Dress / Shaded Coat */}
+          {/* Torso / Gown / Shaded Medieval Tunic */}
           {s.dress ? (
             <g>
               <path
-                d="M27 61 C28 53, 68 53, 69 61 L80 99 Q48 106 16 99 Z"
+                d="M27 60 C28 52, 68 52, 69 60 L79.5 99 Q48 106 16.5 99 Z"
                 fill={`url(#coat-${uid})`}
-                stroke={INK}
-                strokeWidth="2.7"
+                stroke={LINE}
+                strokeWidth="1.4"
                 strokeLinejoin="round"
               />
-              {/* Soft pleated skirt folds */}
-              <path d="M38 78 L31 100 M48 79 L48 102 M58 78 L65 100" stroke={s.coatDark} strokeWidth="1.8" opacity="0.48" />
-              {/* Embroidered bottom hem */}
-              <path d="M18 95 Q48 102 78 95" fill="none" stroke={s.accent} strokeWidth="2.8" opacity="0.85" />
+              {/* Soft oil-painted fabric drapery folds */}
+              <path d="M38 77 L31 100 M48 78 L48 102 M58 77 L65 100" stroke={s.coatDark} strokeWidth="1.5" opacity="0.46" />
+              <path d="M33 65 L26 96" stroke="#fff7e2" strokeWidth="1.8" opacity="0.12" strokeLinecap="round" />
+              {/* Woven antique embroidery border */}
+              <path d="M18.5 95 Q48 102 77.5 95" fill="none" stroke={s.accent} strokeWidth="2.2" opacity="0.88" />
             </g>
           ) : (
             <g>
               <path
-                d="M24 62 C25 52, 71 52, 72 62 L76 96 Q48 101 20 96 Z"
+                d="M24.5 61 C25.5 52, 70.5 52, 71.5 61 L75.5 96 Q48 101 20.5 96 Z"
                 fill={`url(#coat-${uid})`}
-                stroke={INK}
-                strokeWidth="2.7"
+                stroke={LINE}
+                strokeWidth="1.4"
                 strokeLinejoin="round"
               />
-              {/* Coat front opening + lining + buttons */}
-              <path d="M48 58 L48 97" stroke={s.coatDark} strokeWidth="2.4" />
-              <path d="M38 56 L48 70 L58 56" fill={s.lining} stroke={INK} strokeWidth="1.8" />
-              {/* Folded lapels */}
-              <path d="M36 57 L46 69 L39 73 L31 61 Z" fill={s.coatLight} stroke={INK} strokeWidth="1.5" />
-              <path d="M60 57 L50 69 L57 73 L65 61 Z" fill={s.coatLight} stroke={INK} strokeWidth="1.5" />
+              <path d="M48 57 V97" stroke={s.coatDark} strokeWidth="1.8" opacity="0.85" />
+              <path d="M38 55 L48 69 L58 55" fill={s.lining} stroke={LINE} strokeWidth="1.05" />
+              {/* Layered tunic lapels / shoulder fold */}
+              <path d="M36 56 L46 68 L39 72 L31.5 60 Z" fill={s.coatLight} stroke={LINE_SOFT} strokeWidth="0.95" />
+              <path d="M60 56 L50 68 L57 72 L64.5 60 Z" fill={s.coatLight} stroke={LINE_SOFT} strokeWidth="0.95" />
+              <path d="M29 66 L26 92" stroke="#fff7e2" strokeWidth="1.8" opacity="0.1" strokeLinecap="round" />
             </g>
           )}
 
-          {/* Belt / Sash / Apron / Star embroidery per character */}
+          {/* Fur collar for Commander & Mountain Noble */}
+          {s.furCollar && (
+            <path
+              d="M26 57 Q36 52 48 56 Q60 52 70 57 Q74 63 66 65 Q48 69 30 65 Q22 63 26 57 Z"
+              fill={s.id === 6 ? '#9ea3a8' : '#574638'}
+              stroke={LINE}
+              strokeWidth="1.05"
+            />
+          )}
+
+          {/* Character-specific belt / apron / embroidery */}
           {s.id === 9 ? (
-            /* Blacksmith leather apron */
-            <path d="M31 63 L65 63 L68 96 L28 96 Z" fill="#451a03" stroke={INK} strokeWidth="2.2" />
+            <path d="M31 62 L65 62 L68 96 L28 96 Z" fill="#422614" stroke={LINE} strokeWidth="1.25" />
           ) : s.id === 18 ? (
-            /* Traveler woven geometric poncho stripes */
             <g>
-              <path d="M21 82 L48 92 L75 82" fill="none" stroke={s.accent} strokeWidth="4.2" />
-              <path d="M23 73 L48 82 L73 73" fill="none" stroke="#fde68a" strokeWidth="2.4" strokeDasharray="4 3" />
+              <path d="M21 82 L48 92 L75 82" fill="none" stroke={s.accent} strokeWidth="3.2" opacity="0.88" />
+              <path d="M23 73 L48 82 L73 73" fill="none" stroke="#e8dcc0" strokeWidth="1.8" strokeDasharray="4 3" opacity="0.78" />
             </g>
           ) : s.id === 11 ? (
-            /* Colonial crisp white apron + lace collar */
             <g>
-              <path d="M36 74 L60 74 L65 98 Q48 102 31 98 Z" fill="#f8fafc" stroke={INK} strokeWidth="1.8" />
-              <path d="M31 58 Q39 70 48 65 Q57 70 65 58 Z" fill="#f8fafc" stroke={INK} strokeWidth="1.7" />
+              <path d="M36 74 L60 74 L64.5 98 Q48 102 31.5 98 Z" fill="#ebe3d5" stroke={LINE} strokeWidth="1.05" />
+              <path d="M31 58 Q39 69 48 64.5 Q57 69 65 58 Z" fill="#ebe3d5" stroke={LINE} strokeWidth="1" />
             </g>
           ) : s.id === 12 ? (
-            /* Barber pinstripes & bow tie */
             <g>
-              <line x1="34" y1="68" x2="32" y2="96" stroke="#fbcfe8" strokeWidth="1.5" opacity="0.45" />
-              <line x1="62" y1="68" x2="64" y2="96" stroke="#fbcfe8" strokeWidth="1.5" opacity="0.45" />
-              <path d="M40 59 L48 64 L56 59 L56 67 L48 64 L40 67 Z" fill={s.accent} stroke={INK} strokeWidth="1.4" />
+              <path d="M38 56 L48 66 L58 56 L55 62 L48 66 L41 62 Z" fill="#ebe3d5" stroke={LINE_SOFT} strokeWidth="0.8" />
+              <path d="M23.5 79 Q48 84 72.5 79 L73 84 Q48 89 23 84 Z" fill="#2a1f18" stroke={LINE} strokeWidth="1" />
+              <rect x="43" y="79" width="10" height="7" rx="1.4" fill={s.accent} stroke={LINE} strokeWidth="0.85" />
             </g>
           ) : s.id === 16 ? (
-            /* Tailor suspenders */
             <g>
-              <rect x="34" y="57" width="5" height="38" fill={s.accent} stroke={INK} strokeWidth="1.2" />
-              <rect x="57" y="57" width="5" height="38" fill={s.accent} stroke={INK} strokeWidth="1.2" />
+              <path d="M30 56 L43 56 L45 86 L28 86 Z" fill={s.accent} stroke={LINE} strokeWidth="0.9" />
+              <path d="M53 56 L66 56 L68 86 L51 86 Z" fill={s.accent} stroke={LINE} strokeWidth="0.9" />
             </g>
           ) : (
-            /* Ornate belted waist with metallic buckle */
             <g>
-              <path d="M23 79 Q48 84 73 79 L73.5 85 Q48 90 22.5 85 Z" fill="#231812" stroke={INK} strokeWidth="1.7" />
-              <rect x="42.5" y="79" width="11" height="8" rx="1.8" fill={s.accent} stroke={INK} strokeWidth="1.6" />
-              <rect x="45.5" y="81.2" width="5" height="3.6" fill="#231812" />
+              <path
+                d="M23.5 79 Q48 84 72.5 79 L73 84.5 Q48 89.5 23 84.5 Z"
+                fill={s.id === 8 ? '#a89675' : '#2b2019'}
+                stroke={LINE}
+                strokeWidth="1.05"
+              />
+              {s.id === 8 ? (
+                /* Franciscan knotted hemp rope */
+                <path d="M52 84 L55 98" stroke="#a89675" strokeWidth="2.4" strokeLinecap="round" />
+              ) : (
+                <>
+                  <rect x="43" y="79" width="10" height="7.4" rx="1.4" fill={s.accent} stroke={LINE} strokeWidth="0.95" />
+                  <rect x="45.8" y="81" width="4.4" height="3.2" fill="#2b2019" />
+                </>
+              )}
             </g>
           )}
 
-          {/* Extra outfit flair */}
+          {/* Extra painterly medieval outfit flair */}
           {s.id === 0 && (
-            /* Detective crimson scarf */
             <g>
-              <path d="M30 57 Q48 66 66 57 L64 64 Q48 72 32 64 Z" fill={s.accent} stroke={INK} strokeWidth="1.9" />
-              <path d="M52 64 L58 83 L49 83 L47 66 Z" fill={s.accent} stroke={INK} strokeWidth="1.7" />
+              <path d="M30 56 Q48 65 66 56 L64 63 Q48 71 32 63 Z" fill={s.accent} stroke={LINE} strokeWidth="1.1" />
+              <path d="M52 63 L57 82 L49 82 L47 65 Z" fill={s.accent} stroke={LINE} strokeWidth="1" />
             </g>
           )}
           {s.id === 2 && (
-            /* Countess ruby brooch */
             <g>
-              <circle cx="48" cy="65" r="4.6" fill="#e11d48" stroke={s.accent} strokeWidth="2.2" />
-              <circle cx="46.5" cy="63.5" r="1.2" fill="#ffffff" opacity="0.85" />
+              <circle cx="48" cy="65" r="4.2" fill="#8f2432" stroke={s.accent} strokeWidth="1.7" />
+              <circle cx="46.8" cy="63.8" r="1" fill="#f7e6ea" opacity="0.85" />
             </g>
           )}
           {s.id === 3 && (
-            /* Captain golden epaulets & double-breasted buttons */
             <g>
-              <ellipse cx="25" cy="60" rx="8" ry="4" fill={s.accent} stroke={INK} strokeWidth="1.6" />
-              <ellipse cx="71" cy="60" rx="8" ry="4" fill={s.accent} stroke={INK} strokeWidth="1.6" />
-              <circle cx="42" cy="70" r="2.2" fill={s.accent} />
-              <circle cx="54" cy="70" r="2.2" fill={s.accent} />
-              <circle cx="42" cy="77" r="2.2" fill={s.accent} />
-              <circle cx="54" cy="77" r="2.2" fill={s.accent} />
+              <circle cx="42" cy="71" r="1.8" fill={s.accent} />
+              <circle cx="54" cy="71" r="1.8" fill={s.accent} />
+              <circle cx="42" cy="77" r="1.8" fill={s.accent} />
+              <circle cx="54" cy="77" r="1.8" fill={s.accent} />
             </g>
           )}
           {s.id === 4 && (
-            /* Knight metallic shoulder pauldrons & breastplate highlight */
             <g>
-              <path d="M18 65 C18 55, 32 54, 34 65 Z" fill="#cbd5e1" stroke={INK} strokeWidth="2" />
-              <path d="M62 65 C64 54, 78 55, 78 65 Z" fill="#cbd5e1" stroke={INK} strokeWidth="2" />
-              <path d="M36 62 L44 76" stroke="#ffffff" strokeWidth="2.5" opacity="0.45" strokeLinecap="round" />
+              <path d="M18 65 C18 55, 32 54, 34 65 Z" fill="#b4bcc4" stroke={LINE} strokeWidth="1.2" />
+              <path d="M62 65 C64 54, 78 55, 78 65 Z" fill="#8e97a1" stroke={LINE} strokeWidth="1.2" />
+              <path d="M36 62 L44 75" stroke="#ffffff" strokeWidth="2.1" opacity="0.34" strokeLinecap="round" />
             </g>
           )}
           {s.id === 5 && (
-            /* Witch glowing golden crescent & stars on robe */
-            <g fill={s.accent}>
-              <circle cx="34" cy="76" r="2" />
-              <circle cx="62" cy="72" r="1.7" />
-              <circle cx="48" cy="90" r="2.2" />
-              <circle cx="32" cy="91" r="1.4" />
+            /* Frieren-like serene shoulder shawl with delicate gold trim */
+            <g>
+              <path
+                d="M25 58 Q48 53 71 58 L77 72 Q48 78 19 72 Z"
+                fill="#efe9dc"
+                stroke={LINE}
+                strokeWidth="1.15"
+              />
+              <path d="M20 70 Q48 76 76 70" fill="none" stroke={s.accent} strokeWidth="1.8" />
+              <polygon points="48,60 51.5,64 48,68 44.5,64" fill="#3a4c6e" stroke={s.accent} strokeWidth="1" />
             </g>
           )}
           {s.id === 13 && (
-            /* Woodsman fluffy trim + plaid scarf */
             <g>
-              <path d="M21 94 Q48 100 75 94" fill="none" stroke={s.accent} strokeWidth="6.5" strokeLinecap="round" />
-              <path d="M32 58 Q48 66 64 58 L62 65 Q48 72 34 65 Z" fill="#b91c1c" stroke={INK} strokeWidth="1.7" />
-              <path d="M34 65 L29 82 L37 82 L40 66 Z" fill="#b91c1c" stroke={INK} strokeWidth="1.6" />
+              <path d="M21 94 Q48 100 75 94" fill="none" stroke={s.accent} strokeWidth="5.8" strokeLinecap="round" />
+              <path d="M32 57 Q48 65 64 57 L62 64 Q48 71 34 64 Z" fill="#7d2529" stroke={LINE} strokeWidth="1" />
+              <path d="M34 64 L30 81 L37.5 81 L40 65 Z" fill="#7d2529" stroke={LINE} strokeWidth="0.95" />
             </g>
           )}
           {s.id === 17 && (
-            /* Plague doctor tiered mantle shoulder cape */
             <path
               d="M22 59 Q48 52 74 59 L81 74 Q48 80 15 74 Z"
-              fill="#27272a"
-              stroke={INK}
-              strokeWidth="2.2"
+              fill="#2e2f35"
+              stroke={LINE}
+              strokeWidth="1.25"
             />
           )}
 
           {/* Shaded Arms & Hands */}
-          <path d="M24 64 C14 70, 14 82, 22 86" fill="none" stroke={s.coat} strokeWidth="10.5" strokeLinecap="round" />
-          <path d="M24 64 C14 70, 14 82, 22 86" fill="none" stroke={INK} strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M24.5 64 C14.5 70, 14.5 82, 22.5 86" fill="none" stroke={LINE} strokeWidth="11.2" strokeLinecap="round" />
+          <path d="M24.5 64 C14.5 70, 14.5 82, 22.5 86" fill="none" stroke={s.coat} strokeWidth="8.8" strokeLinecap="round" />
           <circle
-            cx="22"
+            cx="22.5"
             cy="86"
-            r="5.2"
-            fill={s.id === 17 || s.id === 4 || s.id === 9 ? '#27272a' : s.skin}
-            stroke={INK}
-            strokeWidth="2.1"
+            r="4.7"
+            fill={s.id === 17 || s.id === 4 || s.id === 9 ? '#2c2c30' : s.skin}
+            stroke={LINE}
+            strokeWidth="1.15"
           />
 
-          <path d="M72 64 C82 70, 82 82, 74 86" fill="none" stroke={s.coatDark} strokeWidth="10.5" strokeLinecap="round" />
-          <path d="M72 64 C82 70, 82 82, 74 86" fill="none" stroke={INK} strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M71.5 64 C81.5 70, 81.5 82, 73.5 86" fill="none" stroke={LINE} strokeWidth="11.2" strokeLinecap="round" />
+          <path d="M71.5 64 C81.5 70, 81.5 82, 73.5 86" fill="none" stroke={s.coatDark} strokeWidth="8.8" strokeLinecap="round" />
           <circle
-            cx="74"
+            cx="73.5"
             cy="86"
-            r="5.2"
-            fill={s.id === 17 || s.id === 4 || s.id === 9 ? '#27272a' : s.skin}
-            stroke={INK}
-            strokeWidth="2.1"
+            r="4.7"
+            fill={s.id === 17 || s.id === 4 || s.id === 9 ? '#2c2c30' : s.skinShade}
+            stroke={LINE}
+            strokeWidth="1.15"
           />
 
-          {/* Neck + subtle chin drop shadow */}
-          <rect x="42" y="51" width="12" height="9" rx="3" fill={s.skinShade} stroke={INK} strokeWidth="1.9" />
+          {/* Neck */}
+          <rect x="42.5" y="50" width="11" height="9" rx="3" fill={s.skinShade} stroke={LINE} strokeWidth="1.05" />
 
-          {/* Ears (when hair doesn't cover) */}
+          {/* Ears */}
           {s.hairStyle === 'short' && (
-            <g fill={s.skinShade} stroke={INK} strokeWidth="1.8">
-              <ellipse cx="26" cy="40" rx="3.4" ry="4.6" />
-              <ellipse cx="70" cy="40" rx="3.4" ry="4.6" />
+            <g fill={s.skinShade} stroke={LINE} strokeWidth="1">
+              <ellipse cx="27.5" cy="40" rx="3" ry="4.2" />
+              <ellipse cx="68.5" cy="40" rx="3" ry="4.2" />
             </g>
           )}
-          {/* Corsair golden hoop earring */}
           {s.id === 14 && (
-            <circle cx="24" cy="45" r="4" fill="none" stroke="#facc15" strokeWidth="2.2" />
+            <circle cx="25.8" cy="44.5" r="3.2" fill="none" stroke="#c9a35b" strokeWidth="1.5" />
           )}
 
-          {/* Sculpted Storybook Head (jawline & cheeks — NOT a flat circle!) */}
+          {/* Sculpted European Storybook Head (refined non-chibi width) */}
           <path
-            d="M27 36 C27 20, 69 20, 69 36 C69 49, 60 59, 48 59 C36 59, 27 49, 27 36 Z"
+            d="M28.5 36.5 C28.5 21, 67.5 21, 67.5 36.5 C67.5 48.5, 59 58, 48 58 C37 58, 28.5 48.5, 28.5 36.5 Z"
             fill={`url(#skin-${uid})`}
-            stroke={INK}
-            strokeWidth="2.6"
+            stroke={LINE}
+            strokeWidth="1.4"
           />
 
-          {/* FACE: Stitched Plague Mask vs Expressive Human Face */}
+          {/* FACE: Stitched Leather Plague Mask vs Painterly European Face */}
           {s.eyewear === 'plaguemask' ? (
             <g>
-              {/* Hood shadow behind mask */}
-              <path d="M27 36 C27 22, 69 22, 69 36 C69 49, 60 58, 48 58 C36 58, 27 49, 27 36 Z" fill="#e8dfc8" stroke={INK} strokeWidth="2.4" />
-              {/* Glowing amber goggle lenses */}
-              <circle cx="39" cy="38" r="6" fill="#18181b" stroke={s.accent} strokeWidth="2.4" />
-              <circle cx="39" cy="38" r="3.6" fill="#f59e0b" opacity="0.82" />
-              <circle cx="37.8" cy="36.6" r="1.2" fill="#fef9c3" />
-              <circle cx="57" cy="38" r="6" fill="#18181b" stroke={s.accent} strokeWidth="2.4" />
-              <circle cx="57" cy="38" r="3.6" fill="#f59e0b" opacity="0.82" />
-              <circle cx="55.8" cy="36.6" r="1.2" fill="#fef9c3" />
-              {/* Sculpted stitched leather beak */}
               <path
-                d="M42 42 C54 40, 68 45, 76 53 C64 56, 52 54, 42 50 Z"
-                fill="#f5eedc"
-                stroke={INK}
-                strokeWidth="2.3"
+                d="M28.5 36.5 C28.5 22, 67.5 22, 67.5 36.5 C67.5 48.5, 59 57.5, 48 57.5 C37 57.5, 28.5 48.5, 28.5 36.5 Z"
+                fill="#ded4be"
+                stroke={LINE}
+                strokeWidth="1.3"
+              />
+              <circle cx="39.5" cy="38.5" r="5.4" fill="#1c1c20" stroke={s.accent} strokeWidth="1.8" />
+              <circle cx="39.5" cy="38.5" r="3.1" fill="#d99a38" opacity="0.82" />
+              <circle cx="38.4" cy="37.2" r="0.95" fill="#fff3cf" />
+              <circle cx="56.5" cy="38.5" r="5.4" fill="#1c1c20" stroke={s.accent} strokeWidth="1.8" />
+              <circle cx="56.5" cy="38.5" r="3.1" fill="#d99a38" opacity="0.82" />
+              <circle cx="55.4" cy="37.2" r="0.95" fill="#fff3cf" />
+              <path
+                d="M42 42 C53 40, 67 45, 74 52.5 C63 55.5, 52 53.5, 42 49.5 Z"
+                fill="#ebe2cd"
+                stroke={LINE}
+                strokeWidth="1.25"
                 strokeLinejoin="round"
               />
-              <path d="M44 46 L72 52" stroke="#a89b82" strokeWidth="1.2" strokeDasharray="3 2" />
+              <path d="M44 46 L70 51.5" stroke="#8f816a" strokeWidth="0.9" strokeDasharray="3 2" />
             </g>
           ) : (
             <g>
-              {/* Soft warm cheek blush */}
+              {/* Soft warm oil-painted cheek flush */}
               {s.blush && (
                 <>
-                  <ellipse cx="33.5" cy="44.5" rx="4.2" ry="2.2" fill="#f43f5e" opacity="0.34" />
-                  <ellipse cx="62.5" cy="44.5" rx="4.2" ry="2.2" fill="#f43f5e" opacity="0.34" />
+                  <ellipse cx="34.5" cy="44.5" rx="4" ry="2" fill="#bd6862" opacity="0.3" />
+                  <ellipse cx="61.5" cy="44.5" rx="4" ry="2" fill="#bd6862" opacity="0.3" />
                 </>
               )}
 
-              {/* Subtle hat shadow across upper forehead */}
-              <path d="M29 33 Q48 27 67 33 L67 28 Q48 22 29 28 Z" fill="#1c120d" opacity="0.22" />
+              {/* Natural brim/hood shadow across forehead */}
+              <path d="M30 33 Q48 27 66 33 L66 28 Q48 22 30 28 Z" fill="#211712" opacity="0.2" />
 
-              {/* Layered Eyes (sclera + colored iris + pupil + double catchlight!) */}
-              {[39, 57].map((ex, i) => (
+              {/* Calm refined storybook eyes (no giant cartoon/anime ovals!) */}
+              {[39.8, 56.2].map((ex, i) => (
                 <g key={i}>
-                  <ellipse cx={ex} cy="39.5" rx="4.1" ry="4.4" fill="#ffffff" stroke={INK} strokeWidth="1.3" />
-                  <circle cx={ex + 0.5} cy="39.8" r="2.7" fill={s.eyeColor} />
-                  <circle cx={ex + 0.6} cy="39.9" r="1.5" fill={INK} />
-                  <circle cx={ex - 0.5} cy="38.2" r="1.15" fill="#ffffff" />
-                  <circle cx={ex + 1.4} cy="41.2" r="0.55" fill="#ffffff" opacity="0.85" />
-                  {/* Upper lash line */}
+                  <ellipse cx={ex} cy="39.8" rx="3.1" ry="2.9" fill="#f7f2e8" stroke={LINE_SOFT} strokeWidth="0.7" />
+                  <circle cx={ex + 0.3} cy="40" r="2.05" fill={s.eyeColor} />
+                  <circle cx={ex + 0.35} cy="40.05" r="1.1" fill="#1b1512" />
+                  <circle cx={ex - 0.5} cy="38.9" r="0.7" fill="#fffdf7" opacity="0.9" />
                   <path
-                    d={`M${ex - 4.4} 38 Q${ex} 34 ${ex + 4.4} 38`}
+                    d={`M${ex - 3.5} 38.6 Q${ex} 35.8 ${ex + 3.5} 38.6`}
                     fill="none"
-                    stroke={INK}
-                    strokeWidth={s.blush ? '2.2' : '1.8'}
+                    stroke={LINE}
+                    strokeWidth={s.blush ? '1.45' : '1.25'}
                     strokeLinecap="round"
                   />
                 </g>
               ))}
 
-              {/* Expressive Eyebrows */}
+              {/* Subtle eyebrows */}
               {s.brow === 'fierce' && (
-                <g stroke={s.hair} strokeWidth="2.8" strokeLinecap="round">
-                  <line x1="33" y1="31.5" x2="43.5" y2="34.5" />
-                  <line x1="63" y1="31.5" x2="52.5" y2="34.5" />
+                <g stroke={s.hair} strokeWidth="2" strokeLinecap="round">
+                  <line x1="34.5" y1="33" x2="43.2" y2="35.3" />
+                  <line x1="61.5" y1="33" x2="52.8" y2="35.3" />
                 </g>
               )}
               {s.brow === 'serious' && (
-                <g stroke={s.hair} strokeWidth="2.5" strokeLinecap="round">
-                  <line x1="33.5" y1="33" x2="43" y2="33.5" />
-                  <line x1="62.5" y1="33" x2="53" y2="33.5" />
+                <g stroke={s.hair} strokeWidth="1.8" strokeLinecap="round">
+                  <line x1="35" y1="34.2" x2="43" y2="34.6" />
+                  <line x1="61" y1="34.2" x2="53" y2="34.6" />
                 </g>
               )}
               {s.brow === 'smug' && (
-                <g stroke={s.hair} strokeWidth="2.2" strokeLinecap="round">
-                  <path d="M34 34 Q39 32 43 34" fill="none" />
-                  <path d="M53 33 Q58 29.5 63 32.5" fill="none" />
+                <g stroke={s.hair} strokeWidth="1.55" strokeLinecap="round">
+                  <path d="M35.5 34.8 Q39.8 33.2 43 34.8" fill="none" />
+                  <path d="M53 34 Q57.2 31.2 61.5 33.6" fill="none" />
                 </g>
               )}
               {(s.brow === 'cheerful' || s.brow === 'gentle') && (
-                <g stroke={s.hair} strokeWidth="2.1" strokeLinecap="round">
-                  <path d="M34 33.5 Q39 30.8 43 33.2" fill="none" />
-                  <path d="M53 33.2 Q57 30.8 62 33.5" fill="none" />
+                <g stroke={s.hair} strokeWidth="1.45" strokeLinecap="round">
+                  <path d="M35.5 34.4 Q39.8 32.2 43 34.2" fill="none" />
+                  <path d="M53 34.2 Q56.2 32.2 60.5 34.4" fill="none" />
                 </g>
               )}
               {s.brow === 'mysterious' && (
-                <g stroke={s.hair} strokeWidth="2.4" strokeLinecap="round">
-                  <path d="M34 33 Q39 34 43.5 32.5" fill="none" />
-                  <path d="M52.5 32.5 Q57 34 62 33" fill="none" />
+                <g stroke={s.hair} strokeWidth="1.65" strokeLinecap="round">
+                  <path d="M35.5 34 Q39.8 34.8 43.2 33.6" fill="none" />
+                  <path d="M52.8 33.6 Q56.2 34.8 60.5 34" fill="none" />
                 </g>
               )}
 
-              {/* Subtle stylized nose shadow */}
-              <path d="M48 41 L49.5 45 L47 46" fill="none" stroke={s.skinShade} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+              {/* Soft painted nose */}
+              <path
+                d="M48 41.2 L49.1 45 L47.2 45.8"
+                fill="none"
+                stroke={s.skinShade}
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
 
               {/* Eyewear */}
               {s.eyewear === 'eyepatch' && (
                 <g>
-                  <line x1="27" y1="32" x2="68" y2="41" stroke={INK} strokeWidth="2.4" />
-                  <path d="M51 35 C52 33, 63 33, 64 38 C64 44, 53 45, 51 40 Z" fill="#0c0a09" stroke="#57534e" strokeWidth="1.1" />
+                  <line x1="28.5" y1="32.5" x2="67" y2="41" stroke={LINE} strokeWidth="1.6" />
+                  <path d="M51 35.8 C52 34, 62 34, 62.5 38.5 C62.5 43.5, 52.5 44, 51 40 Z" fill="#211d1a" stroke="#5c534a" strokeWidth="0.8" />
                 </g>
               )}
               {s.eyewear === 'glasses' && (
                 <g>
-                  <circle cx="39" cy="39.5" r="6.2" fill="rgba(255,255,255,0.2)" stroke="#3b2618" strokeWidth="1.9" />
-                  <circle cx="57" cy="39.5" r="6.2" fill="rgba(255,255,255,0.2)" stroke="#3b2618" strokeWidth="1.9" />
-                  <line x1="45.2" y1="39.5" x2="50.8" y2="39.5" stroke="#3b2618" strokeWidth="1.9" />
+                  <circle cx="39.8" cy="39.8" r="5.3" fill="rgba(255,250,238,0.16)" stroke="#5c4732" strokeWidth="1.2" />
+                  <circle cx="56.2" cy="39.8" r="5.3" fill="rgba(255,250,238,0.16)" stroke="#5c4732" strokeWidth="1.2" />
+                  <line x1="45.1" y1="39.8" x2="50.9" y2="39.8" stroke="#5c4732" strokeWidth="1.2" />
                 </g>
               )}
               {s.eyewear === 'goggles' && (
                 <g>
-                  <circle cx="39" cy="39" r="6.8" fill="rgba(52,211,153,0.26)" stroke="#f59e0b" strokeWidth="2.7" />
-                  <circle cx="57" cy="39" r="6.8" fill="rgba(52,211,153,0.26)" stroke="#f59e0b" strokeWidth="2.7" />
-                  <line x1="45.8" y1="39" x2="50.2" y2="39" stroke="#f59e0b" strokeWidth="2.8" />
+                  <circle cx="39.8" cy="39.6" r="5.8" fill="rgba(105,176,144,0.24)" stroke="#b89044" strokeWidth="2" />
+                  <circle cx="56.2" cy="39.6" r="5.8" fill="rgba(105,176,144,0.24)" stroke="#b89044" strokeWidth="2" />
+                  <line x1="45.6" y1="39.6" x2="50.4" y2="39.6" stroke="#b89044" strokeWidth="2" />
                 </g>
               )}
               {s.eyewear === 'monocle' && (
                 <g>
-                  <circle cx="57" cy="39.5" r="6.2" fill="rgba(255,255,255,0.18)" stroke="#facc15" strokeWidth="2" />
-                  <path d="M63 42 Q66 53 60 61" fill="none" stroke="#facc15" strokeWidth="1.3" strokeDasharray="2 1.2" />
+                  <circle cx="56.2" cy="39.8" r="5.3" fill="rgba(255,248,225,0.14)" stroke="#c9a35b" strokeWidth="1.4" />
+                  <path d="M61.5 42 Q64.5 52 59 59" fill="none" stroke="#c9a35b" strokeWidth="0.9" strokeDasharray="2 1.2" />
                 </g>
               )}
 
@@ -1792,106 +1848,106 @@ export const CharacterSprite: React.FC<CharacterSpriteProps> = ({
               {s.beard === 'braided' && (
                 <g>
                   <path
-                    d="M28 43 C27 59, 41 64, 48 64 C55 64, 69 59, 68 43 Q58 50 48 48 Q38 50 28 43 Z"
+                    d="M29.5 43.5 C28.5 58.5, 41 63, 48 63 C55 63, 67.5 58.5, 66.5 43.5 Q57 50 48 48 Q39 50 29.5 43.5 Z"
                     fill={s.hair}
-                    stroke={INK}
-                    strokeWidth="2.2"
+                    stroke={LINE}
+                    strokeWidth="1.2"
                   />
-                  <path d="M41 61 L48 73 L55 61 Z" fill={s.hair} stroke={INK} strokeWidth="2" />
-                  <rect x="44" y="65" width="8" height="3" rx="1" fill="#eab308" />
+                  <path d="M41.5 60 L48 72 L54.5 60 Z" fill={s.hair} stroke={LINE} strokeWidth="1.1" />
+                  <rect x="44.5" y="64.5" width="7" height="2.6" rx="0.8" fill="#c9a35b" />
                 </g>
               )}
               {s.beard === 'full' && (
                 <path
-                  d="M28 43 C28 63, 68 63, 68 43 Q58 50 48 48 Q38 50 28 43 Z"
+                  d="M29.5 43.5 C29.5 62, 66.5 62, 66.5 43.5 Q57 50 48 48 Q39 50 29.5 43.5 Z"
                   fill={s.hair}
-                  stroke={INK}
-                  strokeWidth="2.2"
+                  stroke={LINE}
+                  strokeWidth="1.2"
                 />
               )}
               {s.beard === 'short' && (
                 <path
-                  d="M31 45 C32 60, 64 60, 65 45 Q48 52 31 45 Z"
+                  d="M32 45 C33 59, 63 59, 64 45 Q48 51.5 32 45 Z"
                   fill={s.hair}
-                  stroke={INK}
-                  strokeWidth="1.8"
+                  stroke={LINE}
+                  strokeWidth="1.05"
                 />
               )}
               {(s.beard === 'mustache' || s.beard === 'imperial') && (
                 <path
                   d={
                     s.beard === 'imperial'
-                      ? 'M31 47 Q39 42 48 48 Q57 42 65 47 C62 52, 54 52, 48 49 C42 52, 34 52, 31 47 Z'
-                      : 'M34 48 Q41 44 48 48 Q55 44 62 48 Q55 53 48 50 Q41 53 34 48 Z'
+                      ? 'M32.5 47 Q40 42.5 48 48 Q56 42.5 63.5 47 C61 51.2, 54 51.2, 48 48.8 C42 51.2, 35 51.2, 32.5 47 Z'
+                      : 'M35 48 Q41.5 44.5 48 48 Q54.5 44.5 61 48 Q54.5 52 48 49.6 Q41.5 52 35 48 Z'
                   }
                   fill={s.hair}
-                  stroke={INK}
-                  strokeWidth="1.3"
+                  stroke={LINE_SOFT}
+                  strokeWidth="0.85"
                 />
               )}
               {!s.beard && (
                 <path
                   d={
                     pose === 'celebrate'
-                      ? 'M41 49 Q48 56 55 49'
+                      ? 'M42 49.5 Q48 54.5 54 49.5'
                       : s.brow === 'smug'
-                        ? 'M42 50.5 Q49 52 55 48.5'
+                        ? 'M43 50.5 Q49 51.6 54 48.8'
                         : s.brow === 'serious' || s.brow === 'fierce'
-                          ? 'M43 51 Q48 49.5 53 51'
-                          : 'M42.5 50 Q48 54 53.5 50'
+                          ? 'M43.5 50.8 Q48 49.7 52.5 50.8'
+                          : 'M43 50 Q48 53 53 50'
                   }
                   fill="none"
-                  stroke={s.id === 2 || s.id === 5 ? '#9f1239' : INK}
-                  strokeWidth="2.1"
+                  stroke={s.id === 2 ? '#7d2934' : '#573c2e'}
+                  strokeWidth="1.5"
                   strokeLinecap="round"
                 />
               )}
 
-              {/* Front Hair Bangs (layered over forehead for depth!) */}
+              {/* Front Hair */}
               {s.hairStyle !== 'hidden' && s.hairStyle !== 'bun' && (
                 <g>
                   <path
-                    d="M27 34 C29 22, 67 22, 69 34 C63 29, 57 28, 52 31 C49 27, 42 27, 36 32 C32 29, 29 31, 27 34 Z"
+                    d="M28.5 34.5 C30 22.5, 66 22.5, 67.5 34.5 C62 29.5, 56 28.5, 51.5 31.2 C48.5 27.5, 42.5 27.5, 37 32 C33 29.5, 30 31.5, 28.5 34.5 Z"
                     fill={s.hair}
-                    stroke={INK}
-                    strokeWidth="1.6"
+                    stroke={LINE_SOFT}
+                    strokeWidth="0.95"
                   />
-                  <path d="M35 26 Q44 23 52 25" fill="none" stroke={s.hairLight} strokeWidth="2" strokeLinecap="round" opacity="0.65" />
+                  <path d="M35.5 26.5 Q44 23.5 52 25.5" fill="none" stroke={s.hairLight} strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
                 </g>
               )}
 
               {/* Self-only private Blackmail gag */}
               {isBlackmailedSelf && (
                 <g>
-                  <rect x="33" y="45" width="30" height="9" rx="2.5" fill="#dc2626" stroke={INK} strokeWidth="1.8" />
-                  <line x1="41" y1="47" x2="55" y2="52" stroke="#fecaca" strokeWidth="1.8" />
-                  <line x1="55" y1="47" x2="41" y2="52" stroke="#fecaca" strokeWidth="1.8" />
+                  <rect x="34" y="45" width="28" height="8.5" rx="2" fill="#822227" stroke={LINE} strokeWidth="1.1" />
+                  <line x1="41.5" y1="47" x2="54.5" y2="51.5" stroke="#f0d4d6" strokeWidth="1.35" />
+                  <line x1="54.5" y1="47" x2="41.5" y2="51.5" stroke="#f0d4d6" strokeWidth="1.35" />
                 </g>
               )}
             </g>
           )}
 
-          {/* Detailed Hat / Headgear */}
+          {/* Medieval Headgear */}
           {renderHat(s)}
 
-          {/* Signature Held Front Prop (magnifying glass, potion, fan, parrot, lute, shield, staff...) */}
+          {/* Signature Front Prop */}
           {renderFrontProps(s, uid)}
         </g>
 
-        {/* Revealed Mayor Floating Royal Crown */}
+        {/* Revealed Mayor Antique Brass Crown */}
         {mayorRevealed && (
           <g transform="translate(27, -14)">
             <path
-              d="M4 19 L1 4 L13 11 L21 1 L29 11 L41 4 L38 19 Z"
-              fill="#facc15"
-              stroke={INK}
-              strokeWidth="2.2"
+              d="M4 19 L1.5 5 L13 11.5 L21 1.5 L29 11.5 L40.5 5 L38 19 Z"
+              fill="#d9b25f"
+              stroke={LINE}
+              strokeWidth="1.25"
               strokeLinejoin="round"
             />
-            <rect x="4" y="16" width="34" height="3.5" fill="#ca8a04" />
-            <circle cx="21" cy="12" r="2.8" fill="#dc2626" stroke={INK} strokeWidth="0.9" />
-            <circle cx="11" cy="14" r="1.8" fill="#38bdf8" />
-            <circle cx="31" cy="14" r="1.8" fill="#38bdf8" />
+            <rect x="4" y="16" width="34" height="3.2" fill="#a67e30" />
+            <circle cx="21" cy="12" r="2.4" fill="#8c242b" stroke={LINE_SOFT} strokeWidth="0.7" />
+            <circle cx="11.5" cy="14" r="1.4" fill="#5e879c" />
+            <circle cx="30.5" cy="14" r="1.4" fill="#5e879c" />
           </g>
         )}
       </g>
