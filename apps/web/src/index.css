@@ -2,9 +2,17 @@
 
 @layer base {
   :root {
+    --font-crest: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
     --font-display: 'Cinzel', Georgia, serif;
+    --font-serif: 'Crimson Pro', Georgia, serif;
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-will: 'Crimson Pro', Georgia, serif;
+
+    --brass: #c9a35b;
+    --brass-light: #ebd29b;
+    --brass-dim: rgba(201, 163, 91, 0.34);
+    --ink-parchment: #271c11;
+    --slate-deep: #11161f;
+    --walnut-deep: #1c1611;
   }
 
   html,
@@ -14,52 +22,236 @@
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: contain;
+    color: #efe5d1;
+    background-color: #0e1218;
   }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(12, 15, 22, 0.45);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(201, 163, 91, 0.35);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(201, 163, 91, 0.6);
+  }
+}
+
+.font-crest {
+  font-family: var(--font-crest);
 }
 
 .font-display {
   font-family: var(--font-display);
 }
 
-.font-will {
-  font-family: var(--font-will);
+.font-will,
+.font-serif-medieval {
+  font-family: var(--font-serif);
 }
 
-.bg-noir {
+/* ── Medieval Alpine Surfaces ──────────────────────────────────────────────── */
+.panel-medieval {
   background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(185, 28, 28, 0.22), transparent 65%),
-    radial-gradient(ellipse 60% 40% at 85% 100%, rgba(217, 165, 50, 0.11), transparent 65%),
-    #080a0f;
+    radial-gradient(ellipse 100% 70% at 50% 0%, rgba(235, 210, 155, 0.06), transparent 65%),
+    linear-gradient(175deg, rgba(24, 28, 36, 0.86) 0%, rgba(16, 18, 24, 0.92) 100%);
+  border: 1px solid rgba(201, 163, 91, 0.34);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(240, 218, 168, 0.16),
+    inset 0 0 0 3px rgba(10, 12, 16, 0.38);
+  backdrop-filter: blur(12px);
 }
 
-.bg-morning {
+.panel-hearth {
   background:
-    radial-gradient(ellipse 90% 55% at 50% -15%, rgba(217, 119, 6, 0.28), transparent 68%),
-    radial-gradient(ellipse 70% 45% at 50% 100%, rgba(127, 29, 29, 0.18), transparent 65%),
-    #0c0b10;
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(217, 162, 74, 0.11), transparent 70%),
+    linear-gradient(175deg, rgba(35, 27, 21, 0.89) 0%, rgba(21, 16, 12, 0.94) 100%);
+  border: 1px solid rgba(201, 163, 91, 0.42);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(245, 224, 174, 0.2),
+    inset 0 0 0 3px rgba(14, 10, 7, 0.42);
+  backdrop-filter: blur(12px);
 }
 
-.bg-jester {
+.panel-crimson {
   background:
-    radial-gradient(ellipse 85% 60% at 50% 20%, rgba(168, 85, 247, 0.38), transparent 70%),
-    radial-gradient(ellipse 70% 50% at 20% 90%, rgba(236, 72, 153, 0.24), transparent 70%),
-    #0c0614;
+    radial-gradient(ellipse 100% 65% at 50% 0%, rgba(185, 50, 56, 0.18), transparent 70%),
+    linear-gradient(175deg, rgba(44, 17, 20, 0.9) 0%, rgba(24, 10, 12, 0.95) 100%);
+  border: 1px solid rgba(204, 92, 92, 0.5);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(252, 185, 185, 0.14);
+  backdrop-filter: blur(12px);
 }
 
+.panel-emerald {
+  background:
+    radial-gradient(ellipse 100% 65% at 50% 0%, rgba(52, 148, 112, 0.17), transparent 70%),
+    linear-gradient(175deg, rgba(19, 38, 33, 0.9) 0%, rgba(11, 22, 19, 0.95) 100%);
+  border: 1px solid rgba(94, 186, 146, 0.45);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(187, 247, 208, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.panel-amethyst {
+  background:
+    radial-gradient(ellipse 100% 65% at 50% 0%, rgba(155, 95, 212, 0.22), transparent 70%),
+    linear-gradient(175deg, rgba(38, 22, 54, 0.91) 0%, rgba(20, 11, 30, 0.96) 100%);
+  border: 1px solid rgba(188, 138, 232, 0.5);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.64),
+    inset 0 1px 0 rgba(233, 213, 255, 0.16);
+  backdrop-filter: blur(12px);
+}
+
+/* Legacy alias kept harmonious */
+.card-noir {
+  background:
+    radial-gradient(ellipse 100% 60% at 50% 0%, rgba(235, 210, 155, 0.05), transparent 65%),
+    linear-gradient(175deg, rgba(24, 28, 36, 0.86) 0%, rgba(15, 18, 24, 0.92) 100%);
+  border: 1px solid rgba(201, 163, 91, 0.32);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(240, 218, 168, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.header-medieval {
+  background: linear-gradient(180deg, rgba(18, 16, 15, 0.92) 0%, rgba(14, 17, 23, 0.84) 100%);
+  border-bottom: 1px solid rgba(201, 163, 91, 0.34);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+}
+
+.dock-medieval {
+  background: linear-gradient(180deg, rgba(22, 19, 17, 0.92) 0%, rgba(12, 14, 19, 0.98) 100%);
+  border-top: 1px solid rgba(201, 163, 91, 0.38);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(235, 210, 155, 0.16);
+  backdrop-filter: blur(14px);
+}
+
+/* Textured antique alpine parchment */
 .parchment {
   background:
-    radial-gradient(circle at 20% 15%, rgba(255, 250, 235, 0.55), transparent 55%),
-    linear-gradient(165deg, #f5ebd4 0%, #e7d5b0 100%);
-  color: #261c12;
+    radial-gradient(circle at 18% 12%, rgba(255, 252, 240, 0.65), transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba(162, 122, 62, 0.2), transparent 50%),
+    linear-gradient(168deg, #f5ebd4 0%, #ead8b5 58%, #dfcaa1 100%);
+  color: #271c11;
+  border: 1px solid rgba(133, 96, 44, 0.55);
   box-shadow:
-    inset 0 0 28px rgba(120, 82, 34, 0.22),
-    0 12px 32px rgba(0, 0, 0, 0.45);
+    inset 0 0 32px rgba(120, 82, 34, 0.24),
+    inset 0 0 0 3px rgba(255, 248, 228, 0.35),
+    0 14px 34px rgba(0, 0, 0, 0.52);
 }
 
-.card-noir {
-  background: rgba(17, 20, 29, 0.88);
-  border: 1px solid rgba(214, 177, 94, 0.18);
-  backdrop-filter: blur(12px);
+.parchment-ruled {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 27px,
+      rgba(122, 88, 42, 0.13) 27px,
+      rgba(122, 88, 42, 0.13) 28px
+    ),
+    radial-gradient(circle at 16% 10%, rgba(255, 252, 240, 0.65), transparent 55%),
+    linear-gradient(168deg, #f5ebd4 0%, #ead8b5 58%, #dec79b 100%);
+  color: #271c11;
+  border: 1px solid rgba(133, 96, 44, 0.55);
+  box-shadow:
+    inset 0 0 32px rgba(120, 82, 34, 0.24),
+    inset 0 0 0 3px rgba(255, 248, 228, 0.35),
+    0 14px 34px rgba(0, 0, 0, 0.52);
+}
+
+/* Tactile engraved medieval buttons */
+.btn-medieval-primary {
+  background: linear-gradient(180deg, #7c2429 0%, #59161a 60%, #441014 100%);
+  color: #f7ebd2;
+  border: 1px solid rgba(217, 179, 102, 0.68);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(252, 229, 177, 0.35),
+    inset 0 -2px 0 rgba(20, 5, 6, 0.55);
+  transition: filter 160ms ease, transform 120ms ease, border-color 160ms ease;
+}
+.btn-medieval-primary:hover:not(:disabled) {
+  filter: brightness(1.12);
+  border-color: rgba(238, 206, 137, 0.9);
+}
+.btn-medieval-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-medieval-gold {
+  background: linear-gradient(180deg, #b68d40 0%, #8b6625 65%, #6e4f1a 100%);
+  color: #fbf5e6;
+  border: 1px solid rgba(246, 223, 166, 0.8);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 245, 214, 0.48),
+    inset 0 -2px 0 rgba(48, 31, 8, 0.55);
+  transition: filter 160ms ease, transform 120ms ease;
+}
+.btn-medieval-gold:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.btn-medieval-gold:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-medieval-pine {
+  background: linear-gradient(180deg, #215241 0%, #163a2e 65%, #0f2920 100%);
+  color: #e6f5ee;
+  border: 1px solid rgba(129, 206, 173, 0.55);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(209, 250, 229, 0.24);
+  transition: filter 160ms ease, transform 120ms ease;
+}
+.btn-medieval-pine:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btn-medieval-stone {
+  background: linear-gradient(180deg, rgba(37, 41, 50, 0.92) 0%, rgba(22, 25, 32, 0.95) 100%);
+  color: #e6dcc6;
+  border: 1px solid rgba(201, 163, 91, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 216, 0.08);
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+.btn-medieval-stone:hover:not(:disabled) {
+  border-color: rgba(201, 163, 91, 0.58);
+  color: #faf2df;
+}
+
+.input-medieval {
+  background: rgba(11, 14, 20, 0.72);
+  border: 1px solid rgba(201, 163, 91, 0.34);
+  color: #f6ecda;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.input-medieval:focus {
+  outline: none;
+  border-color: rgba(235, 206, 138, 0.78);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(201, 163, 91, 0.16);
+}
+
+.text-brass-glow {
+  color: #f4e2bc;
+  text-shadow:
+    0 2px 14px rgba(0, 0, 0, 0.82),
+    0 0 28px rgba(212, 168, 83, 0.3);
 }
 
 .no-select {
@@ -68,19 +260,50 @@
   -webkit-touch-callout: none;
 }
 
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Fallback gradients behind painted alpine backdrops */
+.bg-noir {
+  background: #0d121a;
+}
+.bg-morning {
+  background: #171a1c;
+}
+.bg-jester {
+  background: #130b1c;
+}
+
+/* ── Atmospheric Alpine Motion ─────────────────────────────────────────────── */
+@keyframes alpineDrift {
+  0% { transform: scale(1.06) translate3d(-0.8%, -0.4%, 0); }
+  50% { transform: scale(1.11) translate3d(0.9%, 0.5%, 0); }
+  100% { transform: scale(1.06) translate3d(-0.8%, -0.4%, 0); }
+}
+
+@keyframes valleyFog {
+  0% { transform: translateX(-6%) scaleY(1); opacity: 0.22; }
+  50% { transform: translateX(6%) scaleY(1.08); opacity: 0.38; }
+  100% { transform: translateX(-6%) scaleY(1); opacity: 0.22; }
+}
+
+@keyframes moteRise {
+  0% { transform: translate3d(0, 18px, 0) scale(0.7); opacity: 0; }
+  20% { opacity: 0.72; }
+  75% { opacity: 0.55; }
+  100% { transform: translate3d(18px, -78px, 0) scale(1.15); opacity: 0; }
+}
+
 @keyframes slowPulse {
   0%, 100% { opacity: 0.72; }
   50% { opacity: 1; }
 }
 
-.animate-slow-pulse {
-  animation: slowPulse 3s ease-in-out infinite;
-}
-
 @keyframes cardEnter {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.98);
+    transform: translateY(10px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -88,12 +311,25 @@
   }
 }
 
-.animate-card {
-  animation: cardEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.anim-alpine-drift {
+  animation: alpineDrift 46s ease-in-out infinite;
+  will-change: transform;
 }
 
-.pb-safe {
-  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+.anim-valley-fog {
+  animation: valleyFog 22s ease-in-out infinite;
+}
+
+.anim-mote-rise {
+  animation: moteRise 11s ease-in-out infinite;
+}
+
+.animate-slow-pulse {
+  animation: slowPulse 3s ease-in-out infinite;
+}
+
+.animate-card {
+  animation: cardEnter 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* ── Town of Salem Village Animations ──────────────────────────────────────── */
@@ -140,34 +376,6 @@
   100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
 }
 
-.anim-tos-idle {
-  animation: tosIdle 2.9s ease-in-out infinite;
-}
-
-.anim-tos-walk {
-  animation: tosWalk 0.36s linear infinite;
-}
-
-.anim-tos-celebrate {
-  animation: tosCelebrate 0.68s ease-in-out infinite;
-}
-
-.anim-tos-smoke {
-  animation: tosSmoke 3.4s ease-out infinite;
-}
-
-.anim-tos-wisp {
-  animation: tosWisp 3.2s ease-in-out infinite;
-}
-
-.anim-tos-firefly {
-  animation: tosFirefly 4.2s ease-in-out infinite;
-}
-
-.anim-tos-bubble {
-  animation: tosBubblePop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
 @keyframes tosLeafFall {
   0% { transform: translate(0, -10px) rotate(0deg); opacity: 0; }
   12% { opacity: 0.72; }
@@ -199,48 +407,67 @@
   100% { transform: translateY(140px) rotate(520deg); opacity: 0; }
 }
 
+.anim-tos-idle {
+  animation: tosIdle 2.9s ease-in-out infinite;
+}
+.anim-tos-walk {
+  animation: tosWalk 0.36s linear infinite;
+}
+.anim-tos-celebrate {
+  animation: tosCelebrate 0.68s ease-in-out infinite;
+}
+.anim-tos-smoke {
+  animation: tosSmoke 3.4s ease-out infinite;
+}
+.anim-tos-wisp {
+  animation: tosWisp 3.2s ease-in-out infinite;
+}
+.anim-tos-firefly {
+  animation: tosFirefly 4.2s ease-in-out infinite;
+}
+.anim-tos-bubble {
+  animation: tosBubblePop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
 .anim-tos-leaf {
   animation: tosLeafFall 9s ease-in-out infinite;
 }
-
 .anim-tos-mist {
   animation: tosMistDrift 14s ease-in-out infinite;
 }
-
 .anim-tos-candle {
   animation: tosCandle 1.6s ease-in-out infinite;
 }
-
 .anim-tos-sunray {
   animation: tosSunRay 7s ease-in-out infinite;
 }
-
 .anim-tos-confetti {
   animation: tosConfetti 3.6s linear infinite;
 }
 
+/* Engraved cartographer wooden-brass border around TownSquare */
 .frame-salem {
+  border: 2px solid rgba(201, 163, 91, 0.58);
   box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.78),
-    0 0 0 1px rgba(217, 173, 78, 0.45),
-    inset 0 0 0 2px rgba(25, 19, 12, 0.85),
-    inset 0 0 42px rgba(0, 0, 0, 0.45);
+    0 24px 62px rgba(0, 0, 0, 0.72),
+    0 0 0 4px rgba(24, 18, 12, 0.88),
+    0 0 0 5px rgba(201, 163, 91, 0.28),
+    inset 0 0 38px rgba(0, 0, 0, 0.42);
 }
 
 .nameplate-salem {
-  background: linear-gradient(180deg, rgba(28, 22, 17, 0.92) 0%, rgba(14, 11, 9, 0.96) 100%);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 224, 150, 0.16);
+  background: linear-gradient(180deg, rgba(31, 24, 18, 0.94) 0%, rgba(16, 12, 9, 0.97) 100%);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(242, 214, 152, 0.22);
 }
 
-/* ── Antique Role Wheel & Subtle Reveal ────────────────────────────────────── */
+/* ── Antique Role Tumbler & Subtle Reveal ──────────────────────────────────── */
 @keyframes foilSweepOnce {
   0% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
-  25% { opacity: 0.28; }
+  25% { opacity: 0.24; }
   100% { transform: translateX(240%) skewX(-20deg); opacity: 0; }
 }
 
 @keyframes revealSoft {
-  0% { opacity: 0; transform: translateY(10px) scale(0.95); }
+  0% { opacity: 0; transform: translateY(10px) scale(0.96); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
@@ -253,5 +480,10 @@
   animation: revealSoft 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-
-
+@media (prefers-reduced-motion: reduce) {
+  .anim-alpine-drift,
+  .anim-valley-fog,
+  .anim-mote-rise {
+    animation: none;
+  }
+}

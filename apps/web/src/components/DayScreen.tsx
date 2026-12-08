@@ -21,6 +21,13 @@ import {
 } from '@nocturn/engine';
 import { emitAck } from '../lib/socket';
 import { factionBadgeClasses, formatTimer, useCountdown } from '../lib/ui';
+import {
+  AlpineBackdrop,
+  MedievalCard,
+  MedievalDivider,
+  ParchmentScroll,
+  WaxSeal,
+} from './MedievalChrome';
 import { CharacterSprite } from './TownAssets';
 import { TownSquare } from './TownSquare';
 
@@ -75,29 +82,31 @@ export function DayScreen({ view }: Props) {
   };
 
   return (
-    <div className="min-h-dvh bg-morning px-4 pt-4 pb-28">
-      <div className="max-w-6xl mx-auto space-y-4">
-        {/* Top Phase Header */}
+    <div className="relative min-h-dvh px-4 pt-4 pb-28">
+      <AlpineBackdrop scene="day" dimmer />
+
+      <div className="relative z-10 max-w-6xl mx-auto space-y-4">
+        {/* Top Phase Header — pr-22 preserves room for top-right floating [🔊][🚪] controls */}
         <header className="flex items-center justify-between gap-2 pr-22">
-          <div>
-            <div className="text-[11px] uppercase tracking-[0.22em] text-amber-400 font-semibold">
+          <div className="min-w-0">
+            <div className="font-display text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#ecd299] font-semibold">
               Ziua {dayNumber} · {alivePlayers.length} în viață
             </div>
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-stone-50 leading-tight">
-              {phase === 'day_discussion' && 'Discuție & Nominalizare'}
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-brass-glow leading-tight truncate">
+              {phase === 'day_discussion' && 'Sfatul & Nominalizări'}
               {phase === 'trial_defense' && 'Scaunul Acuzaților'}
-              {phase === 'trial_vote' && 'Judecata Orașului'}
+              {phase === 'trial_vote' && 'Judecata Satului'}
               {phase === 'trial_verdict' && 'Verdict Final'}
             </h2>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {me.isHost && phase !== 'trial_verdict' && (
               <div className="hidden sm:flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => void emitAck('host:pause')}
-                  className="px-2.5 py-1.5 rounded-lg text-[11px] bg-stone-900/90 border border-stone-700 text-stone-300 inline-flex items-center gap-1"
+                  className="btn-medieval-stone px-2.5 py-1.5 rounded-lg text-[11px] inline-flex items-center gap-1"
                 >
                   {view.paused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
                   {view.paused ? 'Reia' : 'Pauză'}
@@ -105,7 +114,7 @@ export function DayScreen({ view }: Props) {
                 <button
                   type="button"
                   onClick={() => void emitAck('host:skip')}
-                  className="px-2.5 py-1.5 rounded-lg text-[11px] bg-stone-900/90 border border-stone-700 text-stone-300 inline-flex items-center gap-1"
+                  className="btn-medieval-stone px-2.5 py-1.5 rounded-lg text-[11px] inline-flex items-center gap-1"
                 >
                   <SkipForward className="w-3 h-3" />
                   {phase === 'day_discussion' ? 'Skip → Noapte' : 'Skip'}
@@ -114,10 +123,10 @@ export function DayScreen({ view }: Props) {
             )}
             {phase !== 'trial_verdict' && (
               <div
-                className={`font-mono text-xl sm:text-2xl font-extrabold px-3 py-1 rounded-xl border ${
+                className={`font-mono text-lg sm:text-2xl font-extrabold px-3.5 py-1 rounded-xl border shadow-lg ${
                   seconds <= 15 && !view.paused
-                    ? 'bg-red-950/70 border-red-500/60 text-red-200 animate-pulse'
-                    : 'bg-black/45 border-amber-500/30 text-amber-300'
+                    ? 'bg-[#451317]/90 border-[#d6666b]/80 text-[#fde2e2] animate-pulse'
+                    : 'panel-hearth text-[#f2d99d]'
                 }`}
               >
                 {view.paused ? 'PAUZĂ' : formatTimer(seconds)}
@@ -132,7 +141,7 @@ export function DayScreen({ view }: Props) {
             <button
               type="button"
               onClick={() => void emitAck('host:pause')}
-              className="px-2.5 py-1.5 rounded-lg text-[11px] bg-stone-900/90 border border-stone-700 text-stone-300 inline-flex items-center gap-1"
+              className="btn-medieval-stone px-2.5 py-1.5 rounded-lg text-[11px] inline-flex items-center gap-1"
             >
               {view.paused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
               {view.paused ? 'Reia' : 'Pauză'}
@@ -140,7 +149,7 @@ export function DayScreen({ view }: Props) {
             <button
               type="button"
               onClick={() => void emitAck('host:skip')}
-              className="px-2.5 py-1.5 rounded-lg text-[11px] bg-stone-900/90 border border-stone-700 text-stone-300 inline-flex items-center gap-1"
+              className="btn-medieval-stone px-2.5 py-1.5 rounded-lg text-[11px] inline-flex items-center gap-1"
             >
               <SkipForward className="w-3 h-3" />
               {phase === 'day_discussion' ? 'Skip ziua → Noapte' : 'Treci mai departe'}
@@ -150,36 +159,40 @@ export function DayScreen({ view }: Props) {
 
         {/* Blackmailed Persistent Reminder */}
         {me.alive && me.blackmailedToday && (
-          <div className="rounded-2xl bg-red-950/90 border-2 border-red-500 px-4 py-3 flex items-center gap-3 shadow-lg">
-            <VolumeX className="w-6 h-6 text-red-300 shrink-0" />
-            <div className="text-xs text-red-100">
-              <strong className="uppercase tracking-wider">Șantajat — Taci!</strong> Nu vorbi, nu mima.
+          <MedievalCard variant="crimson" filigree={false} className="px-4 py-3 flex items-center gap-3">
+            <VolumeX className="w-5 h-5 text-[#f2a8ac] shrink-0" />
+            <div className="text-xs text-[#fce4e5]">
+              <strong className="font-display uppercase tracking-wider">Șantajat — Taci!</strong> Nu
+              vorbi, nu mima.
               {phase === 'trial_defense' && trial?.accusedId === me.id && (
-                <span className="block mt-0.5 text-amber-200 font-bold">
+                <span className="block mt-0.5 text-[#f5de9c] font-bold">
                   Poți rosti doar: „Sunt șantajat.”
                 </span>
               )}
             </div>
-          </div>
+          </MedievalCard>
         )}
 
         {/* Mayor Reveal Button */}
         {canMayorReveal && (
-          <div className="rounded-2xl bg-gradient-to-r from-amber-900/50 via-yellow-800/35 to-amber-900/50 border border-amber-400/60 p-3 flex items-center justify-between gap-2">
-            <div className="text-xs text-amber-100">
-              <div className="font-display font-bold flex items-center gap-1.5">
-                <Crown className="w-4 h-4 text-amber-300" />
-                Putere de Primar
-              </div>
-              <div className="text-[11px] text-amber-200/80">
-                Votul tău devine ×3, dar Doctorul nu te mai poate vindeca.
+          <MedievalCard variant="hearth" className="p-3.5 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <WaxSeal tone="gold" glyph="♛" size={34} />
+              <div className="text-xs text-[#f6e8c8] min-w-0">
+                <div className="font-display font-bold flex items-center gap-1.5 tracking-wide">
+                  <Crown className="w-3.5 h-3.5 text-[#f2d080]" />
+                  Decret de Primar
+                </div>
+                <div className="text-[11px] text-[#d9c8a4]">
+                  Votul tău devine ×3, dar Doctorul nu te mai poate vindeca.
+                </div>
               </div>
             </div>
             {!confirmMayor ? (
               <button
                 type="button"
                 onClick={() => setConfirmMayor(true)}
-                className="shrink-0 px-3 py-2 rounded-xl text-xs font-bold bg-amber-500 text-stone-950 shadow hover:bg-amber-400"
+                className="btn-medieval-gold shrink-0 px-3.5 py-2 rounded-xl font-display text-xs font-bold tracking-wide"
               >
                 Dezvăluie-te!
               </button>
@@ -191,25 +204,25 @@ export function DayScreen({ view }: Props) {
                     setConfirmMayor(false);
                     void emitAck('game:mayor_reveal');
                   }}
-                  className="px-2.5 py-2 rounded-xl text-xs font-bold bg-amber-400 text-stone-950"
+                  className="btn-medieval-gold px-3 py-2 rounded-xl font-display text-xs font-bold"
                 >
                   Sigur!
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmMayor(false)}
-                  className="px-2.5 py-2 rounded-xl text-xs bg-stone-900 text-stone-300"
+                  className="btn-medieval-stone px-2.5 py-2 rounded-xl text-xs"
                 >
                   Nu
                 </button>
               </div>
             )}
-          </div>
+          </MedievalCard>
         )}
 
         {/* MAIN 2-COLUMN RESPONSIVE STAGE */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* LEFT: Iconic Town of Salem Village Square */}
+          {/* LEFT: Iconic Village Square */}
           <div className="lg:col-span-7 lg:sticky lg:top-5">
             <TownSquare
               view={view}
@@ -224,20 +237,20 @@ export function DayScreen({ view }: Props) {
             {/* ── PHASE A: DAY DISCUSSION & NOMINATIONS ──────────────────────── */}
             {phase === 'day_discussion' && (
               <>
-                <section className="card-noir rounded-3xl p-4 space-y-3">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold uppercase tracking-wider text-stone-300 flex items-center gap-1.5">
-                      <Gavel className="w-4 h-4 text-amber-400" />
-                      Nominalizări ({votesNeededForTrial} voturi pt proces)
+                <MedievalCard variant="stone" className="p-4 space-y-3">
+                  <div className="flex items-center justify-between text-xs gap-2">
+                    <span className="font-display font-bold uppercase tracking-[0.14em] text-[#ecd5a0] flex items-center gap-1.5">
+                      <Gavel className="w-4 h-4 text-[#d5b26b]" />
+                      Registrul Acuzărilor ({votesNeededForTrial} voturi)
                     </span>
-                    <span className="text-stone-400">
+                    <span className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-black/35 border border-[#c9a35b]/25 text-[#d9ccb2]">
                       {trialsUsedToday}/{settings.maxTrialsPerDay}
                     </span>
                   </div>
 
                   {trialsUsedToday >= settings.maxTrialsPerDay && (
-                    <div className="text-xs text-amber-300 bg-amber-950/50 border border-amber-500/30 rounded-xl p-2.5 text-center">
-                      S-au atins maxim {settings.maxTrialsPerDay} procese astăzi.
+                    <div className="text-xs font-serif-medieval italic text-[#f2d99d] bg-[#2a1f0f]/80 border border-[#c9a35b]/35 rounded-xl p-2.5 text-center">
+                      S-au ținut deja maxim {settings.maxTrialsPerDay} judecăți astăzi.
                     </div>
                   )}
 
@@ -260,15 +273,15 @@ export function DayScreen({ view }: Props) {
                           type="button"
                           disabled={!canVote}
                           onClick={() => handleNominatePlayer(p)}
-                          className={`w-full text-left rounded-2xl px-3 py-2 border relative overflow-hidden transition ${
+                          className={`w-full text-left rounded-xl px-3 py-2 border relative overflow-hidden transition ${
                             iNominated
-                              ? 'border-red-500 bg-red-950/40'
-                              : 'border-stone-800 bg-black/35 hover:border-stone-600'
+                              ? 'border-[#c85a60] bg-[#361317]/75'
+                              : 'border-[#c9a35b]/20 bg-[#0d1017]/65 hover:border-[#c9a35b]/50'
                           } disabled:cursor-default`}
                         >
                           {count > 0 && (
                             <div
-                              className="absolute inset-y-0 left-0 bg-red-600/20 transition-all duration-300"
+                              className="absolute inset-y-0 left-0 bg-[#9c2a31]/28 transition-all duration-300"
                               style={{ width: `${pct}%` }}
                             />
                           )}
@@ -281,8 +294,8 @@ export function DayScreen({ view }: Props) {
                                 className="shrink-0"
                               />
                               <div className="min-w-0">
-                                <div className="text-sm font-semibold text-stone-100 flex items-center gap-1.5 flex-wrap">
-                                  <span className="font-mono text-[10px] text-stone-500">
+                                <div className="text-sm font-semibold text-[#f3e9d6] flex items-center gap-1.5 flex-wrap">
+                                  <span className="font-mono text-[10px] text-[#9e917a]">
                                     {seatIdx}.
                                   </span>
                                   <span className="truncate">
@@ -290,18 +303,18 @@ export function DayScreen({ view }: Props) {
                                     {p.id === me.id ? ' (Tu)' : ''}
                                   </span>
                                   {p.mayorRevealed && (
-                                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/50">
+                                    <span className="text-[10px] font-display font-bold px-1.5 py-0.5 rounded-full bg-[#c9a35b]/25 text-[#f7e2b0] border border-[#e0be72]/60">
                                       Mayor ×3
                                     </span>
                                   )}
                                   {privateClaim && (
-                                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-stone-800 text-amber-300/90 border border-stone-700">
+                                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#1d1711] text-[#ebd29b] border border-[#c9a35b]/35">
                                       {privateClaim}
                                     </span>
                                   )}
                                 </div>
                                 {voters.length > 0 && (
-                                  <div className="text-[10px] text-red-300/90 truncate">
+                                  <div className="text-[10px] text-[#f0b4b7] truncate">
                                     Votat de: {voters.join(', ')}
                                   </div>
                                 )}
@@ -311,8 +324,8 @@ export function DayScreen({ view }: Props) {
                             <span
                               className={`shrink-0 font-mono text-xs font-bold px-2 py-1 rounded-lg border ${
                                 count > 0
-                                  ? 'bg-red-900/50 border-red-500/50 text-red-100'
-                                  : 'bg-stone-900 border-stone-800 text-stone-500'
+                                  ? 'bg-[#5c181d]/80 border-[#cf656a]/65 text-[#fde8e8]'
+                                  : 'bg-[#12151d] border-[#c9a35b]/18 text-[#8f8472]'
                               }`}
                             >
                               {count}/{votesNeededForTrial}
@@ -322,14 +335,14 @@ export function DayScreen({ view }: Props) {
                       );
                     })}
                   </div>
-                </section>
+                </MedievalCard>
 
                 {/* Graveyard */}
                 {deadPlayers.length > 0 && (
-                  <section className="card-noir rounded-3xl p-4 space-y-2.5">
-                    <h3 className="text-xs font-bold uppercase tracking-widest text-stone-400 flex items-center gap-1.5">
-                      <Skull className="w-3.5 h-3.5 text-red-400" />
-                      Cimitir ({deadPlayers.length}) — apasă pentru Will
+                  <MedievalCard variant="stone" className="p-4 space-y-2.5">
+                    <h3 className="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-[#cbbca0] flex items-center gap-1.5">
+                      <Skull className="w-3.5 h-3.5 text-[#d9777b]" />
+                      Cimitirul Satului ({deadPlayers.length}) — apasă pt Will
                     </h3>
                     <div className="flex flex-wrap gap-1.5">
                       {deadPlayers.map((p) => (
@@ -340,7 +353,7 @@ export function DayScreen({ view }: Props) {
                           className={`text-xs px-2.5 py-1.5 rounded-xl border flex items-center gap-1.5 transition hover:brightness-125 ${
                             p.revealedRole
                               ? factionBadgeClasses(ROLES[p.revealedRole].faction)
-                              : 'bg-stone-900 border-stone-700 text-stone-300'
+                              : 'bg-[#151821] border-[#c9a35b]/25 text-[#d6cab2]'
                           }`}
                         >
                           <span className="line-through opacity-80">{p.name}</span>
@@ -350,53 +363,60 @@ export function DayScreen({ view }: Props) {
                         </button>
                       ))}
                     </div>
-                  </section>
+                  </MedievalCard>
                 )}
               </>
             )}
 
             {/* ── PHASE B: TRIAL DEFENSE ─────────────────────────────────────── */}
             {phase === 'trial_defense' && trial && (
-              <section className="card-noir rounded-3xl p-6 text-center space-y-3 border-amber-500/45 shadow-[0_0_50px_rgba(217,119,6,0.2)] animate-card">
-                <div className="flex justify-center">
+              <MedievalCard variant="hearth" className="p-6 text-center space-y-3.5 animate-card">
+                <WaxSeal
+                  tone="gold"
+                  glyph="⚖"
+                  size={40}
+                  className="absolute -top-3 -right-2.5 rotate-6"
+                />
+                <div className="flex justify-center pt-1">
                   <CharacterSprite
                     avatarId={players.find((p) => p.id === trial.accusedId)?.avatarId ?? 0}
-                    size={72}
+                    size={76}
                   />
                 </div>
                 <div>
-                  <div className="text-xs uppercase tracking-[0.22em] text-amber-400">
+                  <div className="font-display text-[11px] uppercase tracking-[0.24em] text-[#e5cb94]">
                     Pe scaunul acuzaților
                   </div>
-                  <h3 className="font-display text-3xl font-extrabold text-stone-50 mt-0.5">
+                  <h3 className="font-display text-3xl font-extrabold text-brass-glow mt-0.5">
                     {trial.accusedName}
                   </h3>
                 </div>
-                <p className="text-sm text-stone-300 leading-relaxed max-w-xs mx-auto">
+                <MedievalDivider label="Cuvânt de Apărare" />
+                <p className="font-serif-medieval italic text-base text-[#e3d7be] leading-relaxed max-w-xs mx-auto">
                   {trial.accusedId === me.id
                     ? me.blackmailedToday
                       ? 'Ești șantajat! Poți rosti o singură replică: „Sunt șantajat.”'
-                      : 'Apără-te în fața orașului! Spune-ți rolul, dă citire notițelor sau convinge-i să te ierte.'
-                    : `Ascultați apărarea lui ${trial.accusedName}. Urmează votul secret Guilty / Innocent / Abstain.`}
+                      : 'Apără-te în fața satului! Spune-ți rolul, citește notițele sau convinge-i să te ierte.'
+                    : `Ascultați apărarea lui ${trial.accusedName}. Urmează votul secret cu peceți.`}
                 </p>
-              </section>
+              </MedievalCard>
             )}
 
             {/* ── PHASE C: SECRET TRIAL VOTE ─────────────────────────────────── */}
             {phase === 'trial_vote' && trial && (
               <section className="space-y-3.5 animate-card">
-                <div className="card-noir rounded-3xl p-4 text-center space-y-1 border-red-500/35">
-                  <div className="text-xs uppercase tracking-widest text-stone-400">
-                    Votează soarta lui
+                <MedievalCard variant="crimson" className="p-4 text-center space-y-1">
+                  <div className="font-display text-[10px] uppercase tracking-[0.25em] text-[#ebb8ba]">
+                    Pecetluiește soarta lui
                   </div>
-                  <h3 className="font-display text-2xl font-extrabold text-amber-100">
+                  <h3 className="font-display text-2xl font-extrabold text-[#fbf2df]">
                     {trial.accusedName}
                   </h3>
-                  <p className="text-[11px] text-stone-400">
-                    Voturile se afișează public peste personaje la final!
+                  <p className="font-serif-medieval italic text-sm text-[#e6c9ca]">
+                    Voturile se dezvăluie public peste personaje la final.
                     {me.mayorRevealed && ' (Votul tău valorează ×3!)'}
                   </p>
-                </div>
+                </MedievalCard>
 
                 {me.alive && me.id !== trial.accusedId ? (
                   <div className="grid grid-cols-1 gap-2.5">
@@ -404,46 +424,65 @@ export function DayScreen({ view }: Props) {
                       [
                         [
                           'guilty',
-                          'GUILTY (Vinovat)',
+                          'GUILTY · Vinovat',
                           'Elimină acuzatul — atenție la Jester!',
-                          'from-red-800 to-red-950 border-red-500 text-red-50',
-                          <ThumbsDown key="g" className="w-6 h-6 text-red-300" />,
+                          'crimson',
+                          '✕',
+                          'panel-crimson border-[#dc787d]',
+                          <ThumbsDown key="g" className="w-4 h-4 text-[#f3a8ac]" />,
                         ],
                         [
                           'innocent',
-                          'INNOCENT (Nevinovat)',
-                          'Iartă acuzatul',
-                          'from-emerald-800 to-emerald-950 border-emerald-500 text-emerald-50',
-                          <ThumbsUp key="i" className="w-6 h-6 text-emerald-300" />,
+                          'INNOCENT · Nevinovat',
+                          'Cruță și iartă acuzatul',
+                          'emerald',
+                          '✓',
+                          'panel-emerald border-[#74cfa8]',
+                          <ThumbsUp key="i" className="w-4 h-4 text-[#9be2c2]" />,
                         ],
                         [
                           'abstain',
-                          'ABSTAIN (Abținere)',
-                          'Nu influențezi balanța',
-                          'from-stone-700 to-stone-900 border-stone-500 text-stone-100',
-                          <Scale key="a" className="w-6 h-6 text-stone-300" />,
+                          'ABSTAIN · Abținere',
+                          'Nu înclini balanța judecății',
+                          'slate',
+                          '⚖',
+                          'panel-hearth border-[#d5b26b]',
+                          <Scale key="a" className="w-4 h-4 text-[#e0ceaa]" />,
                         ],
-                      ] as [TrialVoteChoice, string, string, string, React.ReactNode][]
-                    ).map(([choice, label, sub, activeClasses, icon]) => {
+                      ] as [
+                        TrialVoteChoice,
+                        string,
+                        string,
+                        'crimson' | 'emerald' | 'slate',
+                        string,
+                        string,
+                        React.ReactNode,
+                      ][]
+                    ).map(([choice, label, sub, sealTone, sealGlyph, activeClasses, icon]) => {
                       const active = me.myTrialVote === choice;
                       return (
                         <button
                           key={choice}
                           type="button"
                           onClick={() => void emitAck('game:trial_vote', { choice })}
-                          className={`p-4 rounded-2xl border-2 flex items-center gap-4 text-left transition active:scale-[0.98] ${
+                          className={`p-3.5 rounded-2xl border flex items-center gap-3.5 text-left transition active:scale-[0.985] ${
                             active
-                              ? `bg-gradient-to-r ${activeClasses} shadow-lg`
-                              : 'card-noir border-stone-800 text-stone-300 hover:border-stone-600'
+                              ? `${activeClasses} ring-1 ring-[#f2d99d]/45`
+                              : 'panel-medieval hover:border-[#c9a35b]/60'
                           }`}
                         >
-                          {icon}
-                          <div>
-                            <div className="font-display font-bold text-base">{label}</div>
-                            <div className="text-xs opacity-80">{sub}</div>
+                          <WaxSeal tone={sealTone} glyph={sealGlyph} size={40} />
+                          <div className="min-w-0">
+                            <div className="font-display font-bold text-sm sm:text-base text-[#f7ebd2] flex items-center gap-1.5">
+                              {icon}
+                              <span>{label}</span>
+                            </div>
+                            <div className="font-serif-medieval italic text-sm text-[#d4c7ae]">
+                              {sub}
+                            </div>
                           </div>
                           {active && (
-                            <span className="ml-auto text-xs font-bold px-2 py-0.5 rounded bg-black/35">
+                            <span className="ml-auto shrink-0 font-display text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg bg-black/40 border border-[#f2d99d]/45 text-[#f7e5be]">
                               Ales ✓
                             </span>
                           )}
@@ -452,16 +491,16 @@ export function DayScreen({ view }: Props) {
                     })}
                   </div>
                 ) : (
-                  <div className="card-noir rounded-2xl p-5 text-center text-sm text-stone-300">
+                  <MedievalCard variant="stone" className="p-5 text-center font-serif-medieval italic text-base text-[#dcd0b8]">
                     {me.id === trial.accusedId
-                      ? 'Ești pe scaunul acuzaților — aștepți verdictul orașului...'
-                      : 'Jucătorii eliminați nu pot vota.'}
-                  </div>
+                      ? 'Ești pe scaunul acuzaților — aștepți verdictul satului...'
+                      : 'Sătenii căzuți nu mai pot vota.'}
+                  </MedievalCard>
                 )}
 
-                <div className="card-noir rounded-2xl p-3 text-center text-xs text-stone-400">
-                  Au votat:{' '}
-                  <strong className="text-amber-300">
+                <div className="panel-medieval rounded-2xl p-3 text-center text-xs text-[#cfc2a8]">
+                  Peceți depuse:{' '}
+                  <strong className="font-mono text-[#f2d99d]">
                     {trial.votedPlayerIds.length} / {alivePlayers.length - 1}
                   </strong>
                 </div>
@@ -471,51 +510,72 @@ export function DayScreen({ view }: Props) {
             {/* ── PHASE D: PUBLIC TRIAL VERDICT ──────────────────────────────── */}
             {phase === 'trial_verdict' && trial && (
               <section className="space-y-4 animate-card">
-                <div
-                  className={`rounded-3xl p-5 text-center space-y-2.5 border-2 ${
+                <MedievalCard
+                  variant={
                     trial.lynchAnnouncement?.role === 'jester'
-                      ? 'bg-purple-950/75 border-purple-400 shadow-[0_0_55px_rgba(168,85,247,0.45)]'
+                      ? 'amethyst'
                       : trial.verdict === 'guilty'
-                        ? 'bg-red-950/65 border-red-500/80 shadow-[0_0_45px_rgba(220,38,38,0.3)]'
-                        : 'bg-emerald-950/55 border-emerald-500/60'
-                  }`}
+                        ? 'crimson'
+                        : 'emerald'
+                  }
+                  className="p-5 text-center space-y-3"
                 >
-                  <div className="text-xs uppercase tracking-[0.25em] font-bold opacity-80">
+                  <WaxSeal
+                    tone={
+                      trial.lynchAnnouncement?.role === 'jester'
+                        ? 'amethyst'
+                        : trial.verdict === 'guilty'
+                          ? 'crimson'
+                          : 'emerald'
+                    }
+                    glyph={
+                      trial.lynchAnnouncement?.role === 'jester'
+                        ? '✦'
+                        : trial.verdict === 'guilty'
+                          ? '✕'
+                          : '✓'
+                    }
+                    size={42}
+                    className="absolute -top-3 -right-2.5 rotate-12"
+                  />
+
+                  <div className="font-display text-[11px] uppercase tracking-[0.26em] font-bold text-[#f2dfb5]">
                     {trial.verdict === 'guilty' ? '⚖️ Verdict: Vinovat' : '🕊️ Verdict: Nevinovat'}
                   </div>
-                  <h3 className="font-display text-3xl font-extrabold text-white">
+                  <h3 className="font-display text-3xl font-extrabold text-[#fcf5e6]">
                     {trial.accusedName}
                   </h3>
 
-                  <div className="inline-flex items-center gap-4 px-5 py-2 rounded-2xl bg-black/45 border border-white/10 font-mono text-lg font-bold">
-                    <span className="text-red-400">{trial.guiltyWeight} G</span>
-                    <span className="text-stone-600">·</span>
-                    <span className="text-emerald-400">{trial.innocentWeight} I</span>
-                    <span className="text-stone-600">·</span>
-                    <span className="text-stone-400">{trial.abstainWeight} A</span>
+                  <div className="inline-flex items-center gap-4 px-5 py-2 rounded-xl bg-black/45 border border-[#c9a35b]/35 font-mono text-lg font-bold">
+                    <span className="text-[#f29b9f]">{trial.guiltyWeight} G</span>
+                    <span className="text-[#c9a35b]/45">·</span>
+                    <span className="text-[#8adcb7]">{trial.innocentWeight} I</span>
+                    <span className="text-[#c9a35b]/45">·</span>
+                    <span className="text-[#cfc3ac]">{trial.abstainWeight} A</span>
                   </div>
 
                   {trial.lynchAnnouncement && (
                     <div className="pt-1 space-y-2">
+                      <MedievalDivider />
                       <span
-                        className={`inline-flex items-center gap-1.5 text-sm font-bold px-4 py-1.5 rounded-full border ${factionBadgeClasses(ROLES[trial.lynchAnnouncement.role].faction)}`}
+                        className={`inline-flex items-center gap-1.5 text-sm font-display font-bold px-4 py-1.5 rounded-full border ${factionBadgeClasses(ROLES[trial.lynchAnnouncement.role].faction)}`}
                       >
                         <span>{ROLES[trial.lynchAnnouncement.role].icon}</span>
                         <span>Rol: {ROLES[trial.lynchAnnouncement.role].name}</span>
                       </span>
                       {trial.lynchAnnouncement.role === 'jester' && (
-                        <div className="text-sm font-bold text-purple-200 animate-pulse">
+                        <div className="font-display text-sm font-bold text-[#e9d5ff] animate-pulse">
                           🃏 Ați linșat Jesterul! Jester câștigă SOLO!
                         </div>
                       )}
                     </div>
                   )}
-                </div>
+                </MedievalCard>
 
                 {trial.votes && (
-                  <div className="card-noir rounded-2xl p-4 space-y-2">
-                    <div className="text-[11px] font-bold uppercase tracking-widest text-stone-400">
-                      Cine cum a votat
+                  <MedievalCard variant="stone" className="p-4 space-y-2.5">
+                    <div className="font-display text-[11px] font-bold uppercase tracking-[0.2em] text-[#e5cb94]">
+                      Cum a votat satul
                     </div>
                     <div className="grid grid-cols-2 gap-1.5 text-xs">
                       {Object.entries(trial.votes).map(([voterId, choice]) => {
@@ -523,10 +583,10 @@ export function DayScreen({ view }: Props) {
                         if (!voter) return null;
                         const badge =
                           choice === 'guilty'
-                            ? 'text-red-300 bg-red-950/60 border-red-500/40'
+                            ? 'text-[#f8c6c8] bg-[#3b1418]/80 border-[#b85056]/45'
                             : choice === 'innocent'
-                              ? 'text-emerald-300 bg-emerald-950/60 border-emerald-500/40'
-                              : 'text-stone-400 bg-stone-900 border-stone-700';
+                              ? 'text-[#b7ebd3] bg-[#123026]/80 border-[#4ea17d]/45'
+                              : 'text-[#cbc0aa] bg-[#161922]/80 border-[#c9a35b]/20';
                         return (
                           <div
                             key={voterId}
@@ -543,35 +603,37 @@ export function DayScreen({ view }: Props) {
                         );
                       })}
                     </div>
-                  </div>
+                  </MedievalCard>
                 )}
 
                 {trial.lynchAnnouncement && (
-                  <div className="parchment rounded-2xl p-5 space-y-2 border border-amber-900/30">
-                    <div className="font-display text-xs font-bold uppercase tracking-[0.2em] text-amber-950/80 border-b border-amber-900/20 pb-2">
-                      📜 Last Will — {trial.lynchAnnouncement.playerName}
-                    </div>
-                    <pre className="font-will text-lg leading-snug whitespace-pre-wrap break-words text-[#23190f]">
+                  <ParchmentScroll
+                    title={`Last Will — ${trial.lynchAnnouncement.playerName}`}
+                    ruled
+                    sealTone={trial.lynchAnnouncement.role === 'jester' ? 'amethyst' : 'crimson'}
+                    sealGlyph="†"
+                  >
+                    <pre className="font-will text-[19px] leading-[28px] whitespace-pre-wrap break-words text-[#271c11]">
                       {trial.lynchAnnouncement.lastWill || 'Nu a lăsat niciun testament.'}
                     </pre>
-                  </div>
+                  </ParchmentScroll>
                 )}
 
                 {me.isHost ? (
                   <button
                     type="button"
                     onClick={() => void emitAck('game:continue_verdict')}
-                    className="w-full py-4 rounded-2xl font-display font-bold tracking-wider text-base bg-gradient-to-r from-amber-700 to-red-800 text-amber-50 border border-amber-400/50 shadow-xl flex items-center justify-center gap-2 active:scale-[0.98]"
+                    className="btn-medieval-primary w-full py-4 rounded-2xl font-display font-bold tracking-wider text-sm sm:text-base flex items-center justify-center gap-2"
                   >
                     {view.winResult
-                      ? 'Vezi ecranul final'
+                      ? 'Deschide cronica finală'
                       : trial.verdict === 'guilty'
                         ? 'Treci la Noaptea următoare'
                         : 'Continuă Ziua'}
                     <ArrowRight className="w-5 h-5" />
                   </button>
                 ) : (
-                  <div className="text-center text-xs text-stone-400 py-2">
+                  <div className="panel-medieval rounded-2xl text-center font-serif-medieval italic text-sm text-[#d9ccb2] py-3 px-4">
                     Hostul apasă pentru a continua...
                   </div>
                 )}
@@ -584,21 +646,26 @@ export function DayScreen({ view }: Props) {
       {/* Inspect Dead Player Will Modal */}
       {inspectDead && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-5"
+          className="fixed inset-0 z-50 bg-black/82 backdrop-blur-sm flex items-center justify-center p-5"
           onClick={() => setInspectDead(null)}
         >
           <div
             className="w-full max-w-md space-y-3 animate-card"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="card-noir rounded-2xl p-4 flex items-center justify-between gap-3">
+            <MedievalCard variant="hearth" className="p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <CharacterSprite avatarId={inspectDead.avatarId} pose="fallen" size={48} className="shrink-0" />
+                <CharacterSprite
+                  avatarId={inspectDead.avatarId}
+                  pose="fallen"
+                  size={48}
+                  className="shrink-0"
+                />
                 <div className="min-w-0">
-                  <div className="font-display font-bold text-lg text-stone-100 truncate">
+                  <div className="font-display font-bold text-lg text-[#f7ebd2] truncate">
                     {inspectDead.name}
                   </div>
-                  <div className="text-xs text-stone-400">
+                  <div className="font-serif-medieval italic text-sm text-[#d4c4a6]">
                     {inspectDead.revealedRole ? ROLES[inspectDead.revealedRole].name : ''} ·{' '}
                     {inspectDead.causesOfDeathRo.join(', ')}
                   </div>
@@ -607,19 +674,16 @@ export function DayScreen({ view }: Props) {
               <button
                 type="button"
                 onClick={() => setInspectDead(null)}
-                className="p-2 rounded-lg bg-stone-800 text-stone-300 shrink-0"
+                className="btn-medieval-stone p-2 rounded-lg shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
-            </div>
-            <div className="parchment rounded-2xl p-5">
-              <div className="font-display text-xs font-bold uppercase tracking-widest text-amber-950/75 border-b border-amber-900/20 pb-1.5 mb-2">
-                📜 Last Will
-              </div>
-              <pre className="font-will text-lg whitespace-pre-wrap break-words">
+            </MedievalCard>
+            <ParchmentScroll title="Last Will" ruled sealTone="slate" sealGlyph="†">
+              <pre className="font-will text-[19px] leading-[28px] whitespace-pre-wrap break-words text-[#271c11]">
                 {inspectDead.revealedLastWill?.trim() || 'Fără testament.'}
               </pre>
-            </div>
+            </ParchmentScroll>
           </div>
         </div>
       )}

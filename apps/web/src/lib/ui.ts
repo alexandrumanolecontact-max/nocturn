@@ -46,22 +46,22 @@ export function formatTimer(sec: number): string {
 export function factionBadgeClasses(faction: Faction): string {
   switch (faction) {
     case 'town':
-      return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35';
+      return 'bg-[#123328]/85 text-[#a7e3c6] border-[#4ca07a]/45';
     case 'mafia':
-      return 'bg-red-500/18 text-red-300 border-red-500/40';
+      return 'bg-[#421317]/88 text-[#f5b7b7] border-[#b8464c]/55';
     case 'neutral':
-      return 'bg-purple-500/18 text-purple-300 border-purple-500/40';
+      return 'bg-[#2e1844]/88 text-[#e0c4f8] border-[#9b6ac7]/50';
   }
 }
 
 export function factionTextClass(faction: Faction): string {
   switch (faction) {
     case 'town':
-      return 'text-emerald-400';
+      return 'text-[#7fd4ad]';
     case 'mafia':
-      return 'text-red-400';
+      return 'text-[#e88a8e]';
     case 'neutral':
-      return 'text-purple-400';
+      return 'text-[#cfa4f5]';
   }
 }
 

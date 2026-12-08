@@ -1,7 +1,14 @@
 import { useEffect, useState } from 'react';
-import { Flame, KeyRound, Moon, Sparkles, Users } from 'lucide-react';
+import { Compass, Feather, KeyRound, ScrollText, Users } from 'lucide-react';
 import { audioEngine } from '../lib/audio';
 import { loadSavedSession, type SavedSession } from '../lib/socket';
+import {
+  AlpineBackdrop,
+  MedievalCard,
+  MedievalDivider,
+  MountainCrest,
+  WaxSeal,
+} from './MedievalChrome';
 import { CharacterSprite } from './TownAssets';
 
 interface Props {
@@ -66,91 +73,103 @@ export function HomeScreen({ connected, onCreate, onJoin, error, clearError }: P
   };
 
   return (
-    <div className="min-h-dvh bg-noir flex flex-col items-center justify-center px-5 py-10">
-      <div className="w-full max-w-md space-y-7 animate-card">
-        {/* Emblem */}
-        <div className="text-center space-y-3">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-red-950/90 to-stone-950 border border-amber-500/40 shadow-[0_0_40px_rgba(220,38,38,0.22)] relative">
-            <Moon className="w-10 h-10 text-amber-400" strokeWidth={1.7} />
-            <Flame className="w-5 h-5 text-red-500 absolute -top-1.5 -right-1.5 drop-shadow" />
+    <div className="relative min-h-dvh flex flex-col items-center justify-center px-5 py-9 overflow-x-hidden">
+      <AlpineBackdrop scene="home" />
+
+      <div className="relative z-10 w-full max-w-md space-y-6 animate-card">
+        {/* Heraldic Crest & Monumental Title */}
+        <header className="text-center space-y-2.5">
+          <div className="flex justify-center">
+            <MountainCrest size={92} />
           </div>
-          <div>
-            <h1 className="font-display text-4xl font-extrabold tracking-[0.14em] text-amber-100">
+
+          <div className="space-y-1">
+            <h1 className="font-crest text-4xl sm:text-[2.8rem] font-bold tracking-[0.14em] text-brass-glow leading-none">
               NOCTURN
             </h1>
-            <p className="text-xs uppercase tracking-[0.26em] text-amber-400/80 mt-1">
-              Mafia × Town of Salem
-            </p>
+            <MedievalDivider label="Mafia × Town of Salem" className="max-w-[290px] mx-auto pt-1" />
           </div>
-          <p className="text-sm text-stone-400 max-w-xs mx-auto leading-relaxed">
-            Joc social față în față cu prietenii. Telefonul este moderatorul, ruleta și carnețelul tău secret.
-          </p>
-          {/* Illustrated character parade preview */}
-          <div className="flex items-end justify-center -space-x-2 pt-2 pointer-events-none">
-            <CharacterSprite avatarId={0} size={44} className="opacity-90" />
-            <CharacterSprite avatarId={5} size={48} />
-            <CharacterSprite avatarId={17} size={54} />
-            <CharacterSprite avatarId={3} size={48} flipX />
-            <CharacterSprite avatarId={2} size={44} flipX className="opacity-90" />
-          </div>
-        </div>
 
-        {/* Saved session quick resume */}
+          <p className="font-serif-medieval italic text-base sm:text-lg text-[#e7dbc3]/90 max-w-xs mx-auto leading-snug drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+            „Când se lasă ceața peste satul din munți, nimeni nu e cine pare a fi.”
+          </p>
+
+          {/* Village Travelers Parade on a subtle stone ridge */}
+          <div className="relative pt-1 pointer-events-none">
+            <div className="flex items-end justify-center -space-x-2.5">
+              <CharacterSprite avatarId={0} size={46} className="opacity-95" />
+              <CharacterSprite avatarId={5} size={50} />
+              <CharacterSprite avatarId={17} size={56} />
+              <CharacterSprite avatarId={7} size={50} flipX />
+              <CharacterSprite avatarId={2} size={46} flipX className="opacity-95" />
+            </div>
+            <div className="h-px w-64 mx-auto -mt-1 bg-gradient-to-r from-transparent via-[#c9a35b]/45 to-transparent" />
+          </div>
+        </header>
+
+        {/* Saved Session Quick Return */}
         {saved && !urlRoom && (
           <button
             type="button"
             onClick={handleResume}
             disabled={busy || !connected}
-            className="w-full card-noir rounded-2xl p-4 flex items-center justify-between text-left border-amber-500/40 hover:border-amber-400/70 transition active:scale-[0.99]"
+            className="w-full panel-hearth rounded-2xl px-4 py-3.5 flex items-center justify-between text-left hover:brightness-110 transition active:scale-[0.99] relative"
           >
-            <div>
-              <div className="text-[11px] uppercase tracking-widest text-amber-400 font-semibold">
-                Revino în cameră
-              </div>
-              <div className="text-sm text-stone-100 mt-0.5">
-                Camera <span className="font-mono font-bold tracking-widest text-amber-300">{saved.roomCode}</span> · {saved.name}
+            <div className="flex items-center gap-3 min-w-0">
+              <WaxSeal tone="gold" glyph="↺" size={34} />
+              <div className="min-w-0">
+                <div className="font-display text-[10px] uppercase tracking-[0.22em] text-[#e5c57e] font-semibold">
+                  Întoarce-te în sat
+                </div>
+                <div className="text-sm text-[#f5ebd4] truncate mt-0.5">
+                  Camera{' '}
+                  <span className="font-mono font-bold tracking-[0.22em] text-[#f2d38a]">
+                    {saved.roomCode}
+                  </span>{' '}
+                  · {saved.name}
+                </div>
               </div>
             </div>
-            <span className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-200 border border-amber-500/40">
+            <span className="font-display text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg bg-[#c9a35b]/20 text-[#f5e1b0] border border-[#c9a35b]/45 shrink-0">
               Intră
             </span>
           </button>
         )}
 
-        {/* Main Card */}
-        <div className="card-noir rounded-3xl p-6 shadow-2xl space-y-5">
-          {/* Tabs */}
-          <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/50 border border-stone-800">
+        {/* Carved Alpine Slate Entry Ledger */}
+        <MedievalCard variant="hearth" className="p-6 space-y-5">
+          {/* Engraved Mode Tabs */}
+          <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/45 border border-[#c9a35b]/25">
             <button
               type="button"
               onClick={() => setMode('create')}
-              className={`py-2.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition ${
+              className={`py-2.5 rounded-lg font-display text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-1.5 transition ${
                 mode === 'create'
-                  ? 'bg-gradient-to-b from-amber-500/25 to-amber-600/15 text-amber-200 border border-amber-500/40 shadow'
-                  : 'text-stone-400 hover:text-stone-200'
+                  ? 'bg-gradient-to-b from-[#9c7632]/40 to-[#594017]/40 text-[#f7e7c0] border border-[#d5b26b]/55 shadow'
+                  : 'text-[#bfb197]/75 hover:text-[#efe2c4]'
               }`}
             >
-              <Sparkles className="w-4 h-4" />
-              Cameră nouă
+              <Feather className="w-3.5 h-3.5" />
+              Sat nou
             </button>
             <button
               type="button"
               onClick={() => setMode('join')}
-              className={`py-2.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition ${
+              className={`py-2.5 rounded-lg font-display text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-1.5 transition ${
                 mode === 'join'
-                  ? 'bg-gradient-to-b from-red-600/30 to-red-800/20 text-red-100 border border-red-500/40 shadow'
-                  : 'text-stone-400 hover:text-stone-200'
+                  ? 'bg-gradient-to-b from-[#85252b]/45 to-[#4f1317]/45 text-[#fae3e3] border border-[#cf6a6e]/50 shadow'
+                  : 'text-[#bfb197]/75 hover:text-[#efe2c4]'
               }`}
             >
-              <KeyRound className="w-4 h-4" />
+              <KeyRound className="w-3.5 h-3.5" />
               Intră cu cod
             </button>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1.5">
-                Numele tău
+              <label className="block font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-[#d9c59d] mb-1.5">
+                Numele călătorului
               </label>
               <input
                 type="text"
@@ -159,31 +178,33 @@ export function HomeScreen({ connected, onCreate, onJoin, error, clearError }: P
                 placeholder="ex. Andrei"
                 maxLength={20}
                 autoComplete="nickname"
-                className="w-full px-4 py-3.5 rounded-xl bg-black/55 border border-stone-700/80 text-stone-100 placeholder:text-stone-600 focus:outline-none focus:border-amber-400/70 transition text-base"
+                className="w-full px-4 py-3.5 rounded-xl input-medieval placeholder:text-[#7e725e] text-base"
               />
             </div>
 
             {mode === 'join' && (
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1.5">
-                  Codul camerei (4 litere)
+                <label className="block font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-[#d9c59d] mb-1.5">
+                  Sigiliul camerei (4 litere)
                 </label>
                 <input
                   type="text"
                   value={roomCode}
                   onChange={(e) =>
-                    setRoomCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4))
+                    setRoomCode(
+                      e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4),
+                    )
                   }
                   placeholder="ABCD"
                   maxLength={4}
                   autoCapitalize="characters"
-                  className="w-full px-4 py-3.5 rounded-xl bg-black/55 border border-stone-700/80 text-center font-mono text-2xl font-bold tracking-[0.4em] text-amber-200 placeholder:text-stone-700 focus:outline-none focus:border-red-400/70 transition"
+                  className="w-full px-4 py-3 rounded-xl input-medieval text-center font-display text-2xl font-bold tracking-[0.42em] text-[#f2d694] placeholder:text-[#52493b]"
                 />
               </div>
             )}
 
             {error && (
-              <div className="rounded-xl bg-red-950/70 border border-red-500/45 px-4 py-3 text-sm text-red-200">
+              <div className="rounded-xl bg-[#471216]/85 border border-[#c95358]/55 px-4 py-3 text-xs text-[#fcd5d5]">
                 {error}
               </div>
             )}
@@ -196,41 +217,41 @@ export function HomeScreen({ connected, onCreate, onJoin, error, clearError }: P
                 name.trim().length < 2 ||
                 (mode === 'join' && roomCode.trim().length < 4)
               }
-              className="w-full py-4 rounded-xl font-display font-bold tracking-wider text-base bg-gradient-to-r from-red-800 via-red-700 to-amber-700 text-amber-50 border border-amber-400/40 shadow-lg shadow-red-950/50 hover:brightness-110 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none transition"
+              className="w-full py-4 rounded-xl font-display font-bold tracking-[0.16em] uppercase text-sm btn-medieval-primary disabled:opacity-40 disabled:pointer-events-none"
             >
               {!connected
-                ? 'Se conectează la server...'
+                ? 'Se leagă drumul spre sat...'
                 : busy
-                  ? 'Se încarcă...'
+                  ? 'Se deschid porțile...'
                   : mode === 'create'
-                    ? 'Creează Camera'
-                    : 'Intră în Joc'}
+                    ? 'Întemeiază Camera'
+                    : 'Treci de Porți'}
             </button>
 
             {!connected && slowWake && (
-              <p className="text-[11px] text-center text-amber-300/80 leading-snug">
+              <p className="font-serif-medieval italic text-sm text-center text-[#ebd29b]/85 leading-snug">
                 Serverul se trezește din repaus (hosting gratuit). Prima pornire durează ~30–40 de secunde...
               </p>
             )}
           </form>
-        </div>
+        </MedievalCard>
 
-        {/* Highlights */}
-        <div className="grid grid-cols-3 gap-2.5 text-center text-[11px] text-stone-400">
-          <div className="rounded-xl bg-stone-900/60 border border-stone-800/80 px-2 py-3">
-            <Users className="w-4 h-4 mx-auto text-emerald-400 mb-1" />
-            <div className="font-semibold text-stone-200">4–24 jucători</div>
-            <div>Auto-echilibrat</div>
+        {/* Three Heraldic Lore Medallions */}
+        <div className="grid grid-cols-3 gap-2.5 text-center text-[11px] text-[#cbbca0]">
+          <div className="panel-medieval rounded-xl px-2 py-3 space-y-0.5">
+            <Users className="w-4 h-4 mx-auto text-[#8bd6b3] mb-1" />
+            <div className="font-display font-bold text-[#f3e6cb] text-[11px]">4–24 Săteni</div>
+            <div className="text-[10px] text-[#a99b82]">Auto-echilibrat</div>
           </div>
-          <div className="rounded-xl bg-stone-900/60 border border-stone-800/80 px-2 py-3">
-            <div className="text-base leading-none mb-1">🎭</div>
-            <div className="font-semibold text-stone-200">18 roluri</div>
-            <div>6 grupuri Invest</div>
+          <div className="panel-medieval rounded-xl px-2 py-3 space-y-0.5">
+            <ScrollText className="w-4 h-4 mx-auto text-[#e3c073] mb-1" />
+            <div className="font-display font-bold text-[#f3e6cb] text-[11px]">18 Roluri</div>
+            <div className="text-[10px] text-[#a99b82]">6 grupuri Invest</div>
           </div>
-          <div className="rounded-xl bg-stone-900/60 border border-stone-800/80 px-2 py-3">
-            <div className="text-base leading-none mb-1">🎙️</div>
-            <div className="font-semibold text-stone-200">Narator EN</div>
-            <div>+ OLED noaptea</div>
+          <div className="panel-medieval rounded-xl px-2 py-3 space-y-0.5">
+            <Compass className="w-4 h-4 mx-auto text-[#d4a3f5] mb-1" />
+            <div className="font-display font-bold text-[#f3e6cb] text-[11px]">Față în față</div>
+            <div className="text-[10px] text-[#a99b82]">Narator EN · OLED</div>
           </div>
         </div>
       </div>

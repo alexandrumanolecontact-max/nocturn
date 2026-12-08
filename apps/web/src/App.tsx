@@ -10,6 +10,7 @@ import { NightScreen } from './components/NightScreen';
 import { MorningScreen } from './components/MorningScreen';
 import { DayScreen } from './components/DayScreen';
 import { GameOverScreen } from './components/GameOverScreen';
+import { MedievalCard, MedievalDivider, WaxSeal } from './components/MedievalChrome';
 import {
   GameBottomBar,
   GuideDrawer,
@@ -263,8 +264,8 @@ export function App() {
     <div className="relative min-h-dvh">
       {/* Reconnect Banner (hidden on OLED dark screen to avoid flashing) */}
       {!connected && !isOledDark && (
-        <div className="fixed top-0 inset-x-0 z-50 bg-red-900 text-red-50 text-xs py-1.5 px-3 flex items-center justify-center gap-1.5 font-medium shadow">
-          <WifiOff className="w-3.5 h-3.5" />
+        <div className="fixed top-0 inset-x-0 z-50 bg-[#59161a]/95 border-b border-[#d5b26b]/50 text-[#fcebe8] text-xs py-1.5 px-3 flex items-center justify-center gap-1.5 font-display tracking-wide shadow-lg backdrop-blur-md">
+          <WifiOff className="w-3.5 h-3.5 text-[#f2d99d]" />
           Conexiune pierdută — se reconectează automat...
         </div>
       )}
@@ -279,10 +280,10 @@ export function App() {
               setNarratorOverride(!narratorActive);
             }}
             title="Pornește / oprește Naratorul Audio pe acest telefon"
-            className={`p-2 rounded-full border backdrop-blur-md transition ${
+            className={`p-2 rounded-full border backdrop-blur-md shadow-lg transition ${
               narratorActive
-                ? 'bg-amber-500/20 border-amber-500/40 text-amber-200'
-                : 'bg-black/50 border-stone-800 text-stone-500'
+                ? 'bg-[#2a2013]/90 border-[#d5b26b]/65 text-[#f5dfb0] hover:border-[#f2d99d]'
+                : 'btn-medieval-stone text-[#8f8574]'
             }`}
           >
             {narratorActive ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
@@ -291,7 +292,7 @@ export function App() {
             type="button"
             onClick={() => setConfirmExit(true)}
             title="Ieși din meci (oprește jocul pentru toți)"
-            className="p-2 rounded-full border backdrop-blur-md bg-black/55 border-stone-700/90 text-stone-300 hover:text-red-300 hover:border-red-500/50 transition"
+            className="btn-medieval-stone p-2 rounded-full backdrop-blur-md shadow-lg text-[#e0d4be] hover:text-[#f5b0b4] hover:border-[#c95b61]/70"
           >
             <LogOut className="w-4 h-4" />
           </button>
@@ -300,7 +301,7 @@ export function App() {
 
       {/* Toast */}
       {toast && (
-        <div className="fixed top-14 inset-x-4 z-50 max-w-sm mx-auto rounded-xl bg-red-950/95 border border-red-500/60 text-red-100 text-xs font-medium px-4 py-3 text-center shadow-2xl animate-card">
+        <div className="fixed top-14 inset-x-4 z-50 max-w-sm mx-auto panel-crimson rounded-xl text-[#fce9ea] font-serif-medieval text-sm px-4 py-3 text-center shadow-2xl animate-card">
           {toast}
         </div>
       )}
@@ -375,40 +376,39 @@ export function App() {
       {/* Confirm Exit Match Modal */}
       {confirmExit && view.phase !== 'lobby' && view.phase !== 'game_over' && (
         <div
-          className="fixed inset-0 z-50 bg-black/82 backdrop-blur-sm flex items-center justify-center p-5"
+          className="fixed inset-0 z-50 bg-black/84 backdrop-blur-sm flex items-center justify-center p-5"
           onClick={() => setConfirmExit(false)}
         >
-          <div
-            className="w-full max-w-sm card-noir rounded-3xl p-6 border-red-500/45 space-y-4 animate-card"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="text-center space-y-2">
-              <div className="w-12 h-12 rounded-full mx-auto bg-red-950/80 border border-red-500/50 flex items-center justify-center">
-                <LogOut className="w-5 h-5 text-red-300" />
+          <div className="w-full max-w-sm animate-card" onClick={(e) => e.stopPropagation()}>
+            <MedievalCard variant="crimson" className="p-6 space-y-4">
+              <div className="text-center space-y-2.5">
+                <WaxSeal tone="crimson" glyph="!" size={48} className="mx-auto" />
+                <h3 className="font-display text-xl font-bold text-[#faf0dc]">
+                  Părăsești satul?
+                </h3>
+                <MedievalDivider />
+                <p className="font-serif-medieval text-[15px] text-[#f0d8d9] leading-snug">
+                  Dacă ieși acum, <strong className="text-white">meciul se va încheia imediat</strong>{' '}
+                  pentru toți jucătorii din cameră și se vor dezvălui toate rolurile.
+                </p>
               </div>
-              <h3 className="font-display text-xl font-bold text-stone-100">
-                Ieși din meci?
-              </h3>
-              <p className="text-xs text-stone-300 leading-relaxed">
-                Dacă ieși acum, <strong>jocul se va termina imediat</strong> pentru toți jucătorii din cameră și se vor dezvălui rolurile.
-              </p>
-            </div>
-            <div className="grid grid-cols-2 gap-2.5 pt-1">
-              <button
-                type="button"
-                onClick={() => setConfirmExit(false)}
-                className="py-3 rounded-xl bg-stone-900 border border-stone-700 text-stone-200 text-xs font-semibold hover:border-stone-500"
-              >
-                Rămân
-              </button>
-              <button
-                type="button"
-                onClick={handleLeave}
-                className="py-3 rounded-xl bg-red-800 border border-red-500/60 text-red-50 text-xs font-bold hover:bg-red-700"
-              >
-                Da, termină jocul
-              </button>
-            </div>
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setConfirmExit(false)}
+                  className="btn-medieval-stone py-3 rounded-xl font-display text-xs font-semibold"
+                >
+                  Rămân
+                </button>
+                <button
+                  type="button"
+                  onClick={handleLeave}
+                  className="btn-medieval-primary py-3 rounded-xl font-display text-xs font-bold"
+                >
+                  Termină jocul
+                </button>
+              </div>
+            </MedievalCard>
           </div>
         </div>
       )}

@@ -10,6 +10,13 @@ import {
 import { ROLES, type ClientGameView } from '@nocturn/engine';
 import { emitAck } from '../lib/socket';
 import { factionBadgeClasses } from '../lib/ui';
+import {
+  AlpineBackdrop,
+  MedievalCard,
+  MedievalDivider,
+  ParchmentScroll,
+  WaxSeal,
+} from './MedievalChrome';
 import { CharacterSprite } from './TownAssets';
 import { TownSquare } from './TownSquare';
 
@@ -44,21 +51,23 @@ export function MorningScreen({ view, onAppendWill }: Props) {
   };
 
   return (
-    <div className="min-h-dvh bg-morning px-4 pt-5 pb-28">
-      <div className="max-w-6xl mx-auto space-y-4">
-        {/* Header */}
-        <div className="text-center space-y-0.5 px-16 sm:px-0">
-          <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold">
-            <Sun className="w-4 h-4" />
-            Dimineața · Ziua {dayNumber}
+    <div className="relative min-h-dvh px-4 pt-5 pb-28">
+      <AlpineBackdrop scene="day" />
+
+      <div className="relative z-10 max-w-6xl mx-auto space-y-4">
+        {/* Header — px-16 on mobile keeps floating [🔊][🚪] buttons clear */}
+        <div className="text-center space-y-1 px-16 sm:px-0">
+          <div className="inline-flex items-center gap-1.5 font-display text-[11px] uppercase tracking-[0.26em] text-[#ecd299] font-semibold drop-shadow">
+            <Sun className="w-3.5 h-3.5 text-[#f2d080]" />
+            Zorii · Ziua {dayNumber}
           </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-amber-50">
-            Orașul iese din case
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-brass-glow">
+            Satul iese din case
           </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* LEFT: Animated Dawn Town Square (alive walk OUT, dead lie fallen outside with spotlight!) */}
+          {/* LEFT: Animated Dawn Town Square */}
           <div className="lg:col-span-7 lg:sticky lg:top-6">
             <TownSquare
               view={view}
@@ -69,37 +78,39 @@ export function MorningScreen({ view, onAppendWill }: Props) {
 
           {/* RIGHT: Private Night Result + Death Reveal Parchment */}
           <div className="lg:col-span-5 max-w-lg w-full mx-auto lg:max-w-none space-y-4">
-            {/* Blackmailed Red Alert */}
+            {/* Blackmailed Alert */}
             {me.alive && me.blackmailedToday && (
-              <div className="rounded-2xl bg-gradient-to-br from-red-900/90 to-red-950 border-2 border-red-500 p-4 shadow-[0_0_35px_rgba(220,38,38,0.45)] flex items-start gap-3 animate-card">
-                <VolumeX className="w-7 h-7 text-red-200 shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-display font-bold text-red-100 tracking-wide">
+              <MedievalCard variant="crimson" className="p-4 flex items-start gap-3 animate-card">
+                <WaxSeal tone="crimson" glyph="✕" size={38} className="mt-0.5" />
+                <div className="min-w-0">
+                  <div className="font-display font-bold text-[#fde4e4] tracking-wider flex items-center gap-1.5 text-sm">
+                    <VolumeX className="w-4 h-4 text-[#f0a5a8]" />
                     AI FOST ȘANTAJAT!
                   </div>
-                  <p className="text-xs text-red-100/90 mt-1 leading-relaxed">
-                    Nu ai voie să vorbești și să mimezi cuvinte astăzi (votezi normal). Pe scaunul acuzaților poți spune doar: <strong>„Sunt șantajat.”</strong>
+                  <p className="font-serif-medieval text-sm text-[#f4d7d8] mt-1 leading-snug">
+                    Nu ai voie să vorbești și să mimezi cuvinte astăzi (votezi normal). Pe scaunul
+                    acuzaților poți rosti doar: <strong>„Sunt șantajat.”</strong>
                   </p>
                 </div>
-              </div>
+              </MedievalCard>
             )}
 
             {/* Private Night Results Card */}
             {tonightMsgs.length > 0 && (
-              <section className="card-noir rounded-2xl p-4 border-amber-500/35 space-y-3">
+              <MedievalCard variant="hearth" className="p-4 space-y-3">
                 <button
                   type="button"
                   onClick={() => setRevealPrivate((s) => !s)}
-                  className="w-full flex items-center justify-between text-left"
+                  className="w-full flex items-center justify-between text-left gap-2"
                 >
-                  <div className="flex items-center gap-2">
-                    <Eye className="w-4 h-4 text-amber-400" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-200">
-                      Rezultatul tău privat (N{nightNumber}) — {tonightMsgs.length}
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Eye className="w-4 h-4 text-[#e6c47a] shrink-0" />
+                    <span className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-[#f2dfb5] truncate">
+                      Scrisoarea ta secretă (N{nightNumber}) · {tonightMsgs.length}
                     </span>
                   </div>
-                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                    {revealPrivate ? 'Ascunde' : 'Arată'}
+                  <span className="shrink-0 text-[11px] font-display font-bold px-2.5 py-1 rounded-lg bg-[#c9a35b]/15 text-[#f2d99d] border border-[#c9a35b]/40">
+                    {revealPrivate ? 'Ascunde' : 'Desigilează'}
                   </span>
                 </button>
 
@@ -108,32 +119,34 @@ export function MorningScreen({ view, onAppendWill }: Props) {
                     {tonightMsgs.map((msg, i) => {
                       const tone =
                         msg.kind === 'danger'
-                          ? 'bg-red-950/60 border-red-500/45 text-red-100'
+                          ? 'bg-[#361215]/85 border-[#c45b61]/50 text-[#fce5e5]'
                           : msg.kind === 'success'
-                            ? 'bg-emerald-950/60 border-emerald-500/45 text-emerald-100'
+                            ? 'bg-[#122e24]/85 border-[#59b08a]/45 text-[#dcf5e9]'
                             : msg.kind === 'promotion'
-                              ? 'bg-purple-950/60 border-purple-500/45 text-purple-100'
+                              ? 'bg-[#2a173d]/85 border-[#b37fe0]/50 text-[#f1e5fc]'
                               : msg.kind === 'warning'
-                                ? 'bg-amber-950/60 border-amber-500/45 text-amber-100'
-                                : 'bg-stone-900/80 border-stone-700 text-stone-100';
+                                ? 'bg-[#302310]/85 border-[#d5b26b]/50 text-[#faefd5]'
+                                : 'bg-[#12161f]/85 border-[#c9a35b]/25 text-[#ede2cc]';
                       const tagAdded = msg.quickTag ? addedTags.has(msg.quickTag) : false;
 
                       return (
                         <div key={i} className={`rounded-xl border p-3 text-xs space-y-1.5 ${tone}`}>
-                          <div className="font-bold flex items-center gap-1.5">
+                          <div className="font-display font-bold tracking-wide flex items-center gap-1.5">
                             {msg.kind === 'danger' && <AlertTriangle className="w-3.5 h-3.5" />}
                             {msg.titleRo}
                           </div>
-                          <div className="leading-relaxed opacity-95">{msg.bodyRo}</div>
+                          <div className="font-serif-medieval text-[15px] leading-snug opacity-95">
+                            {msg.bodyRo}
+                          </div>
                           {msg.quickTag && me.alive && (
                             <button
                               type="button"
                               disabled={tagAdded}
                               onClick={() => handleAddTag(msg.quickTag!)}
-                              className="inline-flex items-center gap-1 mt-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-black/35 border border-white/20 hover:bg-black/50 disabled:opacity-50"
+                              className="inline-flex items-center gap-1 mt-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-black/35 border border-[#c9a35b]/35 hover:border-[#e8cc8c] disabled:opacity-50 transition"
                             >
                               <Plus className="w-3 h-3" />
-                              {tagAdded ? 'Adăugat în Will ✓' : 'Adaugă în Last Will'}
+                              {tagAdded ? 'Înscris în Will ✓' : 'Înscrie în Last Will'}
                             </button>
                           )}
                         </div>
@@ -141,31 +154,40 @@ export function MorningScreen({ view, onAppendWill }: Props) {
                     })}
                   </div>
                 )}
-              </section>
+              </MedievalCard>
             )}
 
             {/* Public Morning Deaths / Peaceful Night */}
             {morningNoDeaths ? (
-              <section className="card-noir rounded-3xl p-7 text-center space-y-3 border-emerald-500/35 animate-card">
-                <div className="text-4xl">🌅</div>
-                <h3 className="font-display text-2xl font-bold text-emerald-200">
-                  Nimeni nu a murit!
+              <MedievalCard variant="emerald" className="p-7 text-center space-y-3 animate-card">
+                <div className="flex justify-center">
+                  <WaxSeal tone="emerald" glyph="☀" size={50} />
+                </div>
+                <h3 className="font-display text-2xl font-bold text-[#d5f5e6]">
+                  Nimeni nu a pierit!
                 </h3>
-                <p className="text-sm text-stone-300">
+                <MedievalDivider label="Zori Liniștiți" />
+                <p className="font-serif-medieval italic text-base text-[#cde2d7]">
                   Toți sătenii au ieșit teferi din casele lor în dimineața Zilei {dayNumber}.
                 </p>
-              </section>
+              </MedievalCard>
             ) : (
               currentDeath && (
                 <section key={currentDeath.playerId} className="space-y-4 animate-card">
                   {morningDeaths.length > 1 && (
-                    <div className="text-center text-xs text-amber-300/90 font-semibold">
-                      Victima {morningRevealIndex + 1} din {morningDeaths.length}
+                    <div className="text-center font-display text-[11px] uppercase tracking-[0.22em] text-[#f2d99d] drop-shadow">
+                      ✦ Căzut {morningRevealIndex + 1} din {morningDeaths.length} ✦
                     </div>
                   )}
 
-                  <div className="card-noir rounded-3xl p-5 border-red-500/45 shadow-[0_0_40px_rgba(185,28,28,0.2)] text-center space-y-2.5">
-                    <div className="flex justify-center">
+                  <MedievalCard variant="crimson" className="p-5 text-center space-y-3">
+                    <WaxSeal
+                      tone="crimson"
+                      glyph="†"
+                      size={38}
+                      className="absolute -top-3 -right-2.5 rotate-12"
+                    />
+                    <div className="flex justify-center pt-1">
                       <CharacterSprite
                         avatarId={currentVictimPlayer?.avatarId ?? 0}
                         pose="fallen"
@@ -173,45 +195,51 @@ export function MorningScreen({ view, onAppendWill }: Props) {
                       />
                     </div>
                     <div>
-                      <h3 className="font-display text-2xl font-extrabold text-stone-50">
+                      <div className="font-display text-[10px] uppercase tracking-[0.25em] text-[#ebb4b6]/90">
+                        Anunț Funerar
+                      </div>
+                      <h3 className="font-display text-2xl font-extrabold text-[#faf1e0] mt-0.5">
                         {currentDeath.playerName}
                       </h3>
-                      <div className="text-xs text-red-300 mt-1">
+                      <div className="font-serif-medieval italic text-sm text-[#f3bfc1] mt-1">
                         {currentDeath.causesRo.join(' · ')}
                       </div>
                     </div>
-                    <div className="pt-1">
+                    <MedievalDivider />
+                    <div>
                       <span
-                        className={`inline-flex items-center gap-1.5 text-sm font-bold px-4 py-1.5 rounded-full border ${factionBadgeClasses(ROLES[currentDeath.role].faction)}`}
+                        className={`inline-flex items-center gap-1.5 text-sm font-display font-bold px-4 py-1.5 rounded-full border ${factionBadgeClasses(ROLES[currentDeath.role].faction)}`}
                       >
                         <span>{ROLES[currentDeath.role].icon}</span>
                         <span>Rol: {ROLES[currentDeath.role].name}</span>
                       </span>
                     </div>
-                  </div>
+                  </MedievalCard>
 
-                  <div className="parchment rounded-2xl p-5 space-y-2 border border-amber-900/30">
-                    <div className="font-display text-xs font-bold uppercase tracking-[0.2em] text-amber-950/80 border-b border-amber-900/20 pb-2">
-                      📜 Last Will — {currentDeath.playerName}
-                    </div>
-                    <pre className="font-will text-lg leading-snug whitespace-pre-wrap break-words text-[#23190f] min-h-[3.2rem]">
+                  <ParchmentScroll
+                    title={`Last Will — ${currentDeath.playerName}`}
+                    ruled
+                    sealTone="gold"
+                    sealGlyph="✦"
+                  >
+                    <pre className="font-will text-[19px] leading-[28px] whitespace-pre-wrap break-words text-[#271c11] min-h-[3.5rem]">
                       {currentDeath.lastWill || 'Nu a lăsat niciun testament.'}
                     </pre>
-                  </div>
+                  </ParchmentScroll>
 
                   {currentDeath.deathNotes.map((dn, idx) => (
-                    <div
-                      key={idx}
-                      className="rounded-2xl bg-[#1d0f12] border border-red-600/50 p-4 space-y-1.5 shadow-lg"
-                    >
-                      <div className="text-[11px] font-display font-bold uppercase tracking-[0.2em] text-red-400 flex items-center gap-1.5">
-                        <span>🩸</span>
-                        <span>{dn.fromLabelRo}</span>
+                    <MedievalCard key={idx} variant="crimson" className="p-4 space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 border-b border-[#d46a6f]/25 pb-1.5">
+                        <div className="text-[11px] font-display font-bold uppercase tracking-[0.2em] text-[#f2a8ac] flex items-center gap-1.5">
+                          <span>🩸</span>
+                          <span>{dn.fromLabelRo}</span>
+                        </div>
+                        <WaxSeal tone="crimson" glyph="§" size={26} />
                       </div>
-                      <p className="font-will italic text-lg text-red-50 whitespace-pre-wrap break-words">
+                      <p className="font-will italic text-lg text-[#fceaea] whitespace-pre-wrap break-words pt-1">
                         „{dn.text}”
                       </p>
-                    </div>
+                    </MedievalCard>
                   ))}
                 </section>
               )
@@ -222,15 +250,15 @@ export function MorningScreen({ view, onAppendWill }: Props) {
                 <button
                   type="button"
                   onClick={() => void emitAck('game:advance_morning')}
-                  className="w-full py-4 rounded-2xl font-display font-bold tracking-wider text-base bg-gradient-to-r from-amber-700 to-red-800 text-amber-50 border border-amber-400/50 shadow-xl flex items-center justify-center gap-2 active:scale-[0.98] transition"
+                  className="btn-medieval-primary w-full py-4 rounded-2xl font-display font-bold tracking-wider text-sm sm:text-base flex items-center justify-center gap-2"
                 >
                   {hasMoreDeaths
                     ? `Următoarea victimă (${morningRevealIndex + 2}/${morningDeaths.length})`
-                    : `Începe discuția (Ziua ${dayNumber})`}
+                    : `Începe adunarea (Ziua ${dayNumber})`}
                   <ArrowRight className="w-5 h-5" />
                 </button>
               ) : (
-                <div className="text-center text-xs text-stone-400 py-3">
+                <div className="panel-medieval rounded-2xl text-center font-serif-medieval italic text-sm text-[#d9ccb2] py-3 px-4">
                   Hostul continuă după ce toată lumea citește testamentul...
                 </div>
               )}

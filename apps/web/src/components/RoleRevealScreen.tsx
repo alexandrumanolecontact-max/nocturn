@@ -20,6 +20,13 @@ import {
 import { audioEngine } from '../lib/audio';
 import { emitAck } from '../lib/socket';
 import { factionBadgeClasses, factionLabelRo, roleLabel } from '../lib/ui';
+import {
+  AlpineBackdrop,
+  CornerFiligree,
+  MedievalDivider,
+  MountainCrest,
+  WaxSeal,
+} from './MedievalChrome';
 
 interface Props {
   view: ClientGameView;
@@ -29,7 +36,7 @@ interface Props {
 type Stage = 'rolling' | 'landed' | 'revealed' | 'hidden';
 
 const ITEM_H = 92;
-const VIEW_H = ITEM_H * 3; // Shows top, center (active), and bottom rows cleanly
+const VIEW_H = ITEM_H * 3;
 const WIN_INDEX = 32;
 const STRIP_LENGTH = 36;
 
@@ -52,24 +59,23 @@ function makeRng(seed: number): () => number {
 
 function factionAccentBar(role: RoleId): string {
   const f = ROLES[role].faction;
-  if (f === 'mafia') return 'bg-red-700/80';
-  if (f === 'neutral') return 'bg-purple-600/80';
-  return 'bg-emerald-700/80';
+  if (f === 'mafia') return 'bg-[#a82e34]';
+  if (f === 'neutral') return 'bg-[#7d49b0]';
+  return 'bg-[#2c7d5e]';
 }
 
 function factionSubtleBg(role: RoleId, active: boolean): string {
-  if (!active) return 'from-[#141720] to-[#0f1219] border-stone-800/80';
+  if (!active) return 'from-[#181c24] to-[#11141a] border-[#c9a35b]/15';
   const f = ROLES[role].faction;
-  if (f === 'mafia') return 'from-[#291115] to-[#160a0d] border-red-700/65';
-  if (f === 'neutral') return 'from-[#221430] to-[#130b1c] border-purple-600/65';
-  return 'from-[#102620] to-[#0a1714] border-emerald-700/65';
+  if (f === 'mafia') return 'from-[#331418] to-[#1c0b0e] border-[#c2555a]/65';
+  if (f === 'neutral') return 'from-[#281738] to-[#160c20] border-[#a270cf]/65';
+  return 'from-[#132c24] to-[#0b1b16] border-[#4ca07a]/65';
 }
 
 export function RoleRevealScreen({ view, onRequestExit }: Props) {
   const { me, players, roomCode, slots } = view;
   const myRole = me.role;
 
-  // Build deterministic vertical reel strip from eligible roles in this match
   const { strip, overshoot } = useMemo(() => {
     const fallback: RoleId = myRole ?? 'doctor';
     const seed = hashSeed(`${roomCode}:${me.id}:${fallback}:${players.length}`);
@@ -91,7 +97,6 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
         list.push(fallback);
         continue;
       }
-      // Avoid repeating the exact same role back-to-back
       let candidate = pool[Math.floor(rng() * pool.length)];
       let guard = 0;
       while (pool.length > 1 && candidate === list[i - 1] && guard < 12) {
@@ -101,9 +106,13 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
       list.push(candidate);
     }
 
-    // Place dramatic roles immediately above & below WIN_INDEX for suspenseful near-miss!
     const dramaticPool = others.filter(
-      (r) => r === 'godfather' || r === 'jester' || r === 'serial_killer' || r === 'blackmailer' || r === 'vigilante',
+      (r) =>
+        r === 'godfather' ||
+        r === 'jester' ||
+        r === 'serial_killer' ||
+        r === 'blackmailer' ||
+        r === 'vigilante',
     );
     const neighborPool = dramaticPool.length > 0 ? dramaticPool : others;
     if (neighborPool.length > 0) {
@@ -116,7 +125,6 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
           : (others.find((r) => r !== above) ?? above);
     }
 
-    // Subtle mechanical detent overshoot past center before settling onto WIN_INDEX
     const ov = 0.22 + rng() * 0.14;
     return { strip: list, overshoot: ov };
   }, [myRole, roomCode, me.id, players.length, slots]);
@@ -129,7 +137,6 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
   const sfxRef = useRef<boolean>(sfxOn);
   sfxRef.current = sfxOn;
 
-  // Auto-start the vertical role tumbler immediately when role_reveal opens!
   useEffect(() => {
     if (!myRole) return;
 
@@ -146,7 +153,7 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
       const startIdx = 1;
       const peakIdx = WIN_INDEX + overshoot;
       const durationMs = 4300;
-      const settleSplit = 0.87; // 87% deceleration to slight overshoot, 13% smooth settle back
+      const settleSplit = 0.87;
       const t0 = performance.now();
 
       const frame = (now: number) => {
@@ -180,7 +187,7 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
         } else {
           setScrollIdx(WIN_INDEX);
           setStage('landed');
-          if (sfxRef.current) audioEngine.playWheelWin(); // Faction-neutral antique bronze chord
+          if (sfxRef.current) audioEngine.playWheelWin();
           if (view.settings.vibrateOnWake) audioEngine.vibrateTick(24);
           landedTimer = window.setTimeout(() => {
             setStage('revealed');
@@ -204,12 +211,15 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
   const group = INVEST_GROUPS[def.investGroupId];
   const readyCount = players.filter((p) => p.ready).length;
 
-  const borderGlow =
+  const panelTone =
     def.faction === 'mafia'
-      ? 'border-red-700/75 shadow-[0_0_40px_rgba(153,27,27,0.32)]'
+      ? 'panel-crimson'
       : def.faction === 'town'
-        ? 'border-emerald-700/75 shadow-[0_0_40px_rgba(6,95,70,0.3)]'
-        : 'border-purple-600/75 shadow-[0_0_40px_rgba(107,33,168,0.35)]';
+        ? 'panel-emerald'
+        : 'panel-amethyst';
+
+  const sealTone =
+    def.faction === 'mafia' ? 'crimson' : def.faction === 'town' ? 'emerald' : 'amethyst';
 
   const showTumbler = stage === 'rolling' || stage === 'landed';
   const minVis = Math.max(0, Math.floor(scrollIdx) - 2);
@@ -218,22 +228,15 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
   for (let i = minVis; i <= maxVis; i++) visibleIndices.push(i);
 
   return (
-    <div className="min-h-dvh bg-noir relative overflow-hidden flex flex-col justify-between px-4 py-6">
-      {/* Subtle candlelit backdrop */}
-      <div
-        className="pointer-events-none fixed inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 45%, rgba(180, 132, 58, 0.09) 0%, rgba(10, 10, 14, 0.08) 45%, rgba(0, 0, 0, 0.65) 100%)',
-        }}
-      />
+    <div className="relative min-h-dvh overflow-hidden flex flex-col justify-between px-4 py-6">
+      <AlpineBackdrop scene="dusk" />
 
-      {/* Top Header + subtle exit & audio toggles */}
+      {/* Top Header + exit & audio toggles */}
       <div className="relative z-10 max-w-md w-full mx-auto text-center space-y-1">
         <button
           type="button"
           onClick={onRequestExit}
-          className="absolute left-0 top-0 p-2 rounded-full bg-black/45 border border-stone-800/90 text-stone-400 hover:text-red-300 hover:border-red-500/45 transition"
+          className="absolute left-0 top-0 p-2 rounded-full btn-medieval-stone hover:text-red-300 hover:border-red-500/50"
           title="Ieși din meci (oprește jocul pentru toți)"
         >
           <LogOut className="w-4 h-4" />
@@ -241,26 +244,26 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
         <button
           type="button"
           onClick={() => setSfxOn((s) => !s)}
-          className="absolute right-0 top-0 p-2 rounded-full bg-black/45 border border-stone-800/90 text-stone-400 hover:text-amber-200 hover:border-amber-600/40 transition"
+          className="absolute right-0 top-0 p-2 rounded-full btn-medieval-stone"
           title="Sunet (identic pentru toate facțiunile)"
         >
           {sfxOn ? (
-            <Volume2 className="w-4 h-4 text-amber-300/85" />
+            <Volume2 className="w-4 h-4 text-[#ebd29b]" />
           ) : (
-            <VolumeX className="w-4 h-4 text-stone-600" />
+            <VolumeX className="w-4 h-4 text-[#7c7260]" />
           )}
         </button>
 
-        <div className="text-[11px] uppercase tracking-[0.28em] text-amber-400/80 font-semibold">
-          Distribuire Rol
+        <div className="font-display text-[10px] uppercase tracking-[0.28em] text-[#e5c888] font-bold">
+          ✦ Pecetea Destinului ✦
         </div>
-        <h2 className="font-display text-2xl font-bold text-stone-100 px-10">
-          {stage === 'rolling' && 'Se alege rolul tău...'}
+        <h2 className="font-display text-2xl sm:text-[1.7rem] font-bold text-brass-glow px-10">
+          {stage === 'rolling' && 'Se scrie soarta ta...'}
           {stage === 'landed' && def.name}
           {stage === 'revealed' && 'Rolul tău secret'}
-          {stage === 'hidden' && 'Rol ascuns'}
+          {stage === 'hidden' && 'Carte pecetluită'}
         </h2>
-        <p className="text-xs text-stone-400">
+        <p className="font-serif-medieval italic text-base text-[#dfd1b5]/85">
           {stage === 'rolling' && 'Ferește ecranul de privirile celorlalți.'}
           {stage === 'landed' && `${factionLabelRo(def.faction)} · ${def.categoryLabelRo}`}
           {stage === 'revealed' && 'Apasă „Ascunde” după ce citești ca să nu vadă nimeni.'}
@@ -268,22 +271,21 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
         </p>
       </div>
 
-      {/* CENTER STAGE: ANTIQUE VERTICAL 3-ROW TUMBLER OR ROLE CARD */}
+      {/* CENTER STAGE: CARVED OAK & BRASS 3-ROW TUMBLER OR ILLUMINATED ROLE CARD */}
       <div className="relative z-10 max-w-md w-full mx-auto my-4 flex flex-col items-center">
         {showTumbler ? (
-          <div className="w-full max-w-[360px] space-y-4">
-            {/* Carved dark obsidian & antique bronze vertical frame */}
-            <div className="relative rounded-3xl p-2 bg-gradient-to-b from-[#231b14] via-[#131012] to-[#231b14] border border-amber-700/45 shadow-[0_24px_60px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(226,196,131,0.2)]">
-              {/* Inner curved viewport (top / center / bottom rows) */}
+          <div className="w-full max-w-[368px] space-y-4">
+            <div className="relative rounded-3xl p-2.5 panel-hearth">
+              <CornerFiligree size={18} />
+
               <div
-                className="relative w-full overflow-hidden rounded-2xl bg-[#090b10] border border-black/90"
+                className="relative w-full overflow-hidden rounded-2xl bg-[#0c0f15] border border-[#c9a35b]/30 shadow-inner"
                 style={{ height: `${VIEW_H}px`, perspective: '720px' }}
               >
-                {/* Visible cards along the curved vertical cylinder */}
                 {visibleIndices.map((idx) => {
                   const role = strip[idx];
                   const rDef = ROLES[role];
-                  const delta = idx - scrollIdx; // 0 = center, -1 = top, +1 = bottom
+                  const delta = idx - scrollIdx;
                   const absD = Math.abs(delta);
                   const yTop = (1 + delta) * ITEM_H;
                   const scale = 1 - Math.min(1.2, absD) * 0.11;
@@ -314,7 +316,6 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
                           isCenterLocked || isNearCenter,
                         )}`}
                       >
-                        {/* Quiet vertical faction stripe */}
                         <span
                           className={`absolute left-0 inset-y-2.5 w-1 rounded-r-full ${factionAccentBar(role)}`}
                         />
@@ -324,16 +325,16 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
                         </span>
 
                         <div className="min-w-0 text-left flex-1">
-                          <div className="font-display text-lg font-bold tracking-wide text-stone-100 truncate">
+                          <div className="font-display text-lg font-bold tracking-wide text-[#f6ecd6] truncate">
                             {rDef.name}
                           </div>
-                          <div className="text-[11px] text-stone-400 truncate">
+                          <div className="font-serif-medieval italic text-xs text-[#c5b69a] truncate">
                             {factionLabelRo(rDef.faction)} · {rDef.categoryLabelRo}
                           </div>
                         </div>
 
                         {isCenterLocked && (
-                          <span className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-500/35 shrink-0">
+                          <span className="font-display text-[9.5px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-[#c9a35b]/20 text-[#f5dfb0] border border-[#d5b26b]/50 shrink-0">
                             Ales
                           </span>
                         )}
@@ -342,100 +343,109 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
                   );
                 })}
 
-                {/* Soft top & bottom cylinder depth fade masks */}
+                {/* Soft curved cylinder fade masks */}
                 <div
                   className="pointer-events-none absolute inset-x-0 top-0 h-[92px] z-10"
                   style={{
                     background:
-                      'linear-gradient(180deg, rgba(9,11,16,0.96) 0%, rgba(9,11,16,0.58) 58%, rgba(9,11,16,0) 100%)',
+                      'linear-gradient(180deg, rgba(12,15,21,0.97) 0%, rgba(12,15,21,0.58) 58%, rgba(12,15,21,0) 100%)',
                   }}
                 />
                 <div
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-[92px] z-10"
                   style={{
                     background:
-                      'linear-gradient(0deg, rgba(9,11,16,0.96) 0%, rgba(9,11,16,0.58) 58%, rgba(9,11,16,0) 100%)',
+                      'linear-gradient(0deg, rgba(12,15,21,0.97) 0%, rgba(12,15,21,0.58) 58%, rgba(12,15,21,0) 100%)',
                   }}
                 />
 
-                {/* Antique bronze center selection hairlines */}
+                {/* Engraved brass center selection hairlines */}
                 <div
                   className={`pointer-events-none absolute inset-x-0 z-20 transition-colors duration-300 border-y ${
                     stage === 'landed'
-                      ? 'border-amber-400/75 bg-amber-400/[0.04]'
-                      : 'border-amber-700/50'
+                      ? 'border-[#e6c478]/85 bg-[#e6c478]/[0.05]'
+                      : 'border-[#c9a35b]/50'
                   }`}
                   style={{ top: `${ITEM_H}px`, height: `${ITEM_H}px` }}
                 >
-                  {/* Left & right small bronze chevron notches */}
                   <span
                     className={`absolute left-0 top-1/2 -translate-y-1/2 w-0 h-0 border-y-[6px] border-y-transparent border-l-[7px] transition-colors ${
-                      stage === 'landed' ? 'border-l-amber-300' : 'border-l-amber-600/80'
+                      stage === 'landed' ? 'border-l-[#f0d592]' : 'border-l-[#c9a35b]/80'
                     }`}
                   />
                   <span
                     className={`absolute right-0 top-1/2 -translate-y-1/2 w-0 h-0 border-y-[6px] border-y-transparent border-r-[7px] transition-colors ${
-                      stage === 'landed' ? 'border-r-amber-300' : 'border-r-amber-600/80'
+                      stage === 'landed' ? 'border-r-[#f0d592]' : 'border-r-[#c9a35b]/80'
                     }`}
                   />
                 </div>
               </div>
             </div>
 
-            <div className="text-center text-xs text-stone-500 h-5">
-              {stage === 'rolling' ? 'Încetinește...' : 'Se deschid detaliile rolului...'}
-            </div>
+            <MedievalDivider
+              label={stage === 'rolling' ? 'Încetinește' : 'Pecetluit'}
+              className="max-w-[220px] mx-auto opacity-80"
+            />
           </div>
         ) : stage === 'revealed' ? (
-          /* CLEAN NOIR ROLE CARD (single subtle shimmer on entry) */
+          /* ILLUMINATED MEDIEVAL ROLE CARD */
           <div
-            className={`relative w-full overflow-hidden rounded-3xl p-5 bg-gradient-to-b from-[#161923] to-[#0d1017] border-2 ${borderGlow} anim-reveal-soft space-y-3.5`}
+            className={`relative w-full overflow-hidden rounded-3xl p-5 ${panelTone} anim-reveal-soft space-y-3.5`}
           >
+            <CornerFiligree size={18} />
             <div
               className="pointer-events-none absolute inset-y-0 w-1/3 anim-foil-once"
               style={{
                 background:
-                  'linear-gradient(90deg, transparent 0%, rgba(226,196,131,0.22) 50%, transparent 100%)',
+                  'linear-gradient(90deg, transparent 0%, rgba(235,210,155,0.22) 50%, transparent 100%)',
               }}
             />
 
-            <div className="relative text-center space-y-2">
-              <div className="text-5xl drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">{def.icon}</div>
-              <span
-                className={`inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full border ${factionBadgeClasses(def.faction)}`}
-              >
-                {factionLabelRo(def.faction)} · {def.categoryLabelRo}
-              </span>
-              <h3 className="font-display text-3xl font-extrabold text-stone-50 tracking-wide">
+            <div className="relative text-center space-y-2 pt-1">
+              <div className="inline-flex items-center justify-center relative">
+                <WaxSeal tone={sealTone} glyph={def.icon} size={64} />
+              </div>
+              <div>
+                <span
+                  className={`inline-block font-display text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-0.5 rounded-full border ${factionBadgeClasses(def.faction)}`}
+                >
+                  {factionLabelRo(def.faction)} · {def.categoryLabelRo}
+                </span>
+              </div>
+              <h3 className="font-crest text-3xl font-bold text-brass-glow tracking-wide">
                 {roleLabel(myRole, me.instanceIndex)}
               </h3>
               {me.instanceIndex && (
-                <p className="text-xs text-amber-300 font-semibold">
+                <p className="text-xs text-[#f0d391] font-semibold">
                   Te vei trezi separat, când naratorul strigă „{def.name} number {me.instanceIndex}”!
                 </p>
               )}
-              <p className="text-sm text-stone-300">{def.shortSummaryRo}</p>
+              <p className="font-serif-medieval italic text-base text-[#ede2cc]">
+                {def.shortSummaryRo}
+              </p>
             </div>
 
-            <ul className="relative space-y-1.5 text-xs text-stone-300 bg-black/45 rounded-2xl p-3.5 border border-stone-800">
+            <MedievalDivider />
+
+            <ul className="relative space-y-1.5 font-serif-medieval text-[15px] leading-snug text-[#e6dac3] bg-black/35 rounded-xl p-3.5 border border-[#c9a35b]/20">
               {def.rulesRo.map((rule, i) => (
                 <li key={i} className="flex gap-2">
-                  <span className="text-amber-400">•</span>
+                  <span className="text-[#d5b26b] text-xs mt-1">◆</span>
                   <span>{rule}</span>
                 </li>
               ))}
             </ul>
 
             {me.mafiaTeam.length > 0 && (
-              <div className="relative rounded-2xl bg-red-950/45 border border-red-700/50 p-3 space-y-1.5">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-red-300">
-                  Echipa ta Mafia
+              <div className="relative rounded-xl bg-[#3d1014]/75 border border-[#c2555a]/50 p-3 space-y-1.5">
+                <div className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#f5b7b7]">
+                  ✦ Frăția ta (Mafia)
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {me.mafiaTeam.map((m) => (
                     <span
                       key={m.playerId}
-                      className="text-xs px-2.5 py-1 rounded-lg bg-red-950/80 border border-red-700/40 text-red-100 font-medium"
+                      className="text-xs px-2.5 py-1 rounded-lg bg-black/40 border border-[#b8464c]/45 text-[#fce2e2] font-medium"
                     >
                       {m.playerName} — {ROLES[m.role].name}
                       {m.playerId === me.id ? ' (Tu)' : ''}
@@ -446,24 +456,26 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
             )}
 
             {myRole === 'executioner' && me.exeTargetName && (
-              <div className="relative rounded-2xl bg-purple-950/45 border border-purple-600/45 p-3 flex items-center gap-3">
-                <ShieldAlert className="w-5 h-5 text-purple-300 shrink-0" />
-                <div className="text-xs text-purple-100">
-                  Ținta ta secretă:{' '}
-                  <strong className="text-base text-purple-200">{me.exeTargetName}</strong>
-                  <div className="text-purple-300/80">Convinge orașul să îl voteze Guilty ziua!</div>
+              <div className="relative rounded-xl bg-[#2a153d]/80 border border-[#a270cf]/50 p-3 flex items-center gap-3">
+                <ShieldAlert className="w-5 h-5 text-[#dfbfff] shrink-0" />
+                <div className="text-xs text-[#f1e4ff]">
+                  Mandatul tău secret:{' '}
+                  <strong className="font-display text-sm text-white">{me.exeTargetName}</strong>
+                  <div className="font-serif-medieval italic text-sm text-[#d9bdf7]">
+                    Convinge satul să îl voteze Guilty ziua!
+                  </div>
                 </div>
               </div>
             )}
 
             <div className="relative flex items-center justify-between gap-2 pt-1">
-              <span className="text-[11px] text-stone-400 truncate">
-                Invest: <strong className="text-stone-200">{group.label}</strong>
+              <span className="text-[11px] text-[#c2b399] truncate">
+                Invest: <strong className="text-[#f2e4c7]">{group.label}</strong>
               </span>
               <button
                 type="button"
                 onClick={() => setStage('hidden')}
-                className="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-stone-900 border border-stone-700 text-stone-200 hover:border-amber-500/50"
+                className="shrink-0 inline-flex items-center gap-1.5 font-display text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg btn-medieval-stone"
               >
                 <EyeOff className="w-3.5 h-3.5" />
                 Ascunde
@@ -471,51 +483,56 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
             </div>
           </div>
         ) : (
-          /* HIDDEN PRIVACY CARD (Hold to peek again) */
+          /* SEALED CARD BACK (Hold to peek!) */
           <div
             onPointerDown={() => setHolding(true)}
             onPointerUp={() => setHolding(false)}
             onPointerLeave={() => setHolding(false)}
             onPointerCancel={() => setHolding(false)}
             onContextMenu={(e) => e.preventDefault()}
-            className={`no-select w-full cursor-pointer rounded-3xl p-6 transition-all duration-200 border-2 ${
-              holding
-                ? `bg-[#12151f] ${borderGlow}`
-                : 'card-noir border-amber-600/30 hover:border-amber-500/55'
+            className={`no-select relative w-full cursor-pointer rounded-3xl p-6 transition-all duration-200 ${
+              holding ? panelTone : 'panel-hearth hover:brightness-105'
             }`}
           >
+            <CornerFiligree size={18} />
             {!holding ? (
-              <div className="py-12 text-center space-y-4">
-                <div className="w-16 h-16 rounded-full mx-auto bg-amber-500/10 border border-amber-500/35 flex items-center justify-center">
-                  <Eye className="w-7 h-7 text-amber-300/90" />
+              <div className="py-10 text-center space-y-3.5">
+                <div className="flex justify-center opacity-90">
+                  <MountainCrest size={76} />
                 </div>
+                <MedievalDivider className="max-w-[180px] mx-auto" />
                 <div>
-                  <div className="font-display text-xl font-bold text-amber-100">
-                    Ține apăsat ca să revezi rolul
+                  <div className="font-display text-lg font-bold text-[#f4e2bc] flex items-center justify-center gap-2">
+                    <Eye className="w-4 h-4 text-[#d5b26b]" />
+                    Ține apăsat pentru rol
                   </div>
-                  <p className="text-xs text-stone-400 mt-1">
-                    Se ascunde automat când ridici degetul.
+                  <p className="font-serif-medieval italic text-sm text-[#bfb198] mt-0.5">
+                    Se pecetluiește la loc când ridici degetul.
                   </p>
                 </div>
               </div>
             ) : (
               <div className="text-center space-y-2 py-4">
-                <div className="text-5xl">{def.icon}</div>
+                <div className="flex justify-center">
+                  <WaxSeal tone={sealTone} glyph={def.icon} size={58} />
+                </div>
                 <span
-                  className={`inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full border ${factionBadgeClasses(def.faction)}`}
+                  className={`inline-block font-display text-[10px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full border ${factionBadgeClasses(def.faction)}`}
                 >
                   {factionLabelRo(def.faction)} · {def.categoryLabelRo}
                 </span>
-                <h3 className="font-display text-3xl font-extrabold text-white">
+                <h3 className="font-crest text-3xl font-bold text-brass-glow">
                   {roleLabel(myRole, me.instanceIndex)}
                 </h3>
-                <p className="text-xs text-stone-300 max-w-xs mx-auto">{def.shortSummaryRo}</p>
+                <p className="font-serif-medieval italic text-base text-[#e6dac2] max-w-xs mx-auto">
+                  {def.shortSummaryRo}
+                </p>
                 {me.mafiaTeam.length > 0 && (
                   <div className="pt-2 flex flex-wrap justify-center gap-1">
                     {me.mafiaTeam.map((m) => (
                       <span
                         key={m.playerId}
-                        className="text-[11px] px-2 py-0.5 rounded bg-red-950/80 text-red-100 border border-red-700/45"
+                        className="text-[11px] px-2 py-0.5 rounded bg-black/45 text-[#fce2e2] border border-[#b8464c]/45"
                       >
                         {m.playerName} ({ROLES[m.role].name})
                       </span>
@@ -523,7 +540,7 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
                   </div>
                 )}
                 {myRole === 'executioner' && me.exeTargetName && (
-                  <div className="pt-1 text-xs text-purple-200">
+                  <div className="pt-1 text-xs text-[#e3c7ff]">
                     Ținta ta: <strong>{me.exeTargetName}</strong>
                   </div>
                 )}
@@ -535,8 +552,11 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
 
       {/* Bottom Ready Bar */}
       <div className="relative z-10 max-w-md w-full mx-auto space-y-2 pb-safe">
-        <div className="text-center text-xs text-stone-400">
-          Gata de joc: <strong className="text-amber-300">{readyCount} / {players.length}</strong>
+        <div className="text-center font-serif-medieval italic text-sm text-[#d4c6ab]">
+          Pregătiți:{' '}
+          <strong className="font-mono not-italic text-[#f0d391]">
+            {readyCount} / {players.length}
+          </strong>
         </div>
         <button
           type="button"
@@ -545,25 +565,23 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
             if (stage === 'revealed') setStage('hidden');
             void emitAck('game:ready');
           }}
-          className={`w-full py-3.5 rounded-2xl font-display font-bold tracking-wider text-base flex items-center justify-center gap-2 border transition active:scale-[0.98] disabled:opacity-40 ${
-            me.ready
-              ? 'bg-emerald-950/75 text-emerald-200 border-emerald-600/50'
-              : 'bg-gradient-to-r from-amber-800 to-red-900 text-amber-50 border-amber-500/45 shadow-lg'
+          className={`w-full py-3.5 rounded-xl font-display font-bold tracking-[0.14em] uppercase text-sm flex items-center justify-center gap-2 disabled:opacity-40 ${
+            me.ready ? 'btn-medieval-pine' : 'btn-medieval-primary'
           }`}
         >
-          <Check className="w-5 h-5" />
+          <Check className="w-4 h-4" />
           {showTumbler
             ? 'Se alege rolul...'
             : me.ready
-              ? 'Ești gata! (Așteptăm restul...)'
-              : 'Sunt gata!'}
+              ? 'Ești pregătit (așteptăm satul...)'
+              : 'Sunt gata'}
         </button>
 
         {me.isHost && stage !== 'rolling' && (
           <button
             type="button"
             onClick={() => void emitAck('host:skip')}
-            className="w-full py-2 rounded-xl text-xs text-stone-400 hover:text-stone-200 flex items-center justify-center gap-1.5"
+            className="w-full py-2 rounded-xl text-xs text-[#c2b399] hover:text-[#f4e6c9] flex items-center justify-center gap-1.5"
           >
             <SkipForward className="w-3.5 h-3.5" />
             Host: Treci direct la Noaptea 1
