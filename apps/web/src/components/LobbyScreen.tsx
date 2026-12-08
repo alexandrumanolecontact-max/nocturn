@@ -417,11 +417,6 @@ export function LobbyScreen({
               </div>
               <div className="flex items-center justify-between text-[11px] text-stone-400 pt-0.5">
                 <span>Mislynch: <strong className="text-stone-200">{balanceSummary.mislynchTextRo}</strong></span>
-                {balanceSummary.noKillNight1Active && (
-                  <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-medium">
-                    N1 fără crimă
-                  </span>
-                )}
               </div>
               <p className="text-xs text-stone-400 leading-snug">{balanceSummary.noteRo}</p>
             </div>
@@ -430,7 +425,7 @@ export function LobbyScreen({
               <>
                 {count === 6 && (
                   <label className="flex items-center justify-between gap-3 rounded-xl bg-black/40 border border-stone-800 px-3 py-2.5 text-xs">
-                    <span className="text-stone-200">Variantă 6 jucători: <strong>2 Mafioți</strong> (fără GF/BM, fără kill N1)</span>
+                    <span className="text-stone-200">Variantă 6 jucători: <strong>2 Mafioți</strong> (fără GF/BM)</span>
                     <input
                       type="checkbox"
                       checked={settings.variantSixTwoMafia}
@@ -599,24 +594,6 @@ export function LobbyScreen({
                 ))}
 
                 <div className="grid grid-cols-1 gap-2 pt-2 border-t border-stone-800">
-                  <div className="flex items-center justify-between">
-                    <span className="text-stone-300">Noaptea 1 fără crimă</span>
-                    <select
-                      disabled={!isHost}
-                      value={settings.noKillNight1}
-                      onChange={(e) =>
-                        void patchSettings({
-                          noKillNight1: e.target.value as GameSettings['noKillNight1'],
-                        })
-                      }
-                      className="bg-black/60 border border-stone-700 rounded-lg px-2.5 py-1.5 text-stone-200"
-                    >
-                      <option value="auto">Auto (la 4 juc.)</option>
-                      <option value="always">Mereu fără kill N1</option>
-                      <option value="never">Niciodată (kill din N1)</option>
-                    </select>
-                  </div>
-
                   <label className="flex items-center justify-between py-1">
                     <span className="text-stone-300">Executioner oprește jocul la victorie</span>
                     <input

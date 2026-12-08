@@ -97,7 +97,6 @@ export interface GameSettings {
   variantEightRelaxed: boolean;
   variantTwelveSK: boolean;
   variantFifteenNoSK: boolean;
-  noKillNight1: 'auto' | 'always' | 'never';
   executionerEndsGame: boolean;
   preNightSeconds: number;
   mafiaNightSeconds: number;
@@ -118,7 +117,6 @@ export const DEFAULT_GAME_SETTINGS: GameSettings = {
   variantEightRelaxed: false,
   variantTwelveSK: false,
   variantFifteenNoSK: false,
-  noKillNight1: 'auto',
   executionerEndsGame: false,
   preNightSeconds: 20,
   mafiaNightSeconds: 35,
@@ -257,7 +255,6 @@ export interface BalanceSummary {
   slots: RoleSlot[];
   mislynchTextRo: string;
   noteRo: string;
-  noKillNight1Active: boolean;
   isValid: boolean;
   validationErrorRo?: string;
 }
@@ -360,7 +357,6 @@ export interface ClientGameView {
   slots: RoleSlot[];
   players: PublicPlayerView[];
   me: SelfPlayerView;
-  noKillTonight: boolean;
   currentNightStep: {
     id: string;
     label: string;

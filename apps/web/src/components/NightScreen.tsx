@@ -24,7 +24,7 @@ interface Props {
 }
 
 export function NightScreen({ view, onOpenWill, onRequestExit }: Props) {
-  const { me, players, phase, nightNumber, currentNightStep, noKillTonight } = view;
+  const { me, players, phase, nightNumber, currentNightStep } = view;
   const seconds = useCountdown(
     view.phaseEndsAt,
     view.phaseRemainingMs,
@@ -68,11 +68,6 @@ export function NightScreen({ view, onOpenWill, onRequestExit }: Props) {
               <p className="text-xs sm:text-sm text-stone-400">
                 Toată lumea privește telefonul simultan — actualizează-ți <strong>Last Will</strong>-ul înainte de somn!
               </p>
-              {noKillTonight && (
-                <div className="inline-block text-xs px-3 py-1 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 font-medium">
-                  Noaptea 1 fără crimă (doar recunoaștere & informații)
-                </div>
-              )}
             </div>
 
             <div className="font-mono text-5xl font-extrabold text-amber-300 tracking-wider">

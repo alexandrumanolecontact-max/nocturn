@@ -55,12 +55,6 @@ function catSlot(
   };
 }
 
-export function isNoKillNight1Active(playerCount: number, settings: GameSettings): boolean {
-  if (settings.noKillNight1 === 'always') return true;
-  if (settings.noKillNight1 === 'never') return false;
-  return playerCount === 4 || (playerCount === 6 && settings.variantSixTwoMafia);
-}
-
 function buildClassicSlots(
   n: number,
   settings: GameSettings,
@@ -71,7 +65,7 @@ function buildClassicSlots(
     return {
       slots: make(['doctor', 'investigator', 'escort', 'mafioso']),
       mislynchTextRo: '0 (LYLO Ziua 1)',
-      noteRo: 'Mod rapid (4 jucători). Implicit fără crimă în Noaptea 1.',
+      noteRo: 'Mod rapid (4 jucători) — meci fulger, kill activ din Noaptea 1.',
     };
   }
   if (n === 5) {
@@ -93,7 +87,7 @@ function buildClassicSlots(
           'consigliere',
         ]),
         mislynchTextRo: '0 (2 mafioți!)',
-        noteRo: 'Variantă cu 2 mafioți (fără GF/BM, implicit fără crimă în N1).',
+        noteRo: 'Variantă cu 2 mafioți (fără GF/BM — favorabilă Mafiei).',
       };
     }
     return {
@@ -382,7 +376,7 @@ function buildRankedSlots(
     return {
       slots,
       mislynchTextRo: '0 (LYLO Ziua 1)',
-      noteRo: 'Ranked Mini: max 1 TI, fără crimă în N1 implicit.',
+      noteRo: 'Ranked Mini: max 1 TI, meci rapid cu kill din Noaptea 1.',
     };
   }
   if (n === 5) {
@@ -408,7 +402,7 @@ function buildRankedSlots(
       return {
         slots,
         mislynchTextRo: '0 (2 mafioți!)',
-        noteRo: 'Ranked 2 Mafioți: fără GF/BM, implicit fără crimă în N1.',
+        noteRo: 'Ranked 2 Mafioți: fără GF/BM (favorabilă Mafiei).',
       };
     }
     pushCat('TP');
@@ -718,7 +712,6 @@ export function getEligibleRolesForSlot(slot: RoleSlot): RoleId[] {
 
 export function getBalanceSummary(playerCount: number, settings: GameSettings): BalanceSummary {
   const effectiveCount = Math.max(MIN_PLAYERS, Math.min(MAX_PLAYERS, playerCount));
-  const noKillNight1Active = isNoKillNight1Active(effectiveCount, settings);
 
   if (settings.preset === 'custom') {
     const roles = settings.customRoles;
@@ -750,7 +743,6 @@ export function getBalanceSummary(playerCount: number, settings: GameSettings): 
       slots,
       mislynchTextRo: 'Listă personalizată',
       noteRo: validationErrorRo ?? 'Listă custom validă — gata de start!',
-      noKillNight1Active,
       isValid: !validationErrorRo,
       validationErrorRo,
     };
@@ -781,7 +773,6 @@ export function getBalanceSummary(playerCount: number, settings: GameSettings): 
     slots: built.slots,
     mislynchTextRo: built.mislynchTextRo,
     noteRo: built.noteRo,
-    noKillNight1Active,
     isValid: !validationErrorRo,
     validationErrorRo,
   };

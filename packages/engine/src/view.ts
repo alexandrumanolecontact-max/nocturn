@@ -1,4 +1,4 @@
-import { getBalanceSummary, isNoKillNight1Active } from './balancer.js';
+import { getBalanceSummary } from './balancer.js';
 import { isPlayerActiveOnStep } from './nightSteps.js';
 import { isMafiaRole } from './roles.js';
 import { getTotalAliveVoteWeight, getVoteWeight } from './victory.js';
@@ -25,8 +25,6 @@ export function buildClientView(state: GameState, viewerId: string): ClientGameV
   }
 
   const isGameOver = state.phase === 'game_over';
-  const noKillTonight =
-    state.nightNumber === 1 && isNoKillNight1Active(state.players.length, state.settings);
 
   const currentStep =
     state.phase === 'night_step'
@@ -40,16 +38,7 @@ export function buildClientView(state: GameState, viewerId: string): ClientGameV
   let cannotActReasonRo: string | undefined;
 
   if (isMyTurnTonight && viewer.role) {
-    if (
-      noKillTonight &&
-      (viewer.role === 'godfather' ||
-        viewer.role === 'mafioso' ||
-        viewer.role === 'serial_killer')
-    ) {
-      canActTonight = false;
-      cannotActReasonRo =
-        'Noaptea 1 este fără crimă — recunoașteți-vă colegii și așteptați finalul fazei.';
-    } else if (viewer.role === 'vigilante' && viewer.guiltyVigilante) {
+    if (viewer.role === 'vigilante' && viewer.guiltyVigilante) {
       canActTonight = false;
       cannotActReasonRo = 'Vinovăția te copleșește — nu mai poți folosi arma.';
     } else if (viewer.role === 'vigilante' && viewer.usesLeft <= 0) {
@@ -201,7 +190,6 @@ export function buildClientView(state: GameState, viewerId: string): ClientGameV
       myNomination: state.nominations[viewer.id] ?? null,
       myTrialVote: state.trial?.votes[viewer.id] ?? null,
     },
-    noKillTonight,
     currentNightStep: currentStep
       ? {
           id: currentStep.id,

@@ -14,7 +14,6 @@ import {
   getTotalAliveVoteWeight,
   getVoteWeight,
   isMafiaRole,
-  isNoKillNight1Active,
   isPlayerActiveOnStep,
   promoteMafiaIfNeeded,
   resolveNight,
@@ -628,14 +627,9 @@ export class RoomManager {
       p.ready = Boolean(p.isBot || !p.alive);
     }
 
-    const noKillN1 =
-      state.nightNumber === 1 && isNoKillNight1Active(state.players.length, state.settings);
-
     this.setCue(
       state,
-      noKillN1
-        ? `Night 1 is coming. No kills tonight. You have ${state.settings.preNightSeconds} seconds to write your will.`
-        : `Night ${state.nightNumber} is coming. You have ${state.settings.preNightSeconds} seconds to update your will.`,
+      `Night ${state.nightNumber} is coming. You have ${state.settings.preNightSeconds} seconds to update your will.`,
       'bell_step',
     );
 
@@ -738,8 +732,6 @@ export class RoomManager {
   }
 
   private runBotNightActions(state: GameState, step: GameState['nightSteps'][number]): void {
-    const noKillTonight =
-      state.nightNumber === 1 && isNoKillNight1Active(state.players.length, state.settings);
     const activeBots = state.players.filter(
       (p) => p.isBot && isPlayerActiveOnStep(p, step),
     );
@@ -755,13 +747,6 @@ export class RoomManager {
           selfAlert: bot.usesLeft > 0 && Math.random() < 0.35,
           confirmed: true,
         };
-        continue;
-      }
-      if (
-        noKillTonight &&
-        (bot.role === 'godfather' || bot.role === 'mafioso' || bot.role === 'serial_killer')
-      ) {
-        state.nightActions[bot.id] = { actorId: bot.id, targetId: null, confirmed: true };
         continue;
       }
       if (bot.role === 'vigilante' && (state.nightNumber === 1 || bot.usesLeft <= 0 || bot.guiltyVigilante || Math.random() < 0.6)) {
@@ -801,24 +786,6 @@ export class RoomManager {
     if (!isPlayerActiveOnStep(player, step) || !player.role) return;
 
     const def = ROLES[player.role];
-    const noKillTonight =
-      state.nightNumber === 1 && isNoKillNight1Active(state.players.length, state.settings);
-
-    if (
-      noKillTonight &&
-      (player.role === 'godfather' ||
-        player.role === 'mafioso' ||
-        player.role === 'serial_killer')
-    ) {
-      state.nightActions[player.id] = {
-        actorId: player.id,
-        targetId: null,
-        confirmed: Boolean(payload.confirmed ?? true),
-      };
-      this.emitRoom(state.roomCode);
-      this.maybeEarlyAdvanceNightStep(state.roomCode);
-      return;
-    }
 
     if (def.targetMode === 'self_toggle') {
       const wantAlert = Boolean(payload.selfAlert) && player.usesLeft > 0;
@@ -865,10 +832,7 @@ export class RoomManager {
     const { state } = entry;
     this.clearTimer(entry);
 
-    const noKillTonight =
-      state.nightNumber === 1 && isNoKillNight1Active(state.players.length, state.settings);
-
-    const result = resolveNight(state, state.nightActions, noKillTonight);
+    const result = resolveNight(state, state.nightActions, false);
     state.timeline.push(result.timelineEntry);
     state.dayNumber += 1;
     state.morningDeaths = result.deaths;
