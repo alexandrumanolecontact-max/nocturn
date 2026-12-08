@@ -804,15 +804,15 @@ export function LobbyScreen({
             >
               <Play className="w-5 h-5 fill-current" />
               {starting
-                ? 'Se pornește ruleta...'
+                ? 'Se pornește meciul...'
                 : balanceSummary.isValid
-                  ? `Învârte Ruleta (${players.length} jucători)`
+                  ? `Începe Meciul (${players.length} jucători)`
                   : balanceSummary.validationErrorRo}
             </button>
           ) : (
             <div className="w-full py-3.5 rounded-2xl text-center text-sm text-stone-300 card-noir border-amber-500/25">
               {balanceSummary.isValid
-                ? 'Se așteaptă ca hostul să pornească ruleta...'
+                ? 'Se așteaptă ca hostul să pornească meciul...'
                 : balanceSummary.validationErrorRo}
             </div>
           )}
