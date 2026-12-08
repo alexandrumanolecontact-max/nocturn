@@ -532,7 +532,7 @@ export class RoomManager {
     this.clearTimer(entry);
     this.setCue(
       state,
-      'Ruleta a ales rolurile! Verificați-vă în secret telefonul și apăsați Sunt gata.',
+      'Roles are ready. Check your phone in secret, then tap Ready.',
       'bell_step',
     );
     this.emitRoom(state.roomCode);
@@ -579,8 +579,8 @@ export class RoomManager {
     this.setCue(
       state,
       noKillN1
-        ? `Urmează Noaptea 1 (fără crimă). Aveți ${state.settings.preNightSeconds} secunde să vă pregătiți testamentul.`
-        : `Urmează Noaptea ${state.nightNumber}. Aveți ${state.settings.preNightSeconds} secunde să vă actualizați testamentul.`,
+        ? `Night 1 is coming. No kills tonight. You have ${state.settings.preNightSeconds} seconds to write your will.`
+        : `Night ${state.nightNumber} is coming. You have ${state.settings.preNightSeconds} seconds to update your will.`,
       'bell_step',
     );
 
@@ -601,7 +601,7 @@ export class RoomManager {
 
     this.setCue(
       state,
-      `Noaptea ${state.nightNumber}. Orașul adoarme. Toată lumea închide ochii și pune telefonul în poală.`,
+      `Night ${state.nightNumber}. The town goes to sleep. Everyone, close your eyes.`,
       'gong_sleep',
     );
 
@@ -827,14 +827,14 @@ export class RoomManager {
     if (result.deaths.length === 0) {
       this.setCue(
         state,
-        `Bună dimineața! Ziua ${state.dayNumber}. Toată lumea deschide ochii — nimeni nu a murit azi-noapte!`,
+        `Good morning! Day ${state.dayNumber}. Everyone, open your eyes. Nobody died last night.`,
         'gong_wake',
       );
     } else {
       const first = result.deaths[0];
       this.setCue(
         state,
-        `Bună dimineața! Ziua ${state.dayNumber}. Toată lumea deschide ochii. Din păcate, ${first.playerName} a fost găsit mort azi-noapte!`,
+        `Good morning! Day ${state.dayNumber}. Everyone, open your eyes. ${first.playerName} died last night.`,
         'death',
       );
     }
@@ -852,7 +852,7 @@ export class RoomManager {
       const nextDeath = state.morningDeaths[state.morningRevealIndex];
       this.setCue(
         state,
-        `Încă o victimă: ${nextDeath.playerName} a murit azi-noapte! Rolul său era ${ROLES[nextDeath.role].name}.`,
+        `Another player died last night: ${nextDeath.playerName}. Their role was ${ROLES[nextDeath.role].name}.`,
         'death',
       );
       this.emitRoom(roomCode);
@@ -879,7 +879,7 @@ export class RoomManager {
 
     this.setCue(
       state,
-      `Începe discuția pentru Ziua ${state.dayNumber}. Aveți ${Math.round(state.settings.dayDiscussionSeconds / 60)} minute să dezbateți și să nominalizați un suspect.`,
+      `Day ${state.dayNumber} discussion starts now. Talk and choose who to put on trial.`,
       'bell_step',
     );
     this.scheduleTimer(roomCode, state.settings.dayDiscussionSeconds * 1000, () => {
@@ -928,7 +928,7 @@ export class RoomManager {
     this.addDayTimelineEvent(state, `🏛️ ${player.name} s-a dezvăluit ca Mayor (vot ×3)!`);
     this.setCue(
       state,
-      `Atenție! ${player.name} s-a dezvăluit ca Primar! Votul său valorează acum de trei ori mai mult.`,
+      `Attention! ${player.name} is the Mayor! Their vote now counts as three.`,
       'fanfare',
     );
     this.emitRoom(roomCode);
@@ -1001,7 +1001,7 @@ export class RoomManager {
 
     this.setCue(
       state,
-      `${accused.name} a fost pus pe scaunul acuzaților! Ai ${state.settings.defenseSeconds} de secunde să te aperi.`,
+      `${accused.name} is on trial! You have ${state.settings.defenseSeconds} seconds to speak.`,
       'bell_step',
     );
     this.scheduleTimer(roomCode, state.settings.defenseSeconds * 1000, () => {
@@ -1020,7 +1020,7 @@ export class RoomManager {
     const accused = state.players.find((p) => p.id === state.trial!.accusedId);
     this.setCue(
       state,
-      `Orașul decide soarta lui ${accused?.name ?? 'acuzat'}. Votați pe telefon: Guilty, Innocent sau Abstain.`,
+      `Time to vote for ${accused?.name ?? 'the accused'}. Pick Guilty, Innocent, or Abstain on your phone.`,
       'bell_step',
     );
 
@@ -1133,14 +1133,14 @@ export class RoomManager {
       if (winResult && winResult.winner === 'jester') {
         this.setCue(
           state,
-          `Verdict: vinovat! ${accused.name} era JESTER! Jesterul câștigă singur meciul!`,
+          `Guilty! ${accused.name} was the Jester! The Jester wins alone!`,
           'jester',
         );
         state.winResult = winResult;
       } else {
         this.setCue(
           state,
-          `Verdict: vinovat, ${guiltyWeight} la ${innocentWeight}! Rolul lui ${accused.name} era ${ROLES[accused.role].name}.`,
+          `Guilty, ${guiltyWeight} to ${innocentWeight}. ${accused.name}'s role was ${ROLES[accused.role].name}.`,
           'lynch',
         );
         state.winResult = winResult;
@@ -1153,7 +1153,7 @@ export class RoomManager {
       );
       this.setCue(
         state,
-        `Verdict: nevinovat, ${innocentWeight} la ${guiltyWeight}! ${accused.name} a fost iertat.`,
+        `Innocent, ${innocentWeight} to ${guiltyWeight}. ${accused.name} is safe.`,
         'bell_step',
       );
     }
@@ -1192,7 +1192,19 @@ export class RoomManager {
     state.paused = false;
 
     const sound = winResult.winner === 'jester' ? 'jester' : 'victory';
-    this.setCue(state, `Joc terminat! ${winResult.headlineRo.replace(/^[^\p{L}\p{N}]+/u, '')}`, sound);
+    const victorySpeech =
+      winResult.winner === 'town'
+        ? 'Game over! The Town wins!'
+        : winResult.winner === 'mafia'
+          ? 'Game over! The Mafia wins!'
+          : winResult.winner === 'serial_killer'
+            ? 'Game over! The Serial Killer wins!'
+            : winResult.winner === 'jester'
+              ? 'Game over! The Jester wins alone!'
+              : winResult.winner === 'executioner'
+                ? 'Game over! The Executioner wins!'
+                : 'Game over! It is a draw!';
+    this.setCue(state, victorySpeech, sound);
     this.emitRoom(roomCode);
   }
 

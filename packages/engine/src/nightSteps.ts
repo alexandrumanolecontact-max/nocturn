@@ -88,9 +88,9 @@ export function buildNightSteps(state: GameState): NightStep[] {
       label: 'Mafia',
       wakeAudioRo:
         aliveMafia.length > 1
-          ? 'Mafia se trezește. Priviți-vă, decideți prin semne și alegeți pe telefon.'
-          : 'Mafia se trezește și își alege ținta pe telefon.',
-      sleepAudioRo: 'Mafia adoarme.',
+          ? 'Mafia, wake up. Open your eyes, use hand signs, and pick your target.'
+          : 'Mafia, wake up. Pick your target.',
+      sleepAudioRo: 'Mafia, go back to sleep.',
       durationSec: settings.mafiaNightSeconds,
       isPhantom: false,
     });
@@ -113,7 +113,7 @@ export function buildNightSteps(state: GameState): NightStep[] {
 
       for (const p of aliveWithRole) {
         const idx = hadMultiple ? (p.instanceIndex ?? 1) : undefined;
-        const suffix = idx ? ` numărul ${idx}` : '';
+        const suffix = idx ? ` number ${idx}` : '';
         const label = idx ? `${def.name} #${idx}` : def.name;
         steps.push({
           id: `n${nightNumber}-${roleId}${idx ? `-${idx}` : ''}`,
@@ -121,9 +121,9 @@ export function buildNightSteps(state: GameState): NightStep[] {
           instanceIndex: idx,
           label,
           wakeAudioRo: idx
-            ? `${def.name}${suffix} se trezește și își face alegerea.`
+            ? `${def.name}${suffix}, wake up. Make your choice.`
             : def.narratorWakeRo,
-          sleepAudioRo: idx ? `${def.name}${suffix} adoarme.` : def.narratorSleepRo,
+          sleepAudioRo: idx ? `${def.name}${suffix}, go back to sleep.` : def.narratorSleepRo,
           durationSec: settings.roleNightSeconds,
           isPhantom: false,
         });
@@ -154,7 +154,7 @@ export function buildNightSteps(state: GameState): NightStep[] {
 
     for (const p of aliveSK) {
       const idx = hadMultiple ? (p.instanceIndex ?? 1) : undefined;
-      const suffix = idx ? ` numărul ${idx}` : '';
+      const suffix = idx ? ` number ${idx}` : '';
       const label = idx ? `${def.name} #${idx}` : def.name;
       steps.push({
         id: `n${nightNumber}-serial_killer${idx ? `-${idx}` : ''}`,
@@ -162,9 +162,9 @@ export function buildNightSteps(state: GameState): NightStep[] {
         instanceIndex: idx,
         label,
         wakeAudioRo: idx
-          ? `Serial Killer${suffix} se trezește și își alege victima.`
+          ? `Serial Killer${suffix}, wake up. Choose your target.`
           : def.narratorWakeRo,
-        sleepAudioRo: idx ? `Serial Killer${suffix} adoarme.` : def.narratorSleepRo,
+        sleepAudioRo: idx ? `Serial Killer${suffix}, go back to sleep.` : def.narratorSleepRo,
         durationSec: settings.roleNightSeconds,
         isPhantom: false,
       });

@@ -229,7 +229,7 @@ export function HomeScreen({ connected, onCreate, onJoin, error, clearError }: P
           </div>
           <div className="rounded-xl bg-stone-900/60 border border-stone-800/80 px-2 py-3">
             <div className="text-base leading-none mb-1">🎙️</div>
-            <div className="font-semibold text-stone-200">Narator RO</div>
+            <div className="font-semibold text-stone-200">Narator EN</div>
             <div>+ OLED noaptea</div>
           </div>
         </div>

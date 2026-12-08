@@ -26,7 +26,7 @@ import {
   type PresetMode,
   type RoleId,
 } from '@nocturn/engine';
-import { audioEngine } from '../lib/audio';
+import { audioEngine, type VoiceOption } from '../lib/audio';
 import { emitAck } from '../lib/socket';
 import { factionBadgeClasses } from '../lib/ui';
 import {
@@ -64,6 +64,16 @@ export function LobbyScreen({
   const [showCustomizer, setShowCustomizer] = useState(false);
   const [custTab, setCustTab] = useState<'avatar' | 'house'>('avatar');
   const [starting, setStarting] = useState(false);
+  const [voices, setVoices] = useState<VoiceOption[]>(() => audioEngine.getEnglishVoices());
+  const [selectedVoice, setSelectedVoice] = useState<string>(() =>
+    audioEngine.getPreferredVoiceName(),
+  );
+
+  useEffect(() => {
+    return audioEngine.onVoicesChange(() => {
+      setVoices(audioEngine.getEnglishVoices());
+    });
+  }, []);
 
   // Build scannable LAN QR link if opened via localhost
   useEffect(() => {
@@ -621,7 +631,7 @@ export function LobbyScreen({
                   </label>
 
                   <label className="flex items-center justify-between py-1">
-                    <span className="text-stone-300">Voce Narator Audio (RO)</span>
+                    <span className="text-stone-300">Voce Narator Audio (English)</span>
                     <input
                       type="checkbox"
                       disabled={!isHost}
@@ -630,6 +640,37 @@ export function LobbyScreen({
                       className="accent-amber-500 w-4 h-4"
                     />
                   </label>
+
+                  {settings.narratorVoice && (
+                    <div className="rounded-xl bg-black/45 border border-stone-800 p-2.5 space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] text-stone-400">Voce pe acest telefon</span>
+                        <button
+                          type="button"
+                          onClick={() => audioEngine.testVoice()}
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-200 hover:bg-amber-500/30 active:scale-95 transition"
+                        >
+                          <Volume2 className="w-3 h-3" />
+                          Testează vocea
+                        </button>
+                      </div>
+                      <select
+                        value={selectedVoice}
+                        onChange={(e) => {
+                          setSelectedVoice(e.target.value);
+                          audioEngine.setPreferredVoiceName(e.target.value);
+                        }}
+                        className="w-full bg-stone-950 border border-stone-700 rounded-lg px-2.5 py-1.5 text-[11px] text-stone-200"
+                      >
+                        <option value="">Auto — cea mai clară voce EN</option>
+                        {voices.map((v) => (
+                          <option key={v.name} value={v.name}>
+                            {v.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
 
                   <label className="flex items-center justify-between py-1">
                     <span className="text-stone-300">Ploaie ambientală noaptea (anti-leak)</span>

@@ -138,7 +138,7 @@ export function RoleRevealScreen({ view }: Props) {
                   </h3>
                   {me.instanceIndex && (
                     <p className="text-xs text-amber-300 font-semibold">
-                      Te vei trezi separat, când naratorul strigă „{def.name} numărul {me.instanceIndex}”!
+                      Te vei trezi separat, când naratorul strigă „{def.name} number {me.instanceIndex}”!
                     </p>
                   )}
                   <p className="text-sm text-stone-300">{def.shortSummaryRo}</p>

@@ -2,12 +2,122 @@ import type { GameState } from '@nocturn/engine';
 
 type CueSound = GameState['audioCueSound'];
 
+const VOICE_STORAGE_KEY = 'nocturn_narrator_voice_v1';
+
+// Exclude novelty / robotic / hard-to-understand voices
+const BLOCKED_VOICE_KEYWORDS = [
+  'albert',
+  'bad news',
+  'bahh',
+  'bells',
+  'boing',
+  'bubbles',
+  'cellos',
+  'deranged',
+  'espeak',
+  'fred',
+  'good news',
+  'hysterical',
+  'jester',
+  'junior',
+  'kathy',
+  'organ',
+  'ralph',
+  'superstar',
+  'trinoids',
+  'whisper',
+  'wobble',
+  'zarvox',
+  'eddy',
+  'flo',
+  'grandma',
+  'grandpa',
+  'reed',
+  'rocko',
+  'sandy',
+  'shelley',
+];
+
+// Highest clarity, natural, universally understood English narrator voices across iOS, Android, Windows, macOS, Chrome
+const PREFERRED_VOICE_PATTERNS: ReadonlyArray<[RegExp, number]> = [
+  [/google us english/i, 120],
+  [/google uk english (male|female)/i, 115],
+  [/microsoft (aria|guy|jenny|andrew|emma|brian|ryan|sonia).*natural/i, 118],
+  [/microsoft (aria|guy|jenny|ryan|sonia)/i, 108],
+  [/\b(samantha|daniel|ava|allison|alex|serena|karen|moira)\b.*(enhanced|premium)/i, 116],
+  [/\b(samantha|daniel|ava|allison|alex|serena)\b/i, 102],
+  [/natural|neural|online/i, 85],
+  [/enhanced|premium/i, 80],
+  [/microsoft (zira|david|mark|george|hazel)/i, 65],
+];
+
+function scoreEnglishVoice(v: SpeechSynthesisVoice): number {
+  const lang = v.lang.toLowerCase();
+  if (!lang.startsWith('en')) return -1;
+  const nameLower = v.name.toLowerCase();
+  if (BLOCKED_VOICE_KEYWORDS.some((kw) => nameLower.includes(kw))) return -1;
+
+  let score = 20;
+  // Favor clear standard US/UK accents understood by everyone
+  if (lang === 'en-us' || lang === 'en_us') score += 30;
+  else if (lang === 'en-gb' || lang === 'en_gb') score += 26;
+  else if (lang === 'en-ca' || lang === 'en-au' || lang === 'en-ie') score += 16;
+
+  for (const [pattern, bonus] of PREFERRED_VOICE_PATTERNS) {
+    if (pattern.test(v.name)) {
+      score += bonus;
+      break;
+    }
+  }
+
+  if (v.default) score += 5;
+  return score;
+}
+
+export interface VoiceOption {
+  name: string;
+  lang: string;
+  label: string;
+}
+
 class NocturnAudioEngine {
   private ctx: AudioContext | null = null;
   private rainGain: GainNode | null = null;
   private rainSource: AudioBufferSourceNode | null = null;
   private rainRunning = false;
-  private roVoice: SpeechSynthesisVoice | null = null;
+  private bestEnVoice: SpeechSynthesisVoice | null = null;
+  private rankedEnVoices: SpeechSynthesisVoice[] = [];
+  private preferredVoiceName: string = '';
+  private listeners = new Set<() => void>();
+  private initializedListeners = false;
+
+  constructor() {
+    try {
+      this.preferredVoiceName = localStorage.getItem(VOICE_STORAGE_KEY) ?? '';
+    } catch {
+      this.preferredVoiceName = '';
+    }
+  }
+
+  private ensureVoiceListener(): void {
+    if (this.initializedListeners || typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      return;
+    }
+    this.initializedListeners = true;
+    window.speechSynthesis.addEventListener?.('voiceschanged', () => {
+      this.loadVoices();
+      this.listeners.forEach((fn) => fn());
+    });
+  }
+
+  public onVoicesChange(cb: () => void): () => void {
+    this.ensureVoiceListener();
+    this.loadVoices();
+    this.listeners.add(cb);
+    return () => {
+      this.listeners.delete(cb);
+    };
+  }
 
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
@@ -26,6 +136,7 @@ class NocturnAudioEngine {
 
   public unlock(): void {
     this.ensureContext();
+    this.ensureVoiceListener();
     this.loadVoices();
   }
 
@@ -33,22 +144,72 @@ class NocturnAudioEngine {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     const voices = window.speechSynthesis.getVoices();
     if (!voices.length) return;
-    this.roVoice =
-      voices.find((v) => v.lang.toLowerCase() === 'ro-ro') ??
-      voices.find((v) => v.lang.toLowerCase().startsWith('ro')) ??
-      null;
+
+    const scored = voices
+      .map((voice) => ({ voice, score: scoreEnglishVoice(voice) }))
+      .filter((entry) => entry.score >= 0)
+      .sort((a, b) => b.score - a.score);
+
+    // Deduplicate identical names
+    const seen = new Set<string>();
+    this.rankedEnVoices = [];
+    for (const { voice } of scored) {
+      if (seen.has(voice.name)) continue;
+      seen.add(voice.name);
+      this.rankedEnVoices.push(voice);
+    }
+
+    this.bestEnVoice = this.rankedEnVoices[0] ?? null;
+  }
+
+  public getEnglishVoices(): VoiceOption[] {
+    this.ensureVoiceListener();
+    this.loadVoices();
+    return this.rankedEnVoices.slice(0, 12).map((v) => ({
+      name: v.name,
+      lang: v.lang,
+      label: `${v.name.replace(/Microsoft |Google /i, '').replace(/ Online \(Natural\)/i, ' ★')} (${v.lang})`,
+    }));
+  }
+
+  public getPreferredVoiceName(): string {
+    return this.preferredVoiceName;
+  }
+
+  public setPreferredVoiceName(name: string): void {
+    this.preferredVoiceName = name;
+    try {
+      if (!name) localStorage.removeItem(VOICE_STORAGE_KEY);
+      else localStorage.setItem(VOICE_STORAGE_KEY, name);
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  public testVoice(): void {
+    this.unlock();
+    this.playSound('bell_step');
+    this.speak('Night 1. The town goes to sleep. Everyone, close your eyes. Mafia, wake up.');
   }
 
   public speak(text: string): void {
     if (typeof window === 'undefined' || !('speechSynthesis' in window) || !text.trim()) return;
     try {
+      this.ensureVoiceListener();
       this.loadVoices();
       window.speechSynthesis.cancel();
+
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'ro-RO';
-      if (this.roVoice) utter.voice = this.roVoice;
-      utter.rate = 0.94;
-      utter.pitch = 0.92;
+      const chosen =
+        (this.preferredVoiceName
+          ? this.rankedEnVoices.find((v) => v.name === this.preferredVoiceName)
+          : null) ?? this.bestEnVoice;
+
+      utter.lang = chosen?.lang || 'en-US';
+      if (chosen) utter.voice = chosen;
+      // Clear, steady, easy-to-follow pace for everyone listening on a phone speaker
+      utter.rate = 0.88;
+      utter.pitch = 0.98;
       utter.volume = 1;
       window.speechSynthesis.speak(utter);
     } catch {
@@ -76,7 +237,6 @@ class NocturnAudioEngine {
         const bufferSize = ctx.sampleRate * 4;
         const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const data = buffer.getChannelData(0);
-        // Smooth pink/brown noise approximation for gentle rain sound
         let b0 = 0;
         let b1 = 0;
         let b2 = 0;
