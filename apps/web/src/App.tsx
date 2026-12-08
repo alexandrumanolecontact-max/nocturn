@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ClientGameView } from '@nocturn/engine';
-import { Volume2, VolumeX, WifiOff } from 'lucide-react';
+import { LogOut, Volume2, VolumeX, WifiOff } from 'lucide-react';
 import { audioEngine } from './lib/audio';
 import { emitAck, getSocket, loadSavedSession, saveSession } from './lib/socket';
 import { HomeScreen } from './components/HomeScreen';
@@ -24,6 +24,7 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [drawer, setDrawer] = useState<ActiveDrawer>('none');
+  const [confirmExit, setConfirmExit] = useState(false);
   const [narratorOverride, setNarratorOverride] = useState<boolean | null>(null);
 
   // Local instant-response buffers for Will, Death Note, and private claim notes
@@ -201,6 +202,7 @@ export function App() {
     saveSession(null);
     setView(null);
     setDrawer('none');
+    setConfirmExit(false);
     setNarratorOverride(null);
     window.history.replaceState({}, '', '/');
   };
@@ -267,23 +269,33 @@ export function App() {
         </div>
       )}
 
-      {/* Floating subtle audio toggle during active non-OLED phases */}
+      {/* Floating top-right audio + exit controls during active non-OLED phases */}
       {showBottomBar && (
-        <button
-          type="button"
-          onClick={() => {
-            audioEngine.unlock();
-            setNarratorOverride(!narratorActive);
-          }}
-          title="Pornește / oprește Naratorul Audio pe acest telefon"
-          className={`fixed top-3 right-3 z-30 p-2 rounded-full border backdrop-blur-md transition ${
-            narratorActive
-              ? 'bg-amber-500/20 border-amber-500/40 text-amber-200'
-              : 'bg-black/50 border-stone-800 text-stone-500'
-          }`}
-        >
-          {narratorActive ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-        </button>
+        <div className="fixed top-3 right-3 z-30 flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              audioEngine.unlock();
+              setNarratorOverride(!narratorActive);
+            }}
+            title="Pornește / oprește Naratorul Audio pe acest telefon"
+            className={`p-2 rounded-full border backdrop-blur-md transition ${
+              narratorActive
+                ? 'bg-amber-500/20 border-amber-500/40 text-amber-200'
+                : 'bg-black/50 border-stone-800 text-stone-500'
+            }`}
+          >
+            {narratorActive ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setConfirmExit(true)}
+            title="Ieși din meci (oprește jocul pentru toți)"
+            className="p-2 rounded-full border backdrop-blur-md bg-black/55 border-stone-700/90 text-stone-300 hover:text-red-300 hover:border-red-500/50 transition"
+          >
+            <LogOut className="w-4 h-4" />
+          </button>
+        </div>
       )}
 
       {/* Toast */}
@@ -304,12 +316,18 @@ export function App() {
         />
       )}
 
-      {view.phase === 'role_reveal' && <RoleRevealScreen view={view} />}
+      {view.phase === 'role_reveal' && (
+        <RoleRevealScreen view={view} onRequestExit={() => setConfirmExit(true)} />
+      )}
 
       {(view.phase === 'pre_night' ||
         view.phase === 'night_intro' ||
         view.phase === 'night_step') && (
-        <NightScreen view={view} onOpenWill={() => setDrawer('will')} />
+        <NightScreen
+          view={view}
+          onOpenWill={() => setDrawer('will')}
+          onRequestExit={() => setConfirmExit(true)}
+        />
       )}
 
       {view.phase === 'morning' && (
@@ -353,6 +371,47 @@ export function App() {
       )}
 
       {drawer === 'role' && <RoleModal view={view} onClose={() => setDrawer('none')} />}
+
+      {/* Confirm Exit Match Modal */}
+      {confirmExit && view.phase !== 'lobby' && view.phase !== 'game_over' && (
+        <div
+          className="fixed inset-0 z-50 bg-black/82 backdrop-blur-sm flex items-center justify-center p-5"
+          onClick={() => setConfirmExit(false)}
+        >
+          <div
+            className="w-full max-w-sm card-noir rounded-3xl p-6 border-red-500/45 space-y-4 animate-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="text-center space-y-2">
+              <div className="w-12 h-12 rounded-full mx-auto bg-red-950/80 border border-red-500/50 flex items-center justify-center">
+                <LogOut className="w-5 h-5 text-red-300" />
+              </div>
+              <h3 className="font-display text-xl font-bold text-stone-100">
+                Ieși din meci?
+              </h3>
+              <p className="text-xs text-stone-300 leading-relaxed">
+                Dacă ieși acum, <strong>jocul se va termina imediat</strong> pentru toți jucătorii din cameră și se vor dezvălui rolurile.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => setConfirmExit(false)}
+                className="py-3 rounded-xl bg-stone-900 border border-stone-700 text-stone-200 text-xs font-semibold hover:border-stone-500"
+              >
+                Rămân
+              </button>
+              <button
+                type="button"
+                onClick={handleLeave}
+                className="py-3 rounded-xl bg-red-800 border border-red-500/60 text-red-50 text-xs font-bold hover:bg-red-700"
+              >
+                Da, termină jocul
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

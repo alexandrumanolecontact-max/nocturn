@@ -18,6 +18,7 @@ export function GameOverScreen({ view, onLeave }: Props) {
 
   if (!winResult) return null;
 
+  const isAborted = winResult.winner === 'draw' && winResult.headlineRo === 'Meci oprit';
   const isJesterWin = winResult.winner === 'jester';
   const iWon =
     winResult.winningPlayerIds.includes(me.id) ||
@@ -39,9 +40,13 @@ export function GameOverScreen({ view, onLeave }: Props) {
       <div className="max-w-6xl mx-auto space-y-5 animate-card">
         {/* Victory Banner */}
         <section className={`rounded-3xl p-6 text-center space-y-2.5 border-2 max-w-2xl mx-auto ${bannerTone}`}>
-          <Trophy className="w-9 h-9 mx-auto text-amber-300" />
+          {isAborted ? (
+            <LogOut className="w-8 h-8 mx-auto text-stone-300" />
+          ) : (
+            <Trophy className="w-9 h-9 mx-auto text-amber-300" />
+          )}
           <div className="text-[11px] uppercase tracking-[0.28em] font-bold text-amber-300">
-            {iWon ? '✨ AI CÂȘTIGAT! ✨' : 'Sfârșitul Meciului'}
+            {isAborted ? 'Joc întrerupt' : iWon ? '✨ AI CÂȘTIGAT! ✨' : 'Sfârșitul Meciului'}
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
             {winResult.headlineRo}

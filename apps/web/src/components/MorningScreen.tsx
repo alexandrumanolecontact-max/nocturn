@@ -47,7 +47,7 @@ export function MorningScreen({ view, onAppendWill }: Props) {
     <div className="min-h-dvh bg-morning px-4 pt-5 pb-28">
       <div className="max-w-6xl mx-auto space-y-4">
         {/* Header */}
-        <div className="text-center space-y-0.5 pr-8 sm:pr-0">
+        <div className="text-center space-y-0.5 px-16 sm:px-0">
           <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold">
             <Sun className="w-4 h-4" />
             Dimineața · Ziua {dayNumber}

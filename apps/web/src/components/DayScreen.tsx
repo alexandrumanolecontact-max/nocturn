@@ -78,7 +78,7 @@ export function DayScreen({ view }: Props) {
     <div className="min-h-dvh bg-morning px-4 pt-4 pb-28">
       <div className="max-w-6xl mx-auto space-y-4">
         {/* Top Phase Header */}
-        <header className="flex items-center justify-between gap-2 pr-11">
+        <header className="flex items-center justify-between gap-2 pr-22">
           <div>
             <div className="text-[11px] uppercase tracking-[0.22em] text-amber-400 font-semibold">
               Ziua {dayNumber} · {alivePlayers.length} în viață

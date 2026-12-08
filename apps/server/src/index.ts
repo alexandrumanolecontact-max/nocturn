@@ -126,8 +126,9 @@ io.on('connection', (socket) => {
     safe(() => {
       const meta = socketMeta.get(socket.id);
       if (meta) {
-        rooms.leaveRoom(meta.roomCode, meta.playerId);
+        // Delete leaving socket metadata first so it won't receive the game_over broadcast
         socketMeta.delete(socket.id);
+        rooms.leaveRoom(meta.roomCode, meta.playerId);
       }
     }, ack);
   });

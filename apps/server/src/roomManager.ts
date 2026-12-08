@@ -74,6 +74,7 @@ interface RoomEntry {
   state: GameState;
   timer: NodeJS.Timeout | null;
   lastActivityAt: number;
+  leaverIds: Set<string>;
 }
 
 export type BroadcastFn = (roomCode: string, getView: (playerId: string) => ClientGameView) => void;
@@ -280,7 +281,12 @@ export class RoomManager {
       audioCueSound: 'none',
     };
 
-    this.rooms.set(code, { state, timer: null, lastActivityAt: Date.now() });
+    this.rooms.set(code, {
+      state,
+      timer: null,
+      lastActivityAt: Date.now(),
+      leaverIds: new Set(),
+    });
     return { roomCode: code, playerId: host.id, sessionToken: host.sessionToken };
   }
 
@@ -292,9 +298,11 @@ export class RoomManager {
     const entry = this.getEntry(roomCode);
     const { state } = entry;
 
-    // 1. Reconnect by session token (works in ANY phase!)
+    // 1. Reconnect by session token (works in ANY phase, unless explicitly exited!)
     if (sessionToken) {
-      const existing = state.players.find((p) => p.sessionToken === sessionToken);
+      const existing = state.players.find(
+        (p) => p.sessionToken === sessionToken && !entry.leaverIds.has(p.id),
+      );
       if (existing) {
         existing.connected = true;
         this.emitRoom(state.roomCode);
@@ -310,9 +318,13 @@ export class RoomManager {
     const name = rawName.trim().slice(0, 20);
     if (name.length < 2) throw new Error('Numele trebuie să aibă cel puțin 2 caractere.');
 
-    // 2. Reconnect by exact name if disconnected mid-game
+    // 2. Reconnect by exact name if disconnected mid-game (unless explicitly exited!)
     const disconnectedMatch = state.players.find(
-      (p) => !p.connected && !p.isBot && p.name.toLowerCase() === name.toLowerCase(),
+      (p) =>
+        !p.connected &&
+        !p.isBot &&
+        !entry.leaverIds.has(p.id) &&
+        p.name.toLowerCase() === name.toLowerCase(),
     );
     if (disconnectedMatch) {
       disconnectedMatch.connected = true;
@@ -362,21 +374,64 @@ export class RoomManager {
     const idx = state.players.findIndex((p) => p.id === playerId);
     if (idx === -1) return;
 
-    if (state.phase === 'lobby') {
-      const wasHost = state.players[idx].isHost;
+    const leaving = state.players[idx];
+    const wasHost = leaving.isHost;
+
+    if (state.phase === 'lobby' || state.phase === 'game_over') {
       state.players.splice(idx, 1);
-      if (state.players.filter((p) => !p.isBot).length === 0) {
+      entry.leaverIds.delete(playerId);
+      if (state.players.filter((p) => !p.isBot && !entry.leaverIds.has(p.id)).length === 0) {
         this.clearTimer(entry);
         this.rooms.delete(state.roomCode);
         return;
       }
       if (wasHost) {
-        const nextHuman = state.players.find((p) => !p.isBot) ?? state.players[0];
+        const nextHuman =
+          state.players.find((p) => !p.isBot && !entry.leaverIds.has(p.id)) ?? state.players[0];
         if (nextHuman) nextHuman.isHost = true;
       }
-    } else {
-      state.players[idx].connected = false;
+      this.emitRoom(state.roomCode);
+      return;
     }
+
+    // Explicit exit DURING an active match -> immediately end the game for everyone!
+    leaving.connected = false;
+    leaving.isHost = false;
+    entry.leaverIds.add(leaving.id);
+
+    const remainingHumans = state.players.filter(
+      (p) => !p.isBot && !entry.leaverIds.has(p.id),
+    );
+    if (remainingHumans.length === 0) {
+      this.clearTimer(entry);
+      this.rooms.delete(state.roomCode);
+      return;
+    }
+
+    if (wasHost) {
+      const nextHost =
+        remainingHumans.find((p) => p.connected) ?? remainingHumans[0];
+      nextHost.isHost = true;
+    }
+
+    this.clearTimer(entry);
+    state.paused = false;
+    state.phase = 'game_over';
+    state.trial = null;
+    state.nominations = {};
+    state.timeline.push({
+      phase: state.dayNumber >= state.nightNumber && state.dayNumber > 0 ? 'day' : 'night',
+      number: Math.max(1, state.dayNumber, state.nightNumber),
+      eventsRo: [`🚪 ${leaving.name} a părăsit jocul — meciul a fost oprit.`],
+    });
+    state.winResult = {
+      winner: 'draw',
+      headlineRo: 'Meci oprit',
+      reasonRo: `${leaving.name} a ieșit din joc — meciul s-a încheiat pentru toți jucătorii.`,
+      winningPlayerIds: [],
+      extraWinners: [],
+    };
+    this.setCue(state, `Game ended. ${leaving.name} left the match.`, 'gong_wake');
     this.emitRoom(state.roomCode);
   }
 
@@ -1371,6 +1426,13 @@ export class RoomManager {
     state.timeline = [];
     state.winResult = null;
     state.paused = false;
+
+    // Remove players who explicitly exited the previous match
+    if (entry.leaverIds.size > 0) {
+      state.players = state.players.filter((p) => !entry.leaverIds.has(p.id));
+      entry.leaverIds.clear();
+    }
+
     state.slots = getBalanceSummary(state.players.length, state.settings).slots;
 
     for (const p of state.players) {

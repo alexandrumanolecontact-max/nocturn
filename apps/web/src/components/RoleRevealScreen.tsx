@@ -4,6 +4,7 @@ import {
   Compass,
   Eye,
   EyeOff,
+  LogOut,
   RotateCw,
   ShieldAlert,
   SkipForward,
@@ -24,6 +25,7 @@ import { factionBadgeClasses, factionLabelRo, roleLabel } from '../lib/ui';
 
 interface Props {
   view: ClientGameView;
+  onRequestExit: () => void;
 }
 
 type Stage = 'ready_to_spin' | 'spinning' | 'landed' | 'revealed' | 'hidden';
@@ -109,7 +111,7 @@ function shortWheelName(role: RoleId): string {
 
 const COMPASS_NOTCHES = 36;
 
-export function RoleRevealScreen({ view }: Props) {
+export function RoleRevealScreen({ view, onRequestExit }: Props) {
   const { me, players, roomCode, slots } = view;
   const myRole = me.role;
 
@@ -301,8 +303,16 @@ export function RoleRevealScreen({ view }: Props) {
         }}
       />
 
-      {/* Top Header + subtle audio toggle */}
+      {/* Top Header + subtle exit & audio toggles */}
       <div className="relative z-10 max-w-md w-full mx-auto text-center space-y-1">
+        <button
+          type="button"
+          onClick={onRequestExit}
+          className="absolute left-0 top-0 p-2 rounded-full bg-black/45 border border-stone-800/90 text-stone-400 hover:text-red-300 hover:border-red-500/45 transition"
+          title="Ieși din meci (oprește jocul pentru toți)"
+        >
+          <LogOut className="w-4 h-4" />
+        </button>
         <button
           type="button"
           onClick={() => setSfxOn((s) => !s)}

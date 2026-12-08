@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   Check,
   FileText,
+  LogOut,
   Moon,
   Pause,
   Play,
@@ -19,9 +20,10 @@ import { TownSquare } from './TownSquare';
 interface Props {
   view: ClientGameView;
   onOpenWill: () => void;
+  onRequestExit: () => void;
 }
 
-export function NightScreen({ view, onOpenWill }: Props) {
+export function NightScreen({ view, onOpenWill, onRequestExit }: Props) {
   const { me, players, phase, nightNumber, currentNightStep, noKillTonight } = view;
   const seconds = useCountdown(
     view.phaseEndsAt,
@@ -47,7 +49,7 @@ export function NightScreen({ view, onOpenWill }: Props) {
     const aliveList = players.filter((p) => p.alive);
     const readyAlive = aliveList.filter((p) => p.ready).length;
     return (
-      <div className="min-h-dvh bg-noir px-4 pt-5 pb-28">
+      <div className="min-h-dvh bg-noir px-4 pt-14 lg:pt-6 pb-28">
         <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           {/* Dusk Town Square: everyone enters their cottages */}
           <div className="lg:col-span-7">
@@ -155,28 +157,36 @@ export function NightScreen({ view, onOpenWill }: Props) {
           </p>
         </div>
 
-        {me.isHost ? (
-          <div className="flex items-center gap-4 text-[11px] text-neutral-700">
-            <button
-              type="button"
-              onClick={() => void emitAck('host:pause')}
-              className="px-3 py-1.5 rounded-lg border border-neutral-900 hover:text-neutral-400 inline-flex items-center gap-1"
-            >
-              {view.paused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
-              {view.paused ? 'Reia' : 'Pauză'}
-            </button>
-            <button
-              type="button"
-              onClick={() => void emitAck('host:skip')}
-              className="px-3 py-1.5 rounded-lg border border-neutral-900 hover:text-neutral-400 inline-flex items-center gap-1"
-            >
-              <SkipForward className="w-3 h-3" />
-              Skip fază
-            </button>
-          </div>
-        ) : (
-          <div className="h-6" />
-        )}
+        <div className="flex items-center gap-3 text-[11px] text-neutral-700">
+          {me.isHost && (
+            <>
+              <button
+                type="button"
+                onClick={() => void emitAck('host:pause')}
+                className="px-3 py-1.5 rounded-lg border border-neutral-900 hover:text-neutral-400 inline-flex items-center gap-1"
+              >
+                {view.paused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
+                {view.paused ? 'Reia' : 'Pauză'}
+              </button>
+              <button
+                type="button"
+                onClick={() => void emitAck('host:skip')}
+                className="px-3 py-1.5 rounded-lg border border-neutral-900 hover:text-neutral-400 inline-flex items-center gap-1"
+              >
+                <SkipForward className="w-3 h-3" />
+                Skip fază
+              </button>
+            </>
+          )}
+          <button
+            type="button"
+            onClick={onRequestExit}
+            className="px-3 py-1.5 rounded-lg border border-neutral-900 hover:text-red-400/80 inline-flex items-center gap-1"
+          >
+            <LogOut className="w-3 h-3" />
+            Ieși
+          </button>
+        </div>
       </div>
     );
   }
@@ -243,8 +253,18 @@ export function NightScreen({ view, onOpenWill }: Props) {
               </h2>
             </div>
           </div>
-          <div className="font-mono text-2xl font-bold text-amber-400/90">
-            {view.paused ? '⏸' : `${seconds}s`}
+          <div className="flex items-center gap-2">
+            <div className="font-mono text-2xl font-bold text-amber-400/90">
+              {view.paused ? '⏸' : `${seconds}s`}
+            </div>
+            <button
+              type="button"
+              onClick={onRequestExit}
+              title="Ieși din meci"
+              className="p-1.5 rounded-lg border border-stone-800 text-stone-500 hover:text-red-400"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
 
