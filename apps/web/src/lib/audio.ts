@@ -380,6 +380,61 @@ class NocturnAudioEngine {
       }
     }
   }
+
+  public vibrateTick(ms = 9): void {
+    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+      try {
+        navigator.vibrate(ms);
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  private lastTickAt = 0;
+
+  /** Crisp wooden/brass roulette peg click (pitch shifts deeper as the wheel slows down). */
+  public playWheelTick(progress: number): void {
+    const nowMs = performance.now();
+    if (nowMs - this.lastTickAt < 32) return;
+    this.lastTickAt = nowMs;
+
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const baseFreq = 1180 - progress * 460;
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(baseFreq, t);
+    osc.frequency.exponentialRampToValueAtTime(190, t + 0.032);
+
+    const vol = 0.055 + progress * 0.065;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.003);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.038);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + 0.042);
+  }
+
+  /** Satisfying mechanical spin-launch cue when pulling the wheel. */
+  public playWheelSpinStart(): void {
+    this.unlock();
+    this.playTone(220, 0, 0.14, 'triangle', 0.09, 540);
+    this.playTone(330, 0.06, 0.16, 'sine', 0.06, 720);
+  }
+
+  /** Faction-neutral dramatic jackpot chime (identical for Town/Mafia/Neutral — zero info leak!). */
+  public playWheelWin(): void {
+    this.playTone(392, 0, 0.45, 'triangle', 0.11);
+    this.playTone(587.3, 0.09, 0.55, 'sine', 0.11);
+    this.playTone(784, 0.18, 0.9, 'triangle', 0.13);
+    this.playTone(1174.6, 0.28, 0.85, 'sine', 0.07);
+  }
 }
 
 export const audioEngine = new NocturnAudioEngine();
