@@ -20,25 +20,36 @@ interface Props {
 
 type WalkStage = 'inside' | 'walking_out' | 'outside' | 'walking_in';
 
-const TREE_SPOTS: ReadonlyArray<[number, number, number]> = [
-  [6, 11, 0.9],
-  [18, 6, 0.72],
-  [82, 6, 0.78],
-  [94, 12, 0.92],
-  [4, 48, 0.75],
-  [96, 48, 0.75],
-  [6, 87, 0.92],
-  [93, 88, 0.88],
+const FIREFLIES: ReadonlyArray<[number, number, string, number]> = [
+  [20, 26, '0s', 1],
+  [78, 24, '1.1s', 0.9],
+  [30, 72, '2.2s', 1.1],
+  [72, 69, '0.7s', 0.85],
+  [50, 17, '1.8s', 1],
+  [14, 52, '2.9s', 0.8],
+  [86, 51, '1.4s', 0.95],
+  [41, 84, '3.3s', 0.85],
+  [61, 31, '0.4s', 0.75],
 ];
 
-const FIREFLIES: ReadonlyArray<[number, number, string]> = [
-  [24, 28, '0s'],
-  [74, 30, '1.1s'],
-  [33, 68, '2.2s'],
-  [68, 64, '0.7s'],
-  [50, 22, '1.8s'],
-  [18, 52, '2.9s'],
-  [81, 51, '1.4s'],
+const AUTUMN_LEAVES: ReadonlyArray<[number, number, string, string]> = [
+  [14, 10, '0s', '#d97706'],
+  [36, 4, '2.8s', '#ea580c'],
+  [64, 8, '1.4s', '#eab308'],
+  [84, 14, '4.5s', '#b91c1c'],
+  [25, 38, '5.9s', '#f59e0b'],
+  [76, 42, '3.2s', '#c2410c'],
+];
+
+const JESTER_CONFETTI: ReadonlyArray<[number, string, string]> = [
+  [12, '0s', '#c084fc'],
+  [24, '0.6s', '#facc15'],
+  [36, '1.2s', '#f472b6'],
+  [48, '0.3s', '#a855f7'],
+  [60, '1.7s', '#fde047'],
+  [72, '0.9s', '#ec4899'],
+  [84, '1.4s', '#38bdf8'],
+  [53, '2.1s', '#c084fc'],
 ];
 
 export const TownSquare: React.FC<Props> = ({
@@ -64,7 +75,7 @@ export const TownSquare: React.FC<Props> = ({
 
   const n = players.length;
 
-  // Trigger authentic Town of Salem house exit (dawn) and house entry (dusk) animations!
+  // Authentic Town of Salem walk-out at dawn and walk-in at dusk!
   const [walkStage, setWalkStage] = useState<WalkStage>(() =>
     mood === 'dawn' ? 'inside' : 'outside',
   );
@@ -73,25 +84,25 @@ export const TownSquare: React.FC<Props> = ({
     const timers: number[] = [];
     if (mood === 'dawn') {
       setWalkStage('inside');
-      timers.push(window.setTimeout(() => setWalkStage('walking_out'), 120));
-      timers.push(window.setTimeout(() => setWalkStage('outside'), 1580));
+      timers.push(window.setTimeout(() => setWalkStage('walking_out'), 140));
+      timers.push(window.setTimeout(() => setWalkStage('outside'), 1620));
     } else if (mood === 'dusk') {
       setWalkStage('outside');
       timers.push(window.setTimeout(() => setWalkStage('walking_in'), 260));
-      timers.push(window.setTimeout(() => setWalkStage('inside'), 1720));
+      timers.push(window.setTimeout(() => setWalkStage('inside'), 1750));
     } else {
       setWalkStage('outside');
     }
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, [mood, dayNumber, nightNumber]);
 
-  // Smooth adaptive sizing from 1..24 players
-  const housePx = n <= 6 ? 68 : n <= 9 ? 58 : n <= 13 ? 49 : n <= 17 ? 42 : 36;
-  const charPx = n <= 6 ? 48 : n <= 9 ? 42 : n <= 13 ? 36 : n <= 17 ? 31 : 27;
-  const rxHouse = n <= 8 ? 38.5 : 41.2;
-  const ryHouse = n <= 8 ? 35.5 : 38.5;
-  const rxStand = n <= 8 ? 22.8 : n <= 13 ? 25.5 : 27.6;
-  const ryStand = n <= 8 ? 20.8 : n <= 13 ? 23.4 : 25.2;
+  // Adaptive sizing calibrated carefully to our hand-painted village clearing!
+  const housePx = n <= 5 ? 82 : n <= 8 ? 70 : n <= 11 ? 60 : n <= 15 ? 51 : 43;
+  const charPx = n <= 5 ? 54 : n <= 8 ? 46 : n <= 11 ? 40 : n <= 15 ? 35 : 29;
+  const rxHouse = n <= 9 ? 37.8 : 39.8;
+  const ryHouse = n <= 9 ? 36.2 : 38.2;
+  const rxStand = n <= 9 ? 23.0 : n <= 14 ? 25.2 : 27.0;
+  const ryStand = n <= 9 ? 22.0 : n <= 14 ? 24.0 : 25.6;
 
   const isJesterVictory = mood === 'victory' && winResult?.winner === 'jester';
   const jesterWinnerId = isJesterVictory ? winResult?.winningPlayerIds[0] : null;
@@ -103,17 +114,16 @@ export const TownSquare: React.FC<Props> = ({
   const lightsOn = mood === 'lobby' || mood === 'dusk';
   const doorsOpenForAlive = walkStage === 'walking_out' || walkStage === 'walking_in';
 
-  // Atmospheric ground palette per time of day
-  const bgGradient =
-    isJesterVictory
-      ? 'radial-gradient(circle at 50% 48%, #3c1e59 0%, #24123b 52%, #130921 100%)'
-      : mood === 'dusk'
-        ? 'radial-gradient(circle at 50% 42%, #293629 0%, #1c2420 55%, #11151c 100%)'
-        : mood === 'lobby'
-          ? 'radial-gradient(circle at 50% 46%, #2f432e 0%, #1f2e22 58%, #131c18 100%)'
-          : mood === 'dawn'
-            ? 'radial-gradient(circle at 50% 38%, #4d5a35 0%, #313d27 58%, #1d221c 100%)'
-            : 'radial-gradient(circle at 50% 48%, #4b6136 0%, #334527 60%, #1f2a1b 100%)';
+  // Seamless color-grading of the hand-painted village map for each time of day!
+  const mapFilter = isJesterVictory
+    ? 'hue-rotate(235deg) saturate(1.18) brightness(0.68) contrast(1.08)'
+    : mood === 'dusk'
+      ? 'brightness(0.56) saturate(0.88) contrast(1.12) hue-rotate(-14deg)'
+      : mood === 'lobby'
+        ? 'brightness(0.74) saturate(0.96) contrast(1.06)'
+        : mood === 'dawn'
+          ? 'brightness(0.95) sepia(0.18) saturate(1.15) contrast(1.04)'
+          : 'brightness(1.0) saturate(1.05) contrast(1.03)';
 
   const getPlayerCoords = (index: number) => {
     const safeN = Math.max(1, n);
@@ -124,19 +134,23 @@ export const TownSquare: React.FC<Props> = ({
     const hx = 50 + rxHouse * cos;
     const hy = 50 + ryHouse * sin;
 
-    // Doorstep sits slightly inward + slightly down from house center
-    const dx = 50 + (rxHouse - 5.2) * cos;
-    const dy = 50 + (ryHouse - 4.6) * sin + 2.8;
+    // Front doorstep sits right under the house's stone threshold
+    const dx = 50 + (rxHouse - 5.4) * cos;
+    const dy = 50 + (ryHouse - 4.8) * sin + 3.8;
 
-    // Dead body / tombstone sits partway down the player's path
-    const mx = 50 + (rxStand + (rxHouse - rxStand) * 0.42) * cos;
-    const my = 50 + (ryStand + (ryHouse - ryStand) * 0.42) * sin + 2.4;
+    // Mid-path (lobby stance & dead bodies / tombstones)
+    const mx = 50 + (rxStand + (rxHouse - rxStand) * 0.44) * cos;
+    const my = 50 + (ryStand + (ryHouse - ryStand) * 0.44) * sin + 2.4;
 
-    // Standing position in the town circle
+    // Outer edge of painted central cobblestone plaza where characters gather by day
     const sx = 50 + rxStand * cos;
-    const sy = 50 + ryStand * sin + 1.5;
+    const sy = 50 + ryStand * sin + 0.8;
 
-    return { hx, hy, dx, dy, mx, my, sx, sy, cos, sin };
+    // Stepping-stone endpoint right on the cobblestone rim
+    const px = 50 + 19.8 * cos;
+    const py = 50 + 19.0 * sin;
+
+    return { hx, hy, dx, dy, mx, my, sx, sy, px, py, cos, sin };
   };
 
   const isFreshlyDead = (p: PublicPlayerView): boolean => {
@@ -148,180 +162,193 @@ export const TownSquare: React.FC<Props> = ({
 
   return (
     <div
-      className={`relative w-full aspect-square max-w-[580px] mx-auto rounded-3xl overflow-hidden border border-amber-500/30 shadow-[0_18px_50px_rgba(0,0,0,0.65)] no-select ${className}`}
-      style={{ background: bgGradient }}
+      className={`relative w-full aspect-square max-w-[600px] mx-auto rounded-3xl overflow-hidden frame-salem bg-[#1a2417] no-select ${className}`}
     >
-      {/* Subtle top time-of-day atmospheric tint */}
+      {/* 1. HAND-PAINTED STORYBOOK SALEM VILLAGE MAP */}
+      <img
+        src="/art/village-map.jpg"
+        alt="Piața orașului Nocturn"
+        draggable={false}
+        className="absolute inset-0 w-full h-full object-cover transition-[filter] duration-1000 pointer-events-none"
+        style={{ filter: mapFilter }}
+      />
+
+      {/* Dynamic time-of-day atmospheric glaze & sunbeams */}
       {mood === 'dawn' && (
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 90% 45% at 50% 0%, rgba(251, 146, 60, 0.25), transparent 70%)',
-          }}
-        />
+        <>
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 95% 52% at 22% 0%, rgba(251, 146, 60, 0.34), transparent 72%), linear-gradient(180deg, rgba(253, 186, 116, 0.14) 0%, transparent 45%)',
+            }}
+          />
+          <div
+            className="pointer-events-none absolute -top-10 left-[12%] w-28 h-[130%] anim-tos-sunray"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(254, 240, 138, 0.25) 0%, rgba(251, 191, 36, 0.04) 65%, transparent 100%)',
+            }}
+          />
+          <div
+            className="pointer-events-none absolute -top-10 left-[40%] w-20 h-[120%] anim-tos-sunray"
+            style={{
+              animationDelay: '2.5s',
+              background:
+                'linear-gradient(180deg, rgba(254, 240, 138, 0.18) 0%, transparent 70%)',
+            }}
+          />
+        </>
       )}
+
       {mood === 'dusk' && (
+        <>
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 90% 50% at 50% 0%, rgba(157, 23, 77, 0.24), transparent 65%), radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.12) 28%, rgba(4, 7, 18, 0.62) 100%)',
+            }}
+          />
+          {/* Drifting low nocturnal mist */}
+          <div
+            className="pointer-events-none absolute inset-x-[-10%] bottom-0 h-1/2 anim-tos-mist"
+            style={{
+              background:
+                'radial-gradient(ellipse 65% 40% at 35% 75%, rgba(148, 163, 184, 0.22), transparent 70%), radial-gradient(ellipse 60% 35% at 70% 85%, rgba(203, 213, 225, 0.18), transparent 70%)',
+            }}
+          />
+        </>
+      )}
+
+      {mood === 'lobby' && (
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 90% 50% at 50% 0%, rgba(190, 24, 93, 0.2), transparent 65%), radial-gradient(circle at 50% 50%, transparent 45%, rgba(0, 0, 12, 0.55) 100%)',
+              'radial-gradient(circle at 50% 48%, rgba(251, 191, 36, 0.06) 20%, rgba(6, 10, 14, 0.45) 100%)',
           }}
         />
       )}
+
       {mood === 'day' && (
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 80% 40% at 30% 10%, rgba(253, 224, 71, 0.14), transparent 65%), radial-gradient(circle at 50% 50%, transparent 58%, rgba(8, 12, 8, 0.45) 100%)',
+              'radial-gradient(ellipse 80% 45% at 20% 8%, rgba(254, 243, 199, 0.16), transparent 65%), radial-gradient(circle at 50% 50%, transparent 56%, rgba(8, 12, 6, 0.38) 100%)',
           }}
         />
       )}
 
-      {/* Ground SVG: radiating dirt paths, cobblestone ring, center wooden Trial Platform / Gallows, pine trees */}
+      {/* Alive flickering warm glow over the painted wooden trial stage lantern! */}
+      <div
+        className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full anim-tos-candle"
+        style={{
+          left: '56.7%',
+          top: '43.4%',
+          width: lightsOn ? '13%' : '7%',
+          height: lightsOn ? '13%' : '7%',
+          background:
+            'radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(245, 158, 11, 0.42) 38%, transparent 72%)',
+        }}
+      />
+
+      {/* 2. DYNAMIC HAND-INKED COBBLESTONE STEPPING STONES (linking each house to center plaza!) */}
       <svg
         viewBox="0 0 100 100"
         className="absolute inset-0 w-full h-full pointer-events-none"
-        preserveAspectRatio="none"
       >
-        {/* Soft grass patches */}
-        <ellipse cx="50" cy="50" rx="45" ry="42" fill="rgba(255,255,255,0.025)" />
-        <ellipse cx="50" cy="50" rx="31" ry="28.5" fill="rgba(0,0,0,0.08)" />
-
-        {/* Radiating cobblestone/dirt paths from each house to center plaza */}
         {players.map((p, i) => {
-          const { hx, hy } = getPlayerCoords(i);
+          const { dx, dy, px, py } = getPlayerCoords(i);
+          const steps = 4;
           return (
-            <line
-              key={`path-${p.id}`}
-              x1={hx}
-              y1={hy + 2}
-              x2="50"
-              y2="50"
-              stroke={p.alive ? '#8a7558' : '#574e44'}
-              strokeWidth={n <= 10 ? 3.2 : 2.1}
-              strokeOpacity={p.alive ? 0.55 : 0.35}
-              strokeLinecap="round"
-            />
+            <g key={`stones-${p.id}`} opacity={p.alive ? 0.84 : 0.48}>
+              {Array.from({ length: steps }, (_, sIdx) => {
+                const t = (sIdx + 0.65) / (steps + 0.35);
+                const sx = px + (dx - px) * t;
+                const sy = py + (dy - py) * t;
+                const r = n <= 10 ? (sIdx % 2 === 0 ? 1.25 : 1.05) : 0.85;
+                return (
+                  <ellipse
+                    key={sIdx}
+                    cx={sx}
+                    cy={sy}
+                    rx={r * 1.15}
+                    ry={r * 0.85}
+                    fill={p.alive ? '#b8a88e' : '#736c62'}
+                    stroke="#2e241b"
+                    strokeWidth="0.32"
+                  />
+                );
+              })}
+            </g>
           );
         })}
-
-        {/* Outer dirt ring under the standing characters */}
-        <ellipse
-          cx="50"
-          cy="51"
-          rx={rxStand}
-          ry={ryStand}
-          fill="none"
-          stroke="#968162"
-          strokeWidth="5.2"
-          strokeOpacity="0.45"
-        />
-
-        {/* Central cobblestone square */}
-        <ellipse cx="50" cy="50.5" rx="14.5" ry="12.6" fill="#6b6761" stroke="#36322d" strokeWidth="0.9" />
-        <ellipse
-          cx="50"
-          cy="50.5"
-          rx="12.6"
-          ry="10.8"
-          fill="#7d7870"
-          stroke="#524d47"
-          strokeWidth="0.6"
-          strokeDasharray="2.5 1.8"
-        />
-
-        {/* Center Wooden Town Platform / Gallows (classic Salem centerpiece!) */}
-        <g transform="translate(50, 50.5)">
-          {/* Shadow */}
-          <ellipse cx="0" cy="5.5" rx="9.8" ry="3.6" fill="rgba(0,0,0,0.42)" />
-          {/* Wooden deck */}
-          <polygon
-            points="-8.5,1 8.5,1 9.5,4.8 -9.5,4.8"
-            fill="#4d311c"
-            stroke="#1e130b"
-            strokeWidth="0.6"
-          />
-          <polygon
-            points="-7.2,-3.2 7.2,-3.2 8.5,1 -8.5,1"
-            fill="#7a5130"
-            stroke="#1e130b"
-            strokeWidth="0.6"
-          />
-          {/* Plank lines */}
-          <line x1="-4" y1="-3.2" x2="-4.6" y2="1" stroke="#4d311c" strokeWidth="0.35" />
-          <line x1="0" y1="-3.2" x2="0" y2="1" stroke="#4d311c" strokeWidth="0.35" />
-          <line x1="4" y1="-3.2" x2="4.6" y2="1" stroke="#4d311c" strokeWidth="0.35" />
-          {/* Steps */}
-          <rect x="-2.6" y="4.2" width="5.2" height="1.5" fill="#664226" stroke="#1e130b" strokeWidth="0.4" />
-          {/* Symbolic Salem gallows post behind platform */}
-          <rect x="5.4" y="-12.5" width="1.5" height="11" fill="#472c18" stroke="#1e130b" strokeWidth="0.45" />
-          <rect x="-1.6" y="-12.5" width="8.5" height="1.35" fill="#472c18" stroke="#1e130b" strokeWidth="0.45" />
-          <line x1="5.4" y1="-9" x2="2.8" y2="-11.5" stroke="#472c18" strokeWidth="0.9" />
-          {/* Tiny lantern hanging on beam during lobby/dusk, rope during trial */}
-          {isTrialActive ? (
-            <g>
-              <line x1="0" y1="-11.2" x2="0" y2="-6.5" stroke="#c8a86b" strokeWidth="0.55" />
-              <ellipse cx="0" cy="-5.7" rx="0.9" ry="1.2" fill="none" stroke="#c8a86b" strokeWidth="0.55" />
-            </g>
-          ) : (
-            <g>
-              <line x1="0" y1="-11.2" x2="0" y2="-8.6" stroke="#1c1917" strokeWidth="0.4" />
-              <circle
-                cx="0"
-                cy="-7.7"
-                r="1.15"
-                fill={lightsOn ? '#fde047' : '#d97706'}
-                opacity="0.9"
-              />
-              {lightsOn && <circle cx="0" cy="-7.7" r="4" fill="#f59e0b" opacity="0.22" />}
-            </g>
-          )}
-        </g>
-
-        {/* Perimeter pine trees */}
-        {TREE_SPOTS.map(([tx, ty, sc], i) => (
-          <g key={i} transform={`translate(${tx}, ${ty}) scale(${sc})`} opacity="0.72">
-            <ellipse cx="0" cy="4.2" rx="4.2" ry="1.6" fill="rgba(0,0,0,0.4)" />
-            <rect x="-0.9" y="1.5" width="1.8" height="3" fill="#3b2416" />
-            <polygon points="0,-6 -4.5,1 4.5,1" fill="#1b3320" stroke="#0d1a10" strokeWidth="0.4" />
-            <polygon points="0,-9 -3.6,-2.5 3.6,-2.5" fill="#234229" stroke="#0d1a10" strokeWidth="0.4" />
-          </g>
-        ))}
       </svg>
 
-      {/* Center Spotlight during Trial or Jester Win */}
+      {/* Center Dramatic Spotlight during Trial or Jester Win */}
       {(isTrialActive || isJesterVictory) && (
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background: isJesterVictory
-              ? 'radial-gradient(circle at 50% 48%, rgba(192, 132, 252, 0.38) 0%, rgba(168, 85, 247, 0.08) 26%, transparent 50%)'
-              : 'radial-gradient(circle at 50% 48%, rgba(251, 191, 36, 0.25) 0%, rgba(0, 0, 0, 0.35) 36%, rgba(0, 0, 0, 0.52) 100%)',
+              ? 'radial-gradient(circle at 50% 45%, rgba(216, 180, 254, 0.45) 0%, rgba(168, 85, 247, 0.14) 26%, rgba(14, 5, 26, 0.56) 62%)'
+              : 'radial-gradient(circle at 50% 45%, rgba(254, 240, 138, 0.28) 0%, rgba(0, 0, 0, 0.24) 30%, rgba(0, 0, 0, 0.56) 72%)',
           }}
         />
       )}
 
-      {/* Drifting fireflies during lobby & dusk */}
+      {/* Drifting golden fireflies during lobby & dusk */}
       {(mood === 'lobby' || mood === 'dusk') &&
-        FIREFLIES.map(([fx, fy, delay], idx) => (
+        FIREFLIES.map(([fx, fy, delay, sc], idx) => (
           <span
-            key={idx}
-            className="pointer-events-none absolute w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fde047] anim-tos-firefly"
-            style={{ left: `${fx}%`, top: `${fy}%`, animationDelay: delay }}
+            key={`ff-${idx}`}
+            className="pointer-events-none absolute rounded-full bg-amber-200 shadow-[0_0_10px_#fde047] anim-tos-firefly"
+            style={{
+              left: `${fx}%`,
+              top: `${fy}%`,
+              width: `${6 * sc}px`,
+              height: `${6 * sc}px`,
+              animationDelay: delay,
+              zIndex: 85,
+            }}
           />
         ))}
 
-      {/* Empty Lobby hint if somehow 0 players */}
-      {n === 0 && (
-        <div className="absolute inset-0 flex items-center justify-center text-xs text-stone-400">
-          Se încarcă orașul...
-        </div>
-      )}
+      {/* Gentle falling autumn leaves during day & dawn */}
+      {(mood === 'day' || mood === 'dawn') &&
+        AUTUMN_LEAVES.map(([lx, ly, delay, col], idx) => (
+          <span
+            key={`leaf-${idx}`}
+            className="pointer-events-none absolute w-2 h-1.5 rounded-tl-full rounded-br-full anim-tos-leaf"
+            style={{
+              left: `${lx}%`,
+              top: `${ly}%`,
+              backgroundColor: col,
+              animationDelay: delay,
+              boxShadow: '0 1px 2px rgba(0,0,0,0.4)',
+              zIndex: 85,
+            }}
+          />
+        ))}
 
-      {/* 1. HOUSES LAYER (sorted by Y for authentic depth!) */}
+      {/* Jester Victory Confetti */}
+      {isJesterVictory &&
+        JESTER_CONFETTI.map(([cx, delay, col], idx) => (
+          <span
+            key={`cf-${idx}`}
+            className="pointer-events-none absolute top-0 w-2 h-3 rounded-sm anim-tos-confetti"
+            style={{
+              left: `${cx}%`,
+              backgroundColor: col,
+              animationDelay: delay,
+              zIndex: 95,
+            }}
+          />
+        ))}
+
+      {/* 3. ISOMETRIC SALEM HOUSES LAYER (depth-sorted by Y!) */}
       {players.map((p, i) => {
         const { hx, hy } = getPlayerCoords(i);
         const houseDead = !p.alive;
@@ -348,7 +375,7 @@ export const TownSquare: React.FC<Props> = ({
         );
       })}
 
-      {/* 2. CHARACTERS / FALLEN BODIES / TOMBSTONES LAYER */}
+      {/* 4. ILLUSTRATED CHARACTERS / FALLEN BODIES / GOTHIC TOMBSTONES LAYER */}
       {players.map((p, i) => {
         const { dx, dy, mx, my, sx, sy, cos } = getPlayerCoords(i);
         const isSelf = p.id === me.id;
@@ -357,7 +384,6 @@ export const TownSquare: React.FC<Props> = ({
         const isSpotlight = spotlightPlayerId === p.id;
         const freshlyDead = isFreshlyDead(p);
 
-        // Determine target (x, y), scale, opacity & sprite pose!
         let x = sx;
         let y = sy;
         let scale = 1;
@@ -365,14 +391,15 @@ export const TownSquare: React.FC<Props> = ({
         let pose: CharacterPose = 'idle';
 
         if (isJesterCenter) {
-          x = 50;
-          y = 46;
-          scale = 1.28;
+          x = 49.5;
+          y = 43.2;
+          scale = 1.32;
           pose = 'celebrate';
         } else if (isAccused) {
-          x = 50;
-          y = 46.5;
-          scale = 1.22;
+          // Stands dead-center atop the hand-painted wooden oak stage!
+          x = 49.5;
+          y = 43.6;
+          scale = 1.24;
           if (phase === 'trial_verdict' && trial?.verdict === 'guilty') {
             pose = trial.lynchAnnouncement?.role === 'jester' ? 'celebrate' : 'fallen';
           } else {
@@ -382,43 +409,40 @@ export const TownSquare: React.FC<Props> = ({
           x = mx;
           y = my;
           pose = freshlyDead ? 'fallen' : 'tombstone';
-          if (isSpotlight) scale = 1.18;
+          if (isSpotlight) scale = 1.22;
+        } else if (mood === 'lobby') {
+          x = mx;
+          y = my + 1.4;
+          pose = 'idle';
+        } else if (mood === 'victory') {
+          const won =
+            winResult?.winningPlayerIds.includes(p.id) ||
+            winResult?.extraWinners.some((e) => e.playerId === p.id);
+          x = sx;
+          y = sy;
+          pose = won ? 'celebrate' : 'idle';
+        } else if (walkStage === 'inside') {
+          x = dx;
+          y = dy;
+          scale = 0.5;
+          opacity = 0;
+          pose = 'idle';
+        } else if (walkStage === 'walking_in') {
+          x = dx;
+          y = dy;
+          scale = 0.62;
+          opacity = 0.14;
+          pose = 'walking';
+        } else if (walkStage === 'walking_out') {
+          x = sx;
+          y = sy;
+          scale = 1;
+          opacity = 1;
+          pose = 'walking';
         } else {
-          // Alive player
-          if (mood === 'lobby') {
-            x = mx;
-            y = my + 1.5;
-            pose = 'idle';
-          } else if (mood === 'victory') {
-            const won =
-              winResult?.winningPlayerIds.includes(p.id) ||
-              winResult?.extraWinners.some((e) => e.playerId === p.id);
-            x = sx;
-            y = sy;
-            pose = won ? 'celebrate' : 'idle';
-          } else if (walkStage === 'inside') {
-            x = dx;
-            y = dy;
-            scale = 0.55;
-            opacity = 0;
-            pose = 'idle';
-          } else if (walkStage === 'walking_in') {
-            x = dx;
-            y = dy;
-            scale = 0.65;
-            opacity = 0.15;
-            pose = 'walking';
-          } else if (walkStage === 'walking_out') {
-            x = sx;
-            y = sy;
-            scale = 1;
-            opacity = 1;
-            pose = 'walking';
-          } else {
-            x = sx;
-            y = sy;
-            pose = 'idle';
-          }
+          x = sx;
+          y = sy;
+          pose = 'idle';
         }
 
         const flipX = !isAccused && !isJesterCenter && cos > 0.12;
@@ -444,7 +468,7 @@ export const TownSquare: React.FC<Props> = ({
               if (p.alive) onSelectAlive?.(p);
               else onSelectDead?.(p);
             }}
-            className={`absolute flex flex-col items-center focus:outline-none ${
+            className={`group absolute flex flex-col items-center focus:outline-none ${
               clickable ? 'cursor-pointer' : 'cursor-default'
             }`}
             style={{
@@ -453,7 +477,7 @@ export const TownSquare: React.FC<Props> = ({
               opacity,
               transform: `translate(-50%, -50%) scale(${scale})`,
               transition:
-                'left 1.32s cubic-bezier(0.22, 0.85, 0.36, 1), top 1.32s cubic-bezier(0.22, 0.85, 0.36, 1), transform 0.65s ease, opacity 0.55s ease',
+                'left 1.35s cubic-bezier(0.22, 0.85, 0.36, 1), top 1.35s cubic-bezier(0.22, 0.85, 0.36, 1), transform 0.65s ease, opacity 0.55s ease',
               zIndex: zIdx,
             }}
             title={
@@ -467,22 +491,22 @@ export const TownSquare: React.FC<Props> = ({
             {/* Spotlight halo for newly revealed morning victim */}
             {isSpotlight && (
               <span
-                className="pointer-events-none absolute -inset-3 rounded-full animate-pulse"
+                className="pointer-events-none absolute -inset-4 rounded-full animate-pulse"
                 style={{
                   background:
-                    'radial-gradient(circle, rgba(239,68,68,0.45) 0%, rgba(251,191,36,0.22) 45%, transparent 72%)',
+                    'radial-gradient(circle, rgba(239,68,68,0.5) 0%, rgba(251,191,36,0.28) 45%, transparent 72%)',
                 }}
               />
             )}
 
-            {/* Self selection ring */}
+            {/* Self nomination selection ring */}
             {iNominated && (
-              <span className="pointer-events-none absolute -inset-1.5 rounded-full border-2 border-red-500 shadow-[0_0_12px_rgba(239,68,68,0.8)] animate-pulse" />
+              <span className="pointer-events-none absolute -inset-1.5 rounded-full border-2 border-red-400 shadow-[0_0_16px_rgba(239,68,68,0.9)] animate-pulse" />
             )}
 
             {/* Floating Secret Ballot Icon during Trial Vote */}
             {hasVotedSecretly && p.alive && !isAccused && (
-              <span className="anim-tos-bubble absolute -top-4 left-1/2 text-[10px] px-1.5 py-0.5 rounded-full bg-amber-400 text-stone-950 font-extrabold shadow">
+              <span className="anim-tos-bubble absolute -top-4 left-1/2 text-[9px] px-1.5 py-0.5 rounded-full bg-amber-400 text-stone-950 font-extrabold shadow-lg border border-amber-100">
                 ✓
               </span>
             )}
@@ -490,11 +514,11 @@ export const TownSquare: React.FC<Props> = ({
             {/* Floating Public Verdict Bubble (GUILTY / INNO / ABSTAIN) */}
             {revealedVote && !isAccused && (
               <span
-                className={`anim-tos-bubble absolute -top-5 left-1/2 text-[9px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded-md border shadow-md whitespace-nowrap ${
+                className={`anim-tos-bubble absolute -top-5 left-1/2 text-[9px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded-md border shadow-lg whitespace-nowrap ${
                   revealedVote === 'guilty'
-                    ? 'bg-red-700 text-white border-red-300'
+                    ? 'bg-red-700 text-white border-red-200'
                     : revealedVote === 'innocent'
-                      ? 'bg-emerald-700 text-white border-emerald-300'
+                      ? 'bg-emerald-700 text-white border-emerald-200'
                       : 'bg-stone-700 text-stone-100 border-stone-400'
                 }`}
               >
@@ -513,41 +537,43 @@ export const TownSquare: React.FC<Props> = ({
               </span>
             )}
 
-            {/* Character SVG Sprite */}
-            <CharacterSprite
-              avatarId={p.avatarId}
-              pose={pose}
-              flipX={flipX}
-              mayorRevealed={p.mayorRevealed}
-              isBlackmailedSelf={isSelf && me.blackmailedToday}
-              size={charPx}
-            />
+            {/* Detailed Shaded Character SVG Sprite */}
+            <div className={clickable ? 'transition-transform duration-150 group-hover:scale-110 group-active:scale-95' : ''}>
+              <CharacterSprite
+                avatarId={p.avatarId}
+                pose={pose}
+                flipX={flipX}
+                mayorRevealed={p.mayorRevealed}
+                isBlackmailedSelf={isSelf && me.blackmailedToday}
+                size={charPx}
+              />
+            </div>
 
-            {/* Crisp Nameplate Pill */}
+            {/* Ornate Carved Salem Nameplate Pill */}
             <div
-              className={`-mt-1 px-1.5 py-[1px] rounded-md text-[10px] leading-tight font-semibold whitespace-nowrap max-w-[82px] truncate border shadow ${
+              className={`nameplate-salem -mt-1 px-1.5 py-[1.5px] rounded-md text-[10px] leading-tight font-semibold whitespace-nowrap max-w-[86px] truncate border ${
                 !p.alive
-                  ? 'bg-black/80 text-stone-400 border-stone-700/80 line-through'
+                  ? 'text-stone-400 border-stone-600/70 line-through'
                   : isSelf
-                    ? 'bg-amber-950/90 text-amber-200 border-amber-400/70'
+                    ? 'text-amber-200 border-amber-400/80'
                     : isAccused
-                      ? 'bg-red-950/95 text-red-100 border-red-400/80'
-                      : 'bg-black/75 text-stone-100 border-white/15'
+                      ? 'text-red-100 border-red-400/90'
+                      : 'text-amber-50/95 border-amber-500/30'
               }`}
             >
-              <span className="opacity-60 mr-0.5 font-mono text-[9px]">{i + 1}.</span>
+              <span className="text-amber-400/75 mr-0.5 font-mono text-[8.5px]">{i + 1}.</span>
               {p.name}
             </div>
 
             {/* Revealed Role sub-pill on dead players or Victory screen */}
-            {(finalRole || (!p.alive && p.revealedRole && n <= 12)) && (
+            {(finalRole || (!p.alive && p.revealedRole && n <= 13)) && (
               <div
-                className={`mt-[1px] px-1 py-0 rounded text-[8.5px] font-bold leading-tight whitespace-nowrap ${
+                className={`mt-[1px] px-1.5 py-[0.5px] rounded text-[8.5px] font-bold leading-tight whitespace-nowrap shadow border ${
                   ROLES[(finalRole ?? p.revealedRole)!].faction === 'mafia'
-                    ? 'bg-red-900/90 text-red-200'
+                    ? 'bg-red-950/95 text-red-200 border-red-500/50'
                     : ROLES[(finalRole ?? p.revealedRole)!].faction === 'town'
-                      ? 'bg-emerald-900/90 text-emerald-200'
-                      : 'bg-purple-900/90 text-purple-200'
+                      ? 'bg-emerald-950/95 text-emerald-200 border-emerald-500/50'
+                      : 'bg-purple-950/95 text-purple-200 border-purple-400/50'
                 }`}
               >
                 {ROLES[(finalRole ?? p.revealedRole)!].name}
@@ -557,19 +583,33 @@ export const TownSquare: React.FC<Props> = ({
         );
       })}
 
-      {/* Corner Time-of-Day Legend Pill */}
-      <div className="pointer-events-none absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm border border-white/10 text-[10px] font-semibold text-amber-200/90">
+      {/* Ornate Golden Corner Filigree Accents */}
+      <svg
+        viewBox="0 0 100 100"
+        className="pointer-events-none absolute inset-0 w-full h-full z-[92]"
+        preserveAspectRatio="none"
+      >
+        <g stroke="#d4af37" strokeWidth="0.45" fill="none" opacity="0.5">
+          <path d="M2 8 L2 2 L8 2" />
+          <path d="M92 2 L98 2 L98 8" />
+          <path d="M2 92 L2 98 L8 98" />
+          <path d="M92 98 L98 98 L98 92" />
+        </g>
+      </svg>
+
+      {/* Corner Time-of-Day Badge */}
+      <div className="pointer-events-none absolute top-2.5 left-2.5 z-[93] px-3 py-1 rounded-full nameplate-salem border border-amber-500/40 text-[10px] font-display font-bold tracking-wider text-amber-200">
         {mood === 'lobby' && `🏘️ Orașul (${n} case)`}
-        {mood === 'dusk' && `🌆 Se lasă noaptea ${nightNumber}...`}
+        {mood === 'dusk' && `🌆 Amurg · Noaptea ${nightNumber}`}
         {mood === 'dawn' && `🌅 Zorii Zilei ${dayNumber}`}
         {mood === 'day' &&
-          (isTrialActive ? `⚖️ Proces — Ziua ${dayNumber}` : `☀️ Piața · Ziua ${dayNumber}`)}
+          (isTrialActive ? `⚖️ Proces · Ziua ${dayNumber}` : `☀️ Piața · Ziua ${dayNumber}`)}
         {mood === 'victory' && (isJesterVictory ? '🃏 Triumful Jesterului!' : '🏆 Finalul Meciului')}
       </div>
 
       {/* Subtle tap hint during Day Discussion */}
       {mood === 'day' && phase === 'day_discussion' && me.alive && (
-        <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-black/60 border border-white/10 text-[9.5px] text-stone-300 whitespace-nowrap">
+        <div className="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 z-[93] px-3 py-0.5 rounded-full nameplate-salem border border-amber-500/25 text-[9.5px] text-amber-100/85 whitespace-nowrap">
           Apasă pe un personaj pt nominalizare · pe mort pt Will
         </div>
       )}

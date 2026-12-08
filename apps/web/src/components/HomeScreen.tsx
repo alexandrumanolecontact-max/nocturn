@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Flame, KeyRound, Moon, Sparkles, Users } from 'lucide-react';
 import { audioEngine } from '../lib/audio';
 import { loadSavedSession, type SavedSession } from '../lib/socket';
+import { CharacterSprite } from './TownAssets';
 
 interface Props {
   connected: boolean;
@@ -84,6 +85,14 @@ export function HomeScreen({ connected, onCreate, onJoin, error, clearError }: P
           <p className="text-sm text-stone-400 max-w-xs mx-auto leading-relaxed">
             Joc social față în față cu prietenii. Telefonul este moderatorul, ruleta și carnețelul tău secret.
           </p>
+          {/* Illustrated character parade preview */}
+          <div className="flex items-end justify-center -space-x-2 pt-2 pointer-events-none">
+            <CharacterSprite avatarId={0} size={44} className="opacity-90" />
+            <CharacterSprite avatarId={5} size={48} />
+            <CharacterSprite avatarId={17} size={54} />
+            <CharacterSprite avatarId={3} size={48} flipX />
+            <CharacterSprite avatarId={2} size={44} flipX className="opacity-90" />
+          </div>
         </div>
 
         {/* Saved session quick resume */}

@@ -731,15 +731,13 @@ export function LobbyScreen({
                               : 'bg-black/40 border-stone-800 hover:border-amber-500/40 active:scale-95'
                         }`}
                       >
-                        <CharacterSprite avatarId={skin.id} size={52} />
-                        <span className="text-[11px] font-semibold text-stone-100 mt-1 truncate max-w-full">
+                        <CharacterSprite avatarId={skin.id} size={58} />
+                        <span className="text-[11px] font-bold text-stone-100 mt-1 truncate max-w-full">
                           {skin.nameRo}
                         </span>
-                        {takenHuman && (
-                          <span className="text-[9px] text-red-300 truncate max-w-full">
-                            {takenHuman.name}
-                          </span>
-                        )}
+                        <span className="text-[9.5px] text-stone-400 truncate max-w-full">
+                          {takenHuman ? `Luat: ${takenHuman.name}` : skin.taglineRo}
+                        </span>
                       </button>
                     );
                   })}
@@ -759,9 +757,12 @@ export function LobbyScreen({
                             : 'bg-black/40 border-stone-800 hover:border-amber-500/40 active:scale-95'
                         }`}
                       >
-                        <HouseSprite houseId={hs.id} size={74} lightsOn />
-                        <span className="text-xs font-semibold text-stone-100 mt-1.5 text-center">
+                        <HouseSprite houseId={hs.id} size={82} lightsOn />
+                        <span className="text-xs font-bold text-stone-100 mt-1.5 text-center">
                           {hs.nameRo}
+                        </span>
+                        <span className="text-[10px] text-stone-400 text-center">
+                          {hs.taglineRo}
                         </span>
                       </button>
                     );
