@@ -1,0 +1,24 @@
+{
+  "name": "nocturn-mafia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nocturn — joc hibrid Mafia x Town of Salem (fata in fata + telefon)",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n srv,web -c red,yellow \"npm run dev -w @nocturn/server\" \"npm run dev -w @nocturn/web\"",
+    "build": "npm run build -w @nocturn/engine && npm run build -w @nocturn/server && npm run build -w @nocturn/web",
+    "start": "npm run start -w @nocturn/server",
+    "test": "npm run test -w @nocturn/engine",
+    "typecheck": "npm run typecheck -w @nocturn/engine && npm run typecheck -w @nocturn/server && npm run typecheck -w @nocturn/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}
