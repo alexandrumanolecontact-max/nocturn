@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
+  Compass,
   Eye,
   EyeOff,
+  RotateCw,
   ShieldAlert,
   SkipForward,
-  Sparkles,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -25,7 +26,7 @@ interface Props {
   view: ClientGameView;
 }
 
-type Stage = 'ready_to_spin' | 'spinning' | 'landed_flash' | 'revealed' | 'hidden';
+type Stage = 'ready_to_spin' | 'spinning' | 'landed' | 'revealed' | 'hidden';
 
 function hashSeed(input: string): number {
   let h = 2166136261 >>> 0;
@@ -74,17 +75,17 @@ function buildWedgePath(
   ].join(' ');
 }
 
+/** Muted, atmospheric Town of Salem velvet palette (no neon/flashy tones). */
 function wedgePalette(role: RoleId, index: number): [string, string] {
   const faction = ROLES[role].faction;
   const alt = index % 2 === 0;
   if (faction === 'mafia') {
-    return alt ? ['#991b1b', '#450a0a'] : ['#7f1d1d', '#310606'];
+    return alt ? ['#5e181e', '#2b090d'] : ['#4a1217', '#21070a'];
   }
   if (faction === 'neutral') {
-    return alt ? ['#7e22ce', '#3b0764'] : ['#6b21a8', '#290548'];
+    return alt ? ['#43235e', '#1e0e2d'] : ['#351b4b', '#170a23'];
   }
-  // Town rich casino emerald / deep forest alternating
-  return alt ? ['#065f46', '#022c22'] : ['#047857', '#064e3b'];
+  return alt ? ['#174238', '#0a1f1a'] : ['#11342c', '#081915'];
 }
 
 function shortWheelName(role: RoleId): string {
@@ -106,25 +107,13 @@ function shortWheelName(role: RoleId): string {
   }
 }
 
-const SPARKS = Array.from({ length: 18 }, (_, i) => {
-  const angle = (i / 18) * Math.PI * 2;
-  const dist = 105 + (i % 3) * 38;
-  return {
-    sx: `${Math.round(Math.cos(angle) * dist)}px`,
-    sy: `${Math.round(Math.sin(angle) * dist)}px`,
-    color: i % 3 === 0 ? '#fde047' : i % 3 === 1 ? '#f59e0b' : '#ffffff',
-    size: i % 2 === 0 ? 7 : 5,
-    delay: `${(i % 4) * 35}ms`,
-  };
-});
-
-const BULB_COUNT = 24;
+const COMPASS_NOTCHES = 36;
 
 export function RoleRevealScreen({ view }: Props) {
   const { me, players, roomCode, slots } = view;
   const myRole = me.role;
 
-  // Build deterministic 8..12 lush casino wheel wedges containing the real role + match roles
+  // Deterministic 8..12 balanced wheel slices based on actual match roles
   const { wedges, winIndex, nearMissJitter } = useMemo(() => {
     const fallback: RoleId = myRole ?? 'doctor';
     const seed = hashSeed(`${roomCode}:${me.id}:${fallback}:${players.length}`);
@@ -140,10 +129,8 @@ export function RoleRevealScreen({ view }: Props) {
     let unique = [...eligibleSet];
     if (unique.length === 0) unique = [...ALL_ROLES];
 
-    // If > 12 roles, keep myRole + a thrilling curated mix of Town / Mafia / Neutral
     if (unique.length > 12) {
       const others = unique.filter((r) => r !== fallback);
-      // Prioritize iconic dramatic roles for maximum suspense
       const priority: RoleId[] = [
         'godfather',
         'jester',
@@ -166,20 +153,18 @@ export function RoleRevealScreen({ view }: Props) {
       unique = [fallback, ...others.slice(0, 11)];
     }
 
-    // If < 8 roles (e.g. 4-6 player matches), duplicate evenly so the wheel looks full & rich!
     let list = [...unique];
     while (list.length < 8) {
       list = [...list, ...unique];
     }
     if (list.length > 12) list = list.slice(0, 12);
 
-    // Deterministic Fisher-Yates shuffle
     for (let i = list.length - 1; i > 0; i--) {
       const j = Math.floor(rng() * (i + 1));
       [list[i], list[j]] = [list[j], list[i]];
     }
 
-    // Place dramatic roles adjacent to winIndex when possible for near-miss excitement!
+    // Place a dramatic role beside the winning slice for quiet near-miss suspense
     const wIdx = list.indexOf(fallback);
     const dramatic = list.findIndex(
       (r, idx) =>
@@ -192,9 +177,8 @@ export function RoleRevealScreen({ view }: Props) {
       [list[dramatic], list[nextIdx]] = [list[nextIdx], list[dramatic]];
     }
 
-    // Stop slightly near the edge of the winning wedge (±0.22..0.34 of slice) for thrilling tension!
     const dir = rng() < 0.5 ? 1 : -1;
-    const jitter = dir * (0.18 + rng() * 0.16);
+    const jitter = dir * (0.16 + rng() * 0.16);
 
     return { wedges: list, winIndex: list.indexOf(fallback), nearMissJitter: jitter };
   }, [myRole, roomCode, me.id, players.length, slots]);
@@ -204,35 +188,22 @@ export function RoleRevealScreen({ view }: Props) {
   const [stage, setStage] = useState<Stage>('ready_to_spin');
   const [angle, setAngle] = useState<number>(0);
   const [flapperDeg, setFlapperDeg] = useState<number>(0);
-  const [bulbTick, setBulbTick] = useState<number>(0);
   const [sfxOn, setSfxOn] = useState<boolean>(true);
   const [holding, setHolding] = useState<boolean>(false);
   const [hasSpun, setHasSpun] = useState<boolean>(false);
-  const [showSparks, setShowSparks] = useState<boolean>(false);
 
   const rafRef = useRef<number | null>(null);
   const lastPegRef = useRef<number>(0);
   const flapperTimeoutRef = useRef<number | null>(null);
-  const flashTimeoutRef = useRef<number | null>(null);
+  const landedTimeoutRef = useRef<number | null>(null);
   const sfxRef = useRef<boolean>(sfxOn);
   sfxRef.current = sfxOn;
 
-  // Chase casino bulbs around the brass bezel!
-  useEffect(() => {
-    const intervalMs =
-      stage === 'spinning' ? 95 : stage === 'landed_flash' ? 110 : 420;
-    const id = window.setInterval(() => {
-      setBulbTick((t) => (t + 1) % 6);
-    }, intervalMs);
-    return () => window.clearInterval(id);
-  }, [stage]);
-
-  // Cleanup timers on unmount
   useEffect(() => {
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       if (flapperTimeoutRef.current) window.clearTimeout(flapperTimeoutRef.current);
-      if (flashTimeoutRef.current) window.clearTimeout(flashTimeoutRef.current);
+      if (landedTimeoutRef.current) window.clearTimeout(landedTimeoutRef.current);
     };
   }, []);
 
@@ -242,7 +213,6 @@ export function RoleRevealScreen({ view }: Props) {
   const group = INVEST_GROUPS[def.investGroupId];
   const readyCount = players.filter((p) => p.ready).length;
 
-  // Determine which wedge is currently right underneath the 12 o'clock brass pointer
   const normalizedUnderPointer = ((360 - (angle % 360)) + 360) % 360;
   const currentIdx = Math.floor(normalizedUnderPointer / sliceDeg) % wedges.length;
   const pointerRole = wedges[currentIdx] ?? myRole;
@@ -253,42 +223,38 @@ export function RoleRevealScreen({ view }: Props) {
     if (sfxRef.current) audioEngine.playWheelSpinStart();
 
     setStage('spinning');
-    setShowSparks(false);
     lastPegRef.current = 0;
 
-    // Exact landing angle: 7 full rotations + offset so winIndex sits under 12 o'clock pointer!
+    // 6 smooth rotations + exact landing inside winIndex with natural near-miss offset
     const targetMod = (360 - (winIndex + 0.5 + nearMissJitter) * sliceDeg + 720) % 360;
-    const totalRotation = 7 * 360 + targetMod;
-    const durationMs = 5400;
+    const totalRotation = 6 * 360 + targetMod;
+    const durationMs = 5000;
     const startTime = performance.now();
 
     const step = (now: number) => {
       const elapsed = now - startTime;
       const t = Math.min(1, elapsed / durationMs);
-      // High-order ease-out: blazing casino spin -> agonizingly slow final 2.5 seconds!
-      const eased = 1 - Math.pow(1 - t, 4.7);
+      // Heavy wooden wheel deceleration: smooth fast pull -> tense slow final seconds
+      const eased = 1 - Math.pow(1 - t, 4.4);
       const currentAngle = totalRotation * eased;
       setAngle(currentAngle);
 
-      // Detect every brass peg crossing 12 o'clock!
       const pegCount = Math.floor(currentAngle / sliceDeg);
       if (pegCount > lastPegRef.current) {
         lastPegRef.current = pegCount;
-        // Kick the golden flapper backward proportional to speed
-        const kick = -(18 + (1 - t) * 20);
+        const kick = -(15 + (1 - t) * 16);
         setFlapperDeg(kick);
         if (flapperTimeoutRef.current) window.clearTimeout(flapperTimeoutRef.current);
         flapperTimeoutRef.current = window.setTimeout(
           () => setFlapperDeg(0),
-          Math.min(140, 40 + t * 95),
+          Math.min(150, 48 + t * 95),
         );
 
         if (sfxRef.current) {
           audioEngine.playWheelTick(t);
         }
-        // Subtle tactile micro-buzz during the suspenseful final slow-down!
-        if (t > 0.56 && view.settings.vibrateOnWake) {
-          audioEngine.vibrateTick(t > 0.85 ? 16 : 8);
+        if (t > 0.62 && view.settings.vibrateOnWake) {
+          audioEngine.vibrateTick(t > 0.88 ? 14 : 7);
         }
       }
 
@@ -297,18 +263,17 @@ export function RoleRevealScreen({ view }: Props) {
       } else {
         setAngle(totalRotation);
         setFlapperDeg(0);
-        setStage('landed_flash');
+        setStage('landed');
         setHasSpun(true);
-        setShowSparks(true);
         if (sfxRef.current) {
-          audioEngine.playWheelWin(); // Faction-neutral chime — zero info leak!
+          audioEngine.playWheelWin(); // Faction-neutral antique bronze chord
         }
         if (view.settings.vibrateOnWake) {
-          audioEngine.vibrateTick(45);
+          audioEngine.vibrateTick(28);
         }
-        flashTimeoutRef.current = window.setTimeout(() => {
+        landedTimeoutRef.current = window.setTimeout(() => {
           setStage('revealed');
-        }, 1250);
+        }, 1050);
       }
     };
 
@@ -317,243 +282,223 @@ export function RoleRevealScreen({ view }: Props) {
 
   const borderGlow =
     def.faction === 'mafia'
-      ? 'border-red-500/80 shadow-[0_0_60px_rgba(220,38,38,0.42)]'
+      ? 'border-red-700/75 shadow-[0_0_40px_rgba(153,27,27,0.32)]'
       : def.faction === 'town'
-        ? 'border-emerald-400/75 shadow-[0_0_60px_rgba(16,185,129,0.34)]'
-        : 'border-purple-400/80 shadow-[0_0_65px_rgba(168,85,247,0.48)]';
+        ? 'border-emerald-700/75 shadow-[0_0_40px_rgba(6,95,70,0.3)]'
+        : 'border-purple-600/75 shadow-[0_0_40px_rgba(107,33,168,0.35)]';
 
-  const showWheel = stage === 'ready_to_spin' || stage === 'spinning' || stage === 'landed_flash';
+  const showWheel = stage === 'ready_to_spin' || stage === 'spinning' || stage === 'landed';
 
   return (
     <div className="min-h-dvh bg-noir relative overflow-hidden flex flex-col justify-between px-4 py-6">
-      {/* Rotating dramatic casino sunburst backdrop */}
+      {/* Subtle candlelit atmospheric vignette */}
       <div
-        className="pointer-events-none fixed left-1/2 top-[44%] w-[160vmax] h-[160vmax] anim-sunburst transition-opacity duration-700"
+        className="pointer-events-none fixed inset-0 transition-opacity duration-700"
         style={{
-          opacity: stage === 'landed_flash' ? 0.34 : stage === 'spinning' ? 0.2 : 0.09,
           background:
-            'repeating-conic-gradient(from 0deg, rgba(234,179,8,0.22) 0deg 10deg, transparent 10deg 24deg)',
+            'radial-gradient(circle at 50% 44%, rgba(180, 132, 58, 0.11) 0%, rgba(12, 10, 14, 0.1) 42%, rgba(0, 0, 0, 0.62) 100%)',
+          opacity: stage === 'landed' ? 1 : 0.78,
         }}
       />
 
-      {/* Top Header + SFX mute button */}
+      {/* Top Header + subtle audio toggle */}
       <div className="relative z-10 max-w-md w-full mx-auto text-center space-y-1">
         <button
           type="button"
           onClick={() => setSfxOn((s) => !s)}
-          className="absolute right-0 top-0 p-2 rounded-full bg-black/50 border border-stone-800 text-stone-300 hover:border-amber-500/40"
-          title="Sunet ruletă (identic pentru toate facțiunile)"
+          className="absolute right-0 top-0 p-2 rounded-full bg-black/45 border border-stone-800/90 text-stone-400 hover:text-amber-200 hover:border-amber-600/40 transition"
+          title="Sunet roată (identic pentru toate facțiunile)"
         >
-          {sfxOn ? <Volume2 className="w-4 h-4 text-amber-300" /> : <VolumeX className="w-4 h-4 text-stone-500" />}
+          {sfxOn ? <Volume2 className="w-4 h-4 text-amber-300/85" /> : <VolumeX className="w-4 h-4 text-stone-600" />}
         </button>
 
-        <div className="text-[11px] uppercase tracking-[0.28em] text-amber-400 font-bold flex items-center justify-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5" />
-          Ruleta Destinului
+        <div className="text-[11px] uppercase tracking-[0.28em] text-amber-400/80 font-semibold flex items-center justify-center gap-1.5">
+          <Compass className="w-3.5 h-3.5" />
+          Roata Destinului
         </div>
-        <h2 className="font-display text-2xl font-extrabold text-amber-50 pr-8 pl-8">
-          {stage === 'ready_to_spin' && 'Învârte pentru rolul tău!'}
-          {stage === 'spinning' && 'Cine vei fi azi-noapte?'}
-          {stage === 'landed_flash' && `${def.icon} ${def.name}!`}
+        <h2 className="font-display text-2xl font-bold text-stone-100 px-8">
+          {stage === 'ready_to_spin' && 'Alege-ți soarta'}
+          {stage === 'spinning' && 'Se decide rolul...'}
+          {stage === 'landed' && def.name}
           {stage === 'revealed' && 'Rolul tău secret'}
-          {stage === 'hidden' && 'Rol ascuns în siguranță'}
+          {stage === 'hidden' && 'Rol ascuns'}
         </h2>
         <p className="text-xs text-stone-400">
-          {stage === 'ready_to_spin' && 'Ferește telefonul de privirile colegilor, apoi trage de ruletă!'}
-          {stage === 'spinning' && 'Ține-ți respirația...'}
-          {stage === 'landed_flash' && 'Destinul a fost pecetluit!'}
-          {stage === 'revealed' && 'Apasă „Ascunde” imediat după ce citești ca să nu vadă nimeni.'}
-          {stage === 'hidden' && 'Ține apăsat pe carte dacă vrei să îți revezi rolul.'}
+          {stage === 'ready_to_spin' && 'Ferește telefonul de ceilalți, apoi învârte roata.'}
+          {stage === 'spinning' && 'Nu lăsa pe nimeni să se uite în ecran.'}
+          {stage === 'landed' && `${factionLabelRo(def.faction)} · ${def.categoryLabelRo}`}
+          {stage === 'revealed' && 'Apasă „Ascunde” după ce citești ca să nu tragă nimeni cu ochiul.'}
+          {stage === 'hidden' && 'Ține apăsat pe carte dacă vrei să revezi rolul.'}
         </p>
       </div>
 
-      {/* CENTER STAGE: CASINO WHEEL OR 3D FOIL ROLE CARD */}
+      {/* CENTER STAGE: ANTIQUE SALEM WOOD & BRONZE WHEEL OR ROLE CARD */}
       <div className="relative z-10 max-w-md w-full mx-auto my-3 flex flex-col items-center">
         {showWheel ? (
-          <div className="w-full flex flex-col items-center space-y-3">
-            {/* Live glowing ticker readout showing the slice currently under 12 o'clock */}
+          <div className="w-full flex flex-col items-center space-y-4">
+            {/* Clean quiet readout pill above pointer */}
             <div
-              className={`px-4 py-1.5 rounded-full border text-xs font-display font-bold tracking-wider transition-all duration-150 flex items-center gap-2 shadow-lg ${
+              className={`px-3.5 py-1 rounded-full border text-xs font-display tracking-wider transition-colors duration-150 flex items-center gap-2 ${
                 stage === 'ready_to_spin'
-                  ? 'bg-black/65 border-amber-500/35 text-amber-200/80'
-                  : stage === 'landed_flash'
-                    ? `${factionBadgeClasses(def.faction)} scale-110 ring-2 ring-amber-300/80`
-                    : `${factionBadgeClasses(ROLES[pointerRole].faction)}`
+                  ? 'bg-black/45 border-stone-800 text-stone-400'
+                  : stage === 'landed'
+                    ? `${factionBadgeClasses(def.faction)} font-bold`
+                    : 'bg-[#121015]/90 border-amber-700/40 text-amber-100/90'
               }`}
             >
               {stage === 'ready_to_spin' ? (
-                <span>🎰 {wedges.length} felii · gata de rotire</span>
+                <span>{wedges.length} roluri pe roată</span>
               ) : (
                 <>
-                  <span className="text-base leading-none">{ROLES[pointerRole].icon}</span>
+                  <span className="text-sm leading-none">{ROLES[pointerRole].icon}</span>
                   <span>{ROLES[pointerRole].name}</span>
                 </>
               )}
             </div>
 
-            {/* Ornate 360° Casino Roulette Wheel */}
-            <div className="relative w-[min(86vw,348px)] aspect-square flex items-center justify-center">
-              {/* Outer warm gold ambient halo */}
+            {/* Antique Carved Walnut & Aged Bronze Wheel */}
+            <div className="relative w-[min(85vw,344px)] aspect-square flex items-center justify-center">
+              {/* Soft warm halo only when landed */}
               <div
-                className="pointer-events-none absolute -inset-4 rounded-full transition-all duration-500"
+                className="pointer-events-none absolute -inset-3 rounded-full transition-opacity duration-500"
                 style={{
+                  opacity: stage === 'landed' ? 0.5 : 0.16,
                   background:
-                    stage === 'landed_flash'
-                      ? 'radial-gradient(circle, rgba(250,204,21,0.55) 0%, rgba(220,38,38,0.2) 55%, transparent 74%)'
-                      : 'radial-gradient(circle, rgba(217,165,50,0.22) 0%, rgba(127,29,29,0.12) 58%, transparent 74%)',
+                    'radial-gradient(circle, rgba(196,154,75,0.32) 0%, rgba(120,53,15,0.08) 58%, transparent 74%)',
                 }}
               />
 
-              {/* Particle burst when winning wedge locks! */}
-              {showSparks && (
-                <div className="pointer-events-none absolute left-1/2 top-6 z-30">
-                  {SPARKS.map((sp, i) => (
-                    <span
-                      key={i}
-                      className="absolute rounded-full anim-spark-burst shadow-[0_0_8px_#fde047]"
-                      style={
-                        {
-                          width: `${sp.size}px`,
-                          height: `${sp.size}px`,
-                          backgroundColor: sp.color,
-                          animationDelay: sp.delay,
-                          '--sx': sp.sx,
-                          '--sy': sp.sy,
-                        } as React.CSSProperties
-                      }
-                    />
-                  ))}
-                </div>
-              )}
-
               <svg
                 viewBox="0 0 360 360"
-                className="w-full h-full drop-shadow-[0_18px_38px_rgba(0,0,0,0.85)] overflow-visible"
+                className="w-full h-full drop-shadow-[0_18px_36px_rgba(0,0,0,0.85)] overflow-visible"
               >
                 <defs>
-                  <radialGradient id="wheel-bezel" cx="35%" cy="30%" r="75%">
-                    <stop offset="0%" stopColor="#fde68a" />
-                    <stop offset="32%" stopColor="#b8861f" />
-                    <stop offset="70%" stopColor="#5c3d0e" />
-                    <stop offset="100%" stopColor="#291906" />
+                  <linearGradient id="salem-bronze" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#c7a76c" />
+                    <stop offset="45%" stopColor="#7c5e2c" />
+                    <stop offset="100%" stopColor="#3d2b12" />
+                  </linearGradient>
+                  <radialGradient id="salem-wood" cx="50%" cy="50%" r="55%">
+                    <stop offset="78%" stopColor="#261a12" />
+                    <stop offset="92%" stopColor="#3a271b" />
+                    <stop offset="100%" stopColor="#160e09" />
                   </radialGradient>
-                  <radialGradient id="wheel-hub" cx="38%" cy="32%" r="70%">
-                    <stop offset="0%" stopColor="#fef08a" />
-                    <stop offset="45%" stopColor="#ca8a04" />
-                    <stop offset="100%" stopColor="#422006" />
+                  <radialGradient id="salem-hub" cx="38%" cy="32%" r="72%">
+                    <stop offset="0%" stopColor="#c9a96e" />
+                    <stop offset="55%" stopColor="#6e5226" />
+                    <stop offset="100%" stopColor="#291d0c" />
                   </radialGradient>
-                  <radialGradient id="wheel-sheen" cx="32%" cy="22%" r="72%">
-                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.16" />
-                    <stop offset="50%" stopColor="#ffffff" stopOpacity="0" />
-                    <stop offset="100%" stopColor="#000000" stopOpacity="0.34" />
+                  <radialGradient id="salem-vignette" cx="35%" cy="24%" r="76%">
+                    <stop offset="0%" stopColor="#fff7e6" stopOpacity="0.09" />
+                    <stop offset="55%" stopColor="#000000" stopOpacity="0" />
+                    <stop offset="100%" stopColor="#000000" stopOpacity="0.42" />
                   </radialGradient>
                   {wedges.map((role, idx) => {
-                    const [cLight, cDark] = wedgePalette(role, idx);
+                    const [cOuter, cInner] = wedgePalette(role, idx);
                     return (
                       <radialGradient
-                        key={`wg-${idx}`}
-                        id={`wg-${idx}`}
+                        key={`swg-${idx}`}
+                        id={`swg-${idx}`}
                         cx="50%"
                         cy="50%"
                         r="55%"
                       >
-                        <stop offset="22%" stopColor={cDark} />
-                        <stop offset="100%" stopColor={cLight} />
+                        <stop offset="22%" stopColor={cInner} />
+                        <stop offset="100%" stopColor={cOuter} />
                       </radialGradient>
                     );
                   })}
                 </defs>
 
-                {/* Outer carved mahogany & brushed brass rim */}
-                <circle cx="180" cy="180" r="176" fill="url(#wheel-bezel)" stroke="#120b04" strokeWidth="3" />
-                <circle cx="180" cy="180" r="168" fill="#1c1209" stroke="#d4af37" strokeWidth="1.5" strokeOpacity="0.55" />
-                <circle cx="180" cy="180" r="153" fill="url(#wheel-bezel)" stroke="#120b04" strokeWidth="2" />
+                {/* Outer antique bronze bevel & carved dark walnut ring */}
+                <circle cx="180" cy="180" r="174" fill="url(#salem-bronze)" stroke="#0d0805" strokeWidth="2.8" />
+                <circle cx="180" cy="180" r="168.5" fill="url(#salem-wood)" stroke="#0d0805" strokeWidth="1.5" />
+                <circle cx="180" cy="180" r="154" fill="none" stroke="#9e7f47" strokeWidth="2.2" strokeOpacity="0.72" />
+                <circle cx="180" cy="180" r="165" fill="none" stroke="#9e7f47" strokeWidth="0.7" strokeOpacity="0.35" />
 
-                {/* 24 Chasing Casino Marquee Light Bulbs */}
-                {Array.from({ length: BULB_COUNT }, (_, bIdx) => {
-                  const pos = polar(180, 180, 160.5, (bIdx * 360) / BULB_COUNT);
-                  const lit =
-                    stage === 'landed_flash'
-                      ? (bIdx + bulbTick) % 2 === 0
-                      : stage === 'spinning'
-                        ? (bIdx - bulbTick + 60) % 3 === 0
-                        : (bIdx + bulbTick) % 2 === 0;
+                {/* Fine engraved brass compass notches (classy, NO blinking bulbs!) */}
+                {Array.from({ length: COMPASS_NOTCHES }, (_, nIdx) => {
+                  const deg = (nIdx * 360) / COMPASS_NOTCHES;
+                  const major = nIdx % 3 === 0;
+                  const pOut = polar(180, 180, major ? 165.5 : 163.5, deg);
+                  const pIn = polar(180, 180, major ? 156.5 : 159, deg);
                   return (
-                    <g key={`bulb-${bIdx}`}>
-                      {lit && (
-                        <circle
-                          cx={pos.x}
-                          cy={pos.y}
-                          r="6.2"
-                          fill="#fde047"
-                          opacity={stage === 'landed_flash' ? 0.65 : 0.42}
-                        />
-                      )}
-                      <circle
-                        cx={pos.x}
-                        cy={pos.y}
-                        r="3.2"
-                        fill={lit ? '#fef9c3' : '#57421c'}
-                        stroke="#1c1209"
-                        strokeWidth="0.8"
-                      />
-                    </g>
+                    <line
+                      key={`notch-${nIdx}`}
+                      x1={pOut.x}
+                      y1={pOut.y}
+                      x2={pIn.x}
+                      y2={pIn.y}
+                      stroke="#b59457"
+                      strokeWidth={major ? 1.5 : 0.8}
+                      strokeOpacity={major ? 0.72 : 0.35}
+                    />
                   );
                 })}
 
-                {/* ROTATING WHEEL GROUP */}
+                {/* ROTATING WHEEL */}
                 <g transform={`rotate(${angle.toFixed(3)} 180 180)`}>
                   {wedges.map((role, idx) => {
                     const startDeg = idx * sliceDeg;
                     const endDeg = (idx + 1) * sliceDeg;
                     const midDeg = startDeg + sliceDeg / 2;
-                    const isWinner = stage === 'landed_flash' && idx === winIndex;
+                    const isWinner = stage === 'landed' && idx === winIndex;
                     const iconPos = polar(180, 180, 118, midDeg);
                     const textPos = polar(180, 180, 82, midDeg);
 
                     return (
                       <g key={`slice-${idx}`}>
                         <path
-                          d={buildWedgePath(180, 180, 149, 40, startDeg, endDeg)}
-                          fill={`url(#wg-${idx})`}
-                          stroke={isWinner ? '#fef08a' : '#d4af37'}
-                          strokeWidth={isWinner ? 3.5 : 1.5}
+                          d={buildWedgePath(180, 180, 151, 41, startDeg, endDeg)}
+                          fill={`url(#swg-${idx})`}
+                          stroke={isWinner ? '#e2c483' : '#8a6d3b'}
+                          strokeWidth={isWinner ? 2.6 : 1.25}
                         />
                         {isWinner && (
                           <path
-                            d={buildWedgePath(180, 180, 149, 40, startDeg, endDeg)}
-                            fill="#fde047"
-                            opacity="0.24"
+                            d={buildWedgePath(180, 180, 151, 41, startDeg, endDeg)}
+                            fill="#e2c483"
+                            opacity="0.16"
                           />
                         )}
-                        {/* Subtle radial highlight line */}
+                        {/* Dim non-winning wedges subtly when landed so the result stands out calmly */}
+                        {stage === 'landed' && !isWinner && (
+                          <path
+                            d={buildWedgePath(180, 180, 151, 41, startDeg, endDeg)}
+                            fill="#000000"
+                            opacity="0.42"
+                          />
+                        )}
+                        {/* Inner decorative hair-ring */}
                         <path
-                          d={buildWedgePath(180, 180, 149, 138, startDeg, endDeg)}
-                          fill="#ffffff"
-                          opacity="0.08"
+                          d={buildWedgePath(180, 180, 146, 145, startDeg, endDeg)}
+                          fill="#c9a96e"
+                          opacity="0.22"
                         />
-                        {/* Role emoji icon */}
+                        {/* Role icon */}
                         <text
                           x={iconPos.x}
                           y={iconPos.y}
                           textAnchor="middle"
                           dominantBaseline="central"
-                          fontSize={wedges.length <= 9 ? '22' : '18'}
+                          fontSize={wedges.length <= 9 ? '21' : '17.5'}
+                          opacity={stage === 'landed' && !isWinner ? 0.5 : 0.95}
                           transform={`rotate(${midDeg} ${iconPos.x.toFixed(1)} ${iconPos.y.toFixed(1)})`}
                         >
                           {ROLES[role].icon}
                         </text>
-                        {/* Crisp radial role label */}
+                        {/* Radial role name */}
                         <text
                           x={textPos.x}
                           y={textPos.y}
                           textAnchor="middle"
                           dominantBaseline="central"
-                          fill="#fef3c7"
-                          fontSize={wedges.length <= 9 ? '9.5' : '8'}
-                          fontWeight="700"
+                          fill={isWinner ? '#fef3c7' : '#e7dcc6'}
+                          fontSize={wedges.length <= 9 ? '9.2' : '8'}
+                          fontWeight="600"
                           fontFamily="Inter, system-ui, sans-serif"
-                          letterSpacing="0.3"
+                          letterSpacing="0.35"
+                          opacity={stage === 'landed' && !isWinner ? 0.45 : 0.92}
                           transform={`rotate(${midDeg - 90} ${textPos.x.toFixed(1)} ${textPos.y.toFixed(1)})`}
                         >
                           {shortWheelName(role)}
@@ -562,129 +507,109 @@ export function RoleRevealScreen({ view }: Props) {
                     );
                   })}
 
-                  {/* Brass pegs around the divider ribs (visually hit the top flapper!) */}
+                  {/* Antique small bronze pegs on each divider rib */}
                   {wedges.map((_, idx) => {
-                    const pegPos = polar(180, 180, 146.5, idx * sliceDeg);
+                    const pegPos = polar(180, 180, 149, idx * sliceDeg);
                     return (
                       <circle
                         key={`peg-${idx}`}
                         cx={pegPos.x}
                         cy={pegPos.y}
-                        r="3.8"
-                        fill="#fef08a"
-                        stroke="#451a03"
-                        strokeWidth="1.4"
+                        r="3"
+                        fill="#c9a96e"
+                        stroke="#1c1209"
+                        strokeWidth="1.2"
                       />
                     );
                   })}
                 </g>
 
-                {/* Glassy radial lighting overlay (stays fixed while wheel spins underneath!) */}
+                {/* Subtle candlelit depth overlay */}
                 <circle
                   cx="180"
                   cy="180"
-                  r="149"
-                  fill="url(#wheel-sheen)"
+                  r="151"
+                  fill="url(#salem-vignette)"
                   pointerEvents="none"
                 />
 
-                {/* Center ornate brass medallion (clickable to spin!) */}
+                {/* Inner dark carved medallion */}
                 <g
                   onClick={triggerSpin}
                   className={stage === 'ready_to_spin' ? 'cursor-pointer' : undefined}
                 >
-                  <circle cx="180" cy="180" r="42" fill="url(#wheel-hub)" stroke="#1c1209" strokeWidth="3" />
-                  <circle cx="180" cy="180" r="34" fill="#18110c" stroke="#facc15" strokeWidth="1.4" />
+                  <circle cx="180" cy="180" r="42" fill="url(#salem-hub)" stroke="#120c07" strokeWidth="2.6" />
+                  <circle cx="180" cy="180" r="35" fill="#14100d" stroke="#a6864c" strokeWidth="1.2" />
+                  <circle cx="180" cy="180" r="30.5" fill="none" stroke="#a6864c" strokeWidth="0.6" strokeOpacity="0.4" />
                   <text
                     x="180"
-                    y={stage === 'ready_to_spin' ? 176 : 181}
+                    y="180"
                     textAnchor="middle"
                     dominantBaseline="central"
-                    fontSize={stage === 'ready_to_spin' ? '13' : '22'}
-                    fontWeight="800"
+                    fontSize={stage === 'ready_to_spin' ? '10.5' : '21'}
+                    fontWeight="700"
                     fontFamily="Cinzel, Georgia, serif"
-                    fill="#fde68a"
-                    letterSpacing="1"
+                    fill="#dfd0b0"
+                    letterSpacing="1.6"
                   >
                     {stage === 'ready_to_spin'
                       ? 'SPIN'
-                      : stage === 'landed_flash'
+                      : stage === 'landed'
                         ? def.icon
-                        : '🌙'}
+                        : '☾'}
                   </text>
-                  {stage === 'ready_to_spin' && (
-                    <text
-                      x="180"
-                      y="191"
-                      textAnchor="middle"
-                      fontSize="7"
-                      fontWeight="700"
-                      fill="#f59e0b"
-                      letterSpacing="1.4"
-                    >
-                      APASĂ
-                    </text>
-                  )}
                 </g>
 
-                {/* Top 12 o'clock Golden Flapper Pointer (physically kicks on every peg!) */}
-                <g transform="translate(180, 12)">
+                {/* Top 12 o'clock Antique Bronze Dagger Pointer (physically kicks on pegs) */}
+                <g transform="translate(180, 10)">
                   <g
                     style={{
                       transform: `rotate(${flapperDeg}deg)`,
                       transformBox: 'fill-box',
-                      transformOrigin: '50% 20%',
-                      transition: 'transform 65ms ease-out',
+                      transformOrigin: '50% 18%',
+                      transition: 'transform 70ms ease-out',
                     }}
                   >
                     <polygon
-                      points="-13,-4 13,-4 0,36"
-                      fill="url(#wheel-hub)"
-                      stroke="#1c1209"
-                      strokeWidth="2.6"
+                      points="-10,-2 10,-2 0,34"
+                      fill="url(#salem-bronze)"
+                      stroke="#120c07"
+                      strokeWidth="2.2"
                       strokeLinejoin="round"
                     />
-                    <polygon points="-5,0 5,0 0,25" fill="#dc2626" />
-                    <circle cx="0" cy="4" r="5" fill="#fef08a" stroke="#451a03" strokeWidth="1.8" />
+                    <polygon points="0,-1 0,31 -4,6" fill="#e2c88e" opacity="0.35" />
+                    <circle cx="0" cy="4.5" r="4.2" fill="#2b1e12" stroke="#c7a76c" strokeWidth="1.6" />
                   </g>
                 </g>
               </svg>
             </div>
 
-            {/* Primary Casino Launch Button */}
-            {stage === 'ready_to_spin' && (
+            {/* Subtle, classy Noir Launch Button */}
+            {stage === 'ready_to_spin' ? (
               <button
                 type="button"
                 onClick={triggerSpin}
-                className="w-full py-4 rounded-2xl font-display font-extrabold tracking-[0.14em] text-base bg-gradient-to-r from-amber-600 via-yellow-500 to-amber-600 text-stone-950 border-2 border-amber-200 shadow-[0_0_32px_rgba(245,158,11,0.45)] hover:brightness-110 active:scale-[0.97] transition"
+                className="w-full py-3.5 rounded-2xl font-display font-bold tracking-[0.14em] text-sm uppercase bg-gradient-to-r from-[#2c1518] via-[#4a181e] to-[#2c1d12] text-amber-100 border border-amber-500/45 shadow-lg hover:border-amber-400/75 hover:brightness-110 active:scale-[0.98] transition inline-flex items-center justify-center gap-2"
               >
-                🎰 ÎNVÂRTE RULETA!
+                <RotateCw className="w-4 h-4 text-amber-300" />
+                Învârte Roata
               </button>
-            )}
-
-            {stage === 'spinning' && (
-              <div className="text-xs text-amber-300/80 font-medium py-2 animate-pulse">
-                ✨ Ruleta se învârte... nu arăta ecranul nimănui!
-              </div>
-            )}
-
-            {stage === 'landed_flash' && (
-              <div className="text-sm font-display font-bold text-amber-200 py-2 tracking-wider animate-bounce">
-                ✨ Rol extras: {def.name}! ✨
+            ) : (
+              <div className="h-[50px] flex items-center justify-center text-xs text-stone-400">
+                {stage === 'spinning' ? 'Roata încetinește...' : 'Se deschide cartea rolului...'}
               </div>
             )}
           </div>
         ) : stage === 'revealed' ? (
-          /* 3D FOIL REVEALED ROLE CARD */
+          /* CLEAN NOIR ROLE CARD (single subtle shimmer on entry) */
           <div
-            className={`relative w-full overflow-hidden rounded-3xl p-5 bg-gradient-to-b from-[#171b27] to-[#0d1018] border-2 ${borderGlow} anim-reveal-pop space-y-3.5`}
+            className={`relative w-full overflow-hidden rounded-3xl p-5 bg-gradient-to-b from-[#161923] to-[#0d1017] border-2 ${borderGlow} anim-reveal-soft space-y-3.5`}
           >
-            {/* Shimmering metallic foil sweep */}
             <div
-              className="pointer-events-none absolute inset-y-0 w-1/3 anim-foil-sweep"
+              className="pointer-events-none absolute inset-y-0 w-1/3 anim-foil-once"
               style={{
                 background:
-                  'linear-gradient(90deg, transparent 0%, rgba(254,240,138,0.22) 50%, transparent 100%)',
+                  'linear-gradient(90deg, transparent 0%, rgba(226,196,131,0.22) 50%, transparent 100%)',
               }}
             />
 
@@ -716,7 +641,7 @@ export function RoleRevealScreen({ view }: Props) {
             </ul>
 
             {me.mafiaTeam.length > 0 && (
-              <div className="relative rounded-2xl bg-red-950/50 border border-red-500/45 p-3 space-y-1.5">
+              <div className="relative rounded-2xl bg-red-950/45 border border-red-700/50 p-3 space-y-1.5">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-red-300">
                   Echipa ta Mafia
                 </div>
@@ -724,7 +649,7 @@ export function RoleRevealScreen({ view }: Props) {
                   {me.mafiaTeam.map((m) => (
                     <span
                       key={m.playerId}
-                      className="text-xs px-2.5 py-1 rounded-lg bg-red-900/55 border border-red-500/35 text-red-100 font-medium"
+                      className="text-xs px-2.5 py-1 rounded-lg bg-red-950/80 border border-red-700/40 text-red-100 font-medium"
                     >
                       {m.playerName} — {ROLES[m.role].name}
                       {m.playerId === me.id ? ' (Tu)' : ''}
@@ -735,7 +660,7 @@ export function RoleRevealScreen({ view }: Props) {
             )}
 
             {myRole === 'executioner' && me.exeTargetName && (
-              <div className="relative rounded-2xl bg-purple-950/55 border border-purple-500/45 p-3 flex items-center gap-3">
+              <div className="relative rounded-2xl bg-purple-950/45 border border-purple-600/45 p-3 flex items-center gap-3">
                 <ShieldAlert className="w-5 h-5 text-purple-300 shrink-0" />
                 <div className="text-xs text-purple-100">
                   Ținta ta secretă:{' '}
@@ -760,7 +685,7 @@ export function RoleRevealScreen({ view }: Props) {
             </div>
           </div>
         ) : (
-          /* HIDDEN PRIVACY CARD (Hold to peek again!) */
+          /* HIDDEN PRIVACY CARD (Hold to peek again) */
           <div
             onPointerDown={() => setHolding(true)}
             onPointerUp={() => setHolding(false)}
@@ -770,20 +695,20 @@ export function RoleRevealScreen({ view }: Props) {
             className={`no-select w-full cursor-pointer rounded-3xl p-6 transition-all duration-200 border-2 ${
               holding
                 ? `bg-[#12151f] ${borderGlow}`
-                : 'card-noir border-amber-500/35 hover:border-amber-400/60'
+                : 'card-noir border-amber-600/30 hover:border-amber-500/55'
             }`}
           >
             {!holding ? (
               <div className="py-12 text-center space-y-4">
-                <div className="w-16 h-16 rounded-full mx-auto bg-amber-500/15 border border-amber-500/40 flex items-center justify-center animate-slow-pulse">
-                  <Eye className="w-8 h-8 text-amber-300" />
+                <div className="w-16 h-16 rounded-full mx-auto bg-amber-500/10 border border-amber-500/35 flex items-center justify-center">
+                  <Eye className="w-7 h-7 text-amber-300/90" />
                 </div>
                 <div>
                   <div className="font-display text-xl font-bold text-amber-100">
                     Ține apăsat ca să revezi rolul
                   </div>
                   <p className="text-xs text-stone-400 mt-1">
-                    Ecranul se ascunde automat când ridici degetul.
+                    Se ascunde automat când ridici degetul.
                   </p>
                 </div>
               </div>
@@ -804,7 +729,7 @@ export function RoleRevealScreen({ view }: Props) {
                     {me.mafiaTeam.map((m) => (
                       <span
                         key={m.playerId}
-                        className="text-[11px] px-2 py-0.5 rounded bg-red-900/60 text-red-100 border border-red-500/40"
+                        className="text-[11px] px-2 py-0.5 rounded bg-red-950/80 text-red-100 border border-red-700/45"
                       >
                         {m.playerName} ({ROLES[m.role].name})
                       </span>
@@ -829,20 +754,20 @@ export function RoleRevealScreen({ view }: Props) {
         </div>
         <button
           type="button"
-          disabled={!hasSpun || stage === 'spinning' || stage === 'landed_flash'}
+          disabled={!hasSpun || stage === 'spinning' || stage === 'landed'}
           onClick={() => {
             if (stage === 'revealed') setStage('hidden');
             void emitAck('game:ready');
           }}
           className={`w-full py-3.5 rounded-2xl font-display font-bold tracking-wider text-base flex items-center justify-center gap-2 border transition active:scale-[0.98] disabled:opacity-40 ${
             me.ready
-              ? 'bg-emerald-900/55 text-emerald-200 border-emerald-500/55'
-              : 'bg-gradient-to-r from-amber-700 to-red-800 text-amber-50 border-amber-400/50 shadow-lg'
+              ? 'bg-emerald-950/75 text-emerald-200 border-emerald-600/50'
+              : 'bg-gradient-to-r from-amber-800 to-red-900 text-amber-50 border-amber-500/45 shadow-lg'
           }`}
         >
           <Check className="w-5 h-5" />
           {!hasSpun
-            ? 'Învârte mai întâi ruleta'
+            ? 'Învârte mai întâi roata'
             : me.ready
               ? 'Ești gata! (Așteptăm restul...)'
               : 'Sunt gata!'}

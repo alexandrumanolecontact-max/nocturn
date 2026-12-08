@@ -232,45 +232,25 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 224, 150, 0.16);
 }
 
-/* ── Casino Roulette Wheel & Foil Reveal ───────────────────────────────────── */
-@keyframes sunburstSpin {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
+/* ── Antique Role Wheel & Subtle Reveal ────────────────────────────────────── */
+@keyframes foilSweepOnce {
+  0% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+  25% { opacity: 0.28; }
+  100% { transform: translateX(240%) skewX(-20deg); opacity: 0; }
 }
 
-@keyframes foilSweep {
-  0% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
-  20% { opacity: 0.55; }
-  65% { opacity: 0.45; }
-  100% { transform: translateX(220%) skewX(-22deg); opacity: 0; }
+@keyframes revealSoft {
+  0% { opacity: 0; transform: translateY(10px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@keyframes sparkBurst {
-  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
-  70% { opacity: 0.95; }
-  100% { transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(1.1); opacity: 0; }
+.anim-foil-once {
+  animation: foilSweepOnce 1.4s ease-out 0.15s 1 forwards;
+  opacity: 0;
 }
 
-@keyframes revealPop {
-  0% { opacity: 0; transform: scale(0.76) rotateY(42deg); }
-  60% { opacity: 1; transform: scale(1.04) rotateY(-5deg); }
-  100% { opacity: 1; transform: scale(1) rotateY(0deg); }
-}
-
-.anim-sunburst {
-  animation: sunburstSpin 28s linear infinite;
-}
-
-.anim-foil-sweep {
-  animation: foilSweep 2.6s ease-in-out infinite;
-}
-
-.anim-spark-burst {
-  animation: sparkBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.anim-reveal-pop {
-  animation: revealPop 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.anim-reveal-soft {
+  animation: revealSoft 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 
