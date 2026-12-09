@@ -277,7 +277,7 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
         {showTumbler ? (
           <div className="w-full max-w-[368px] space-y-4">
             <div className="relative rounded-3xl p-2.5 panel-hearth">
-              <CornerFiligree size={18} />
+              <CornerFiligree radius="3xl" />
 
               <div
                 className="relative w-full overflow-hidden rounded-2xl bg-[#0c0f15] border border-[#c9a35b]/30 shadow-inner"
@@ -393,10 +393,11 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
           <div
             className={`relative w-full overflow-hidden rounded-3xl p-5 ${panelTone} anim-reveal-soft space-y-3.5`}
           >
-            <CornerFiligree size={18} />
+            <CornerFiligree radius="3xl" />
             <div
               className="pointer-events-none absolute inset-y-0 w-1/3 anim-foil-once"
               style={{
+                margin: 0,
                 background:
                   'linear-gradient(90deg, transparent 0%, rgba(235,210,155,0.22) 50%, transparent 100%)',
               }}
@@ -485,7 +486,7 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
               holding ? panelTone : 'panel-hearth hover:brightness-105'
             }`}
           >
-            <CornerFiligree size={18} />
+            <CornerFiligree radius="3xl" />
             {!holding ? (
               <div className="py-10 text-center space-y-3.5">
                 <div className="flex justify-center opacity-90">

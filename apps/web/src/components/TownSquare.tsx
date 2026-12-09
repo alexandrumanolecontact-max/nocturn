@@ -616,10 +616,10 @@ export const TownSquare: React.FC<Props> = ({
         );
       })}
 
-      {/* Engraved Antique Brass Inner Cartographer Frame & Corner Filigree */}
-      <div className="pointer-events-none absolute inset-1.5 rounded-[18px] border border-[#c9a35b]/25 z-[91]" />
+      {/* Engraved Antique Brass Inner Cartographer Frame & Concentric Corner Filigree */}
+      <div className="pointer-events-none absolute inset-[5.5px] rounded-[16.5px] border border-[#c9a35b]/25 z-[91]" />
       <div className="pointer-events-none absolute inset-0 z-[92]">
-        <CornerFiligree size={22} color="#e0c078" />
+        <CornerFiligree radius="3xl" color="#e5c782" />
       </div>
 
       {/* Corner Time-of-Day Heraldic Pill */}

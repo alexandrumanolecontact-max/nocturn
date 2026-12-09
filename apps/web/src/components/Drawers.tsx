@@ -74,7 +74,7 @@ export function WillDrawer({
         className="relative w-full max-w-lg max-h-[90dvh] panel-hearth rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden animate-card"
         onClick={(e) => e.stopPropagation()}
       >
-        <CornerFiligree size={14} />
+        <CornerFiligree radius="3xl" topOnlyOnMobile />
 
         {/* Header */}
         <div className="px-4 py-3.5 border-b border-[#c9a35b]/28 flex items-center justify-between gap-2">
@@ -259,7 +259,7 @@ export function GuideDrawer({ view, notes, onChangeNote, onClose }: GuideDrawerP
         className="relative w-full max-w-lg max-h-[90dvh] panel-hearth rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden animate-card"
         onClick={(e) => e.stopPropagation()}
       >
-        <CornerFiligree size={14} />
+        <CornerFiligree radius="3xl" topOnlyOnMobile />
 
         <div className="px-4 pt-3.5 pb-2.5 border-b border-[#c9a35b]/28 space-y-2.5">
           <div className="flex items-center justify-between gap-2">

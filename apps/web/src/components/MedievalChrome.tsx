@@ -124,36 +124,89 @@ export const AlpineBackdrop: React.FC<{ scene: AlpineScene; dimmer?: boolean }> 
   );
 };
 
-/** Delicate engraved antique brass corner brackets for medieval panels. */
-export const CornerFiligree: React.FC<{ color?: string; size?: number }> = ({
-  color = '#d5b26b',
-  size = 16,
-}) => (
-  <>
-    {(
-      [
-        'top-1.5 left-1.5',
-        'top-1.5 right-1.5 -scale-x-100',
-        'bottom-1.5 left-1.5 -scale-y-100',
-        'bottom-1.5 right-1.5 -scale-x-100 -scale-y-100',
-      ] as const
-    ).map((pos, idx) => (
-      <svg
-        key={idx}
-        width={size}
-        height={size}
-        viewBox="0 0 18 18"
-        fill="none"
-        aria-hidden="true"
-        className={`pointer-events-none absolute ${pos} opacity-65`}
-      >
-        <path d="M1.5 15V4.5C1.5 2.8 2.8 1.5 4.5 1.5H15" stroke={color} strokeWidth="1.25" />
-        <path d="M4.5 11V5.5C4.5 4.95 4.95 4.5 5.5 4.5H11" stroke={color} strokeWidth="0.65" opacity="0.65" />
-        <polygon points="3.5,3.5 5.2,3.5 3.5,5.2" fill={color} />
-      </svg>
-    ))}
-  </>
-);
+/**
+ * Delicate concentric engraved antique-brass corner arcs for medieval panels.
+ * Wrapped in a zero-margin `inset-0` layer so parent `space-y-*` / `space-x-*`
+ * utilities in Tailwind v4 can never push the corner accents into card content.
+ */
+export const CornerFiligree: React.FC<{
+  color?: string;
+  radius?: '2xl' | '3xl';
+  topOnlyOnMobile?: boolean;
+}> = ({ color = '#d5b26b', radius = '2xl', topOnlyOnMobile = false }) => {
+  const isLarge = radius === '3xl';
+  const dim = isLarge ? 26 : 20;
+  const insetClass = isLarge
+    ? ([
+        ['top-[5px] left-[5px]', false],
+        ['top-[5px] right-[5px] -scale-x-100', false],
+        ['bottom-[5px] left-[5px] -scale-y-100', true],
+        ['bottom-[5px] right-[5px] -scale-x-100 -scale-y-100', true],
+      ] as const)
+    : ([
+        ['top-[4px] left-[4px]', false],
+        ['top-[4px] right-[4px] -scale-x-100', false],
+        ['bottom-[4px] left-[4px] -scale-y-100', true],
+        ['bottom-[4px] right-[4px] -scale-x-100 -scale-y-100', true],
+      ] as const);
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 rounded-[inherit]"
+      style={{ margin: 0 }}
+    >
+      {insetClass.map(([pos, isBottom], idx) => (
+        <svg
+          key={idx}
+          width={dim}
+          height={dim}
+          viewBox={`0 0 ${dim} ${dim}`}
+          fill="none"
+          className={`absolute ${pos} opacity-70 ${
+            topOnlyOnMobile && isBottom ? 'hidden sm:block' : ''
+          }`}
+        >
+          {isLarge ? (
+            <>
+              <path
+                d="M1 24.5V17.5A16.5 16.5 0 0 1 17.5 1H24.5"
+                stroke={color}
+                strokeWidth="1.25"
+                strokeLinecap="round"
+              />
+              <path
+                d="M4.2 14.2A14 14 0 0 1 14.2 4.2"
+                stroke={color}
+                strokeWidth="0.7"
+                strokeLinecap="round"
+                opacity="0.45"
+              />
+              <circle cx="5.9" cy="5.9" r="0.9" fill={color} opacity="0.85" />
+            </>
+          ) : (
+            <>
+              <path
+                d="M0.75 18.2V11.75A11 11 0 0 1 11.75 0.75H18.2"
+                stroke={color}
+                strokeWidth="1.15"
+                strokeLinecap="round"
+              />
+              <path
+                d="M3.4 9.5A8.6 8.6 0 0 1 9.5 3.4"
+                stroke={color}
+                strokeWidth="0.65"
+                strokeLinecap="round"
+                opacity="0.45"
+              />
+              <circle cx="4" cy="4" r="0.75" fill={color} opacity="0.85" />
+            </>
+          )}
+        </svg>
+      ))}
+    </div>
+  );
+};
 
 type CardVariant = 'stone' | 'hearth' | 'crimson' | 'emerald' | 'amethyst';
 
@@ -231,6 +284,7 @@ export const WaxSeal: React.FC<{
       height={size}
       viewBox="0 0 48 48"
       className={`drop-shadow-[0_4px_8px_rgba(0,0,0,0.55)] shrink-0 ${className}`}
+      style={className.includes('absolute') ? { margin: 0 } : undefined}
       aria-hidden="true"
     >
       {/* Organic melted wax edge */}
@@ -356,11 +410,17 @@ export const ParchmentScroll: React.FC<{
   <div
     className={`relative rounded-2xl p-5 ${ruled ? 'parchment-ruled' : 'parchment'} ${className}`}
   >
-    {/* Subtle brass pin studs in corners */}
-    <span className="pointer-events-none absolute top-2.5 left-2.5 w-1.5 h-1.5 rounded-full bg-[#8a6530]/60" />
-    <span className="pointer-events-none absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#8a6530]/60" />
-    <span className="pointer-events-none absolute bottom-2.5 left-2.5 w-1.5 h-1.5 rounded-full bg-[#8a6530]/60" />
-    <span className="pointer-events-none absolute bottom-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#8a6530]/60" />
+    {/* Subtle brass pin studs isolated in zero-margin layer (immune to space-y-*) */}
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 rounded-[inherit]"
+      style={{ margin: 0 }}
+    >
+      <span className="absolute top-2.5 left-2.5 w-1.5 h-1.5 rounded-full bg-[#8a6530]/60" />
+      <span className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#8a6530]/60" />
+      <span className="absolute bottom-2.5 left-2.5 w-1.5 h-1.5 rounded-full bg-[#8a6530]/60" />
+      <span className="absolute bottom-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#8a6530]/60" />
+    </div>
 
     {title && (
       <div className="flex items-center justify-between border-b border-[#7a582a]/30 pb-2 mb-2.5">
