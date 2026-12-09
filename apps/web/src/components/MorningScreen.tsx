@@ -1,15 +1,18 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
   Eye,
   Plus,
+  Skull,
   Sun,
   VolumeX,
 } from 'lucide-react';
 import { ROLES, type ClientGameView } from '@nocturn/engine';
+import { audioEngine } from '../lib/audio';
 import { emitAck } from '../lib/socket';
 import { factionBadgeClasses } from '../lib/ui';
+import { DeathBloodEdgeRim, DeathBloodOverlay } from './DeathBloodOverlay';
 import {
   AlpineBackdrop,
   MedievalCard,
@@ -45,6 +48,8 @@ export function MorningScreen({
   } = view;
   const [revealPrivate, setRevealPrivate] = useState(false);
   const [addedTags, setAddedTags] = useState<Set<string>>(() => new Set());
+  const [showBloodOverlay, setShowBloodOverlay] = useState(false);
+  const seenDeathKeyRef = useRef<string | null>(null);
 
   const tonightMsgs = me.nightLog.filter((m) => m.night === nightNumber);
   const currentDeath = morningDeaths[morningRevealIndex] ?? null;
@@ -52,6 +57,22 @@ export function MorningScreen({
     ? players.find((p) => p.id === currentDeath.playerId)
     : null;
   const hasMoreDeaths = morningRevealIndex + 1 < morningDeaths.length;
+  const myDeathEntry = morningDeaths.find((d) => d.playerId === me.id) ?? null;
+  const isMyDeathRevealedNow = currentDeath?.playerId === me.id;
+  const myDeathAlreadyRevealed =
+    myDeathEntry !== null &&
+    morningDeaths.findIndex((d) => d.playerId === me.id) <= morningRevealIndex;
+
+  useEffect(() => {
+    if (!isMyDeathRevealedNow || !myDeathEntry) return;
+    const key = `${view.roomCode}:${nightNumber}:${me.id}`;
+    if (seenDeathKeyRef.current === key) return;
+    seenDeathKeyRef.current = key;
+    setShowBloodOverlay(true);
+    if (view.settings.vibrateOnWake) {
+      audioEngine.vibrateDeath();
+    }
+  }, [isMyDeathRevealedNow, myDeathEntry, view.roomCode, nightNumber, me.id, view.settings.vibrateOnWake]);
 
   const handleAddTag = (tag: string) => {
     onAppendWill(tag);
@@ -61,6 +82,16 @@ export function MorningScreen({
   return (
     <div className="relative min-h-dvh px-4 pt-5 pb-28">
       <AlpineBackdrop scene="day" />
+
+      {showBloodOverlay && myDeathEntry && (
+        <DeathBloodOverlay
+          nightNumber={nightNumber}
+          role={myDeathEntry.role}
+          causesRo={myDeathEntry.causesRo}
+          onDismiss={() => setShowBloodOverlay(false)}
+        />
+      )}
+      {!showBloodOverlay && myDeathAlreadyRevealed && <DeathBloodEdgeRim />}
 
       <div className="relative z-10 max-w-6xl mx-auto space-y-4">
         {/* Header — px-16 on mobile keeps floating [🔊][🚪] buttons clear */}
@@ -86,6 +117,23 @@ export function MorningScreen({
 
           {/* RIGHT: Private Night Result + Death Reveal Parchment */}
           <div className="lg:col-span-5 max-w-lg w-full mx-auto lg:max-w-none space-y-4">
+            {/* Persistent reminder for the player eliminated tonight */}
+            {myDeathAlreadyRevealed && myDeathEntry && (
+              <MedievalCard
+                variant="crimson"
+                filigree={false}
+                className="px-4 py-3 flex items-center gap-3 animate-card border-[#cf555b]/65"
+              >
+                <Skull className="w-5 h-5 text-[#f4a8ac] shrink-0" />
+                <div className="text-xs text-[#fde6e7]">
+                  <strong className="font-display uppercase tracking-wider">
+                    Ai fost eliminat în Noaptea {nightNumber}.
+                  </strong>{' '}
+                  Păstrează liniștea până la finalul meciului.
+                </div>
+              </MedievalCard>
+            )}
+
             {/* Blackmailed Alert */}
             {me.alive && me.blackmailedToday && (
               <MedievalCard variant="crimson" className="p-4 flex items-start gap-3 animate-card">

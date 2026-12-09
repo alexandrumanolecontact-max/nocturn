@@ -381,6 +381,16 @@ class NocturnAudioEngine {
     }
   }
 
+  public vibrateDeath(): void {
+    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+      try {
+        navigator.vibrate([220, 90, 380]);
+      } catch {
+        // ignore
+      }
+    }
+  }
+
   public vibrateTick(ms = 9): void {
     if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
       try {

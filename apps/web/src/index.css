@@ -480,10 +480,108 @@
   animation: revealSoft 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* ── Morning Victim Blood Death Sequence ───────────────────────────────────── */
+@keyframes bloodShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  12% { transform: translate3d(-6px, 4px, 0) rotate(-0.45deg); }
+  26% { transform: translate3d(6px, -4px, 0) rotate(0.45deg); }
+  40% { transform: translate3d(-5px, -2px, 0) rotate(-0.3deg); }
+  56% { transform: translate3d(4px, 3px, 0) rotate(0.25deg); }
+  74% { transform: translate3d(-2px, 1px, 0); }
+}
+
+@keyframes bloodFlash {
+  0% { opacity: 0.92; }
+  22% { opacity: 0.48; }
+  46% { opacity: 0.68; }
+  100% { opacity: 0; }
+}
+
+@keyframes bloodVignettePulse {
+  0%, 100% { opacity: 0.86; }
+  50% { opacity: 1; }
+}
+
+@keyframes bloodCurtainDrop {
+  0% { transform: translateY(-92%); }
+  65% { transform: translateY(-2%); }
+  100% { transform: translateY(0%); }
+}
+
+@keyframes bloodDripStretch {
+  0% { transform: scaleY(0.08); opacity: 0.4; }
+  18% { opacity: 0.98; }
+  100% { transform: scaleY(1); opacity: 0.96; }
+}
+
+@keyframes bloodDropFall {
+  0% { transform: translateY(0) scale(0.75); opacity: 0; }
+  14% { opacity: 0.95; transform: translateY(8px) scale(1); }
+  88% { opacity: 0.85; }
+  100% { transform: translateY(62vh) scale(0.85, 1.35); opacity: 0; }
+}
+
+@keyframes bloodSplatterPop {
+  0% { transform: scale(0.28); opacity: 0; }
+  45% { transform: scale(1.06); opacity: 0.95; }
+  100% { transform: scale(1); opacity: 0.9; }
+}
+
+@keyframes bloodSlash {
+  0% { transform: translate3d(-45%, -35%, 0) rotate(-28deg) scaleX(0.05); opacity: 0; }
+  22% { opacity: 0.92; }
+  55% { transform: translate3d(12%, 14%, 0) rotate(-28deg) scaleX(1.15); opacity: 0.72; }
+  100% { transform: translate3d(28%, 26%, 0) rotate(-28deg) scaleX(1.25); opacity: 0; }
+}
+
+.anim-blood-shake {
+  animation: bloodShake 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1 both;
+}
+
+.anim-blood-flash {
+  animation: bloodFlash 1.15s ease-out 1 forwards;
+}
+
+.anim-blood-vignette {
+  animation: bloodVignettePulse 2.8s ease-in-out infinite;
+}
+
+.anim-blood-curtain {
+  animation: bloodCurtainDrop 1.25s cubic-bezier(0.16, 0.84, 0.28, 1) 1 both;
+}
+
+.anim-blood-drip {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: bloodDripStretch 2.7s cubic-bezier(0.22, 0.7, 0.25, 1) 1 both;
+}
+
+.anim-blood-drop {
+  animation: bloodDropFall 3.8s ease-in infinite;
+}
+
+.anim-blood-splatter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bloodSplatterPop 0.42s cubic-bezier(0.12, 0.9, 0.25, 1) 1 both;
+}
+
+.anim-blood-slash {
+  animation: bloodSlash 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.05s 1 both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-alpine-drift,
   .anim-valley-fog,
-  .anim-mote-rise {
+  .anim-mote-rise,
+  .anim-blood-shake,
+  .anim-blood-flash,
+  .anim-blood-vignette,
+  .anim-blood-curtain,
+  .anim-blood-drip,
+  .anim-blood-drop,
+  .anim-blood-splatter,
+  .anim-blood-slash {
     animation: none;
   }
 }
