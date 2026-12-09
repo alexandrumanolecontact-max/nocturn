@@ -17,15 +17,23 @@ import {
   ParchmentScroll,
   WaxSeal,
 } from './MedievalChrome';
+import { MafiaTeamCard } from './MafiaTeamCard';
 import { CharacterSprite } from './TownAssets';
 import { TownSquare } from './TownSquare';
 
 interface Props {
   view: ClientGameView;
   onAppendWill: (line: string) => void;
+  mafiaTeamHidden: boolean;
+  onToggleMafiaTeam: () => void;
 }
 
-export function MorningScreen({ view, onAppendWill }: Props) {
+export function MorningScreen({
+  view,
+  onAppendWill,
+  mafiaTeamHidden,
+  onToggleMafiaTeam,
+}: Props) {
   const {
     me,
     players,
@@ -263,6 +271,12 @@ export function MorningScreen({ view, onAppendWill }: Props) {
                 </div>
               )}
             </div>
+
+            <MafiaTeamCard
+              view={view}
+              hidden={mafiaTeamHidden}
+              onToggleHidden={onToggleMafiaTeam}
+            />
           </div>
         </div>
       </div>

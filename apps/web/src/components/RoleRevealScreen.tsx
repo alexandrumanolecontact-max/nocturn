@@ -27,6 +27,7 @@ import {
   MountainCrest,
   WaxSeal,
 } from './MedievalChrome';
+import { MafiaTeamList } from './MafiaTeamCard';
 
 interface Props {
   view: ClientGameView;
@@ -437,21 +438,11 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
             </ul>
 
             {me.mafiaTeam.length > 0 && (
-              <div className="relative rounded-xl bg-[#3d1014]/75 border border-[#c2555a]/50 p-3 space-y-1.5">
+              <div className="relative rounded-xl bg-[#3d1014]/75 border border-[#c2555a]/50 p-3 space-y-2">
                 <div className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#f5b7b7]">
-                  ✦ Frăția ta (Mafia)
+                  ✦ Frăția ta (Mafia · {me.mafiaTeam.length})
                 </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {me.mafiaTeam.map((m) => (
-                    <span
-                      key={m.playerId}
-                      className="text-xs px-2.5 py-1 rounded-lg bg-black/40 border border-[#b8464c]/45 text-[#fce2e2] font-medium"
-                    >
-                      {m.playerName} — {ROLES[m.role].name}
-                      {m.playerId === me.id ? ' (Tu)' : ''}
-                    </span>
-                  ))}
-                </div>
+                <MafiaTeamList view={view} />
               </div>
             )}
 
@@ -528,15 +519,11 @@ export function RoleRevealScreen({ view, onRequestExit }: Props) {
                   {def.shortSummaryRo}
                 </p>
                 {me.mafiaTeam.length > 0 && (
-                  <div className="pt-2 flex flex-wrap justify-center gap-1">
-                    {me.mafiaTeam.map((m) => (
-                      <span
-                        key={m.playerId}
-                        className="text-[11px] px-2 py-0.5 rounded bg-black/45 text-[#fce2e2] border border-[#b8464c]/45"
-                      >
-                        {m.playerName} ({ROLES[m.role].name})
-                      </span>
-                    ))}
+                  <div className="pt-2 text-left space-y-1.5">
+                    <div className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#f5b7b7] text-center">
+                      ✦ Frăția Mafiei
+                    </div>
+                    <MafiaTeamList view={view} />
                   </div>
                 )}
                 {myRole === 'executioner' && me.exeTargetName && (

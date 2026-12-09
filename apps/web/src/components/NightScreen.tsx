@@ -20,6 +20,7 @@ import {
   MedievalDivider,
   WaxSeal,
 } from './MedievalChrome';
+import { MafiaTeamCard, MafiaTeamList } from './MafiaTeamCard';
 import { CharacterSprite } from './TownAssets';
 import { TownSquare } from './TownSquare';
 
@@ -27,9 +28,17 @@ interface Props {
   view: ClientGameView;
   onOpenWill: () => void;
   onRequestExit: () => void;
+  mafiaTeamHidden: boolean;
+  onToggleMafiaTeam: () => void;
 }
 
-export function NightScreen({ view, onOpenWill, onRequestExit }: Props) {
+export function NightScreen({
+  view,
+  onOpenWill,
+  onRequestExit,
+  mafiaTeamHidden,
+  onToggleMafiaTeam,
+}: Props) {
   const { me, players, phase, nightNumber, currentNightStep } = view;
   const seconds = useCountdown(
     view.phaseEndsAt,
@@ -64,7 +73,7 @@ export function NightScreen({ view, onOpenWill, onRequestExit }: Props) {
             <TownSquare view={view} mood="dusk" />
           </div>
 
-          <div className="lg:col-span-5 max-w-md w-full mx-auto">
+          <div className="lg:col-span-5 max-w-md w-full mx-auto space-y-4">
             <MedievalCard variant="hearth" className="p-6 text-center space-y-4">
               <div className="space-y-1.5">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#c9a35b]/12 border border-[#c9a35b]/40 font-display text-[10px] uppercase tracking-[0.22em] text-[#ecd5a0]">
@@ -138,6 +147,12 @@ export function NightScreen({ view, onOpenWill, onRequestExit }: Props) {
                 </div>
               )}
             </MedievalCard>
+
+            <MafiaTeamCard
+              view={view}
+              hidden={mafiaTeamHidden}
+              onToggleHidden={onToggleMafiaTeam}
+            />
           </div>
         </div>
       </div>
@@ -278,7 +293,7 @@ export function NightScreen({ view, onOpenWill, onRequestExit }: Props) {
         </div>
 
         {isMafia && (
-          <div className="rounded-2xl bg-[#1a0a0c]/85 border border-[#a13d42]/45 p-3 space-y-2">
+          <div className="rounded-2xl bg-[#1a0a0c]/85 border border-[#a13d42]/45 p-3 space-y-2.5">
             <div className="text-[11px] text-[#e6b5b7] font-medium">
               🤝 Faceți semne IRL fără zgomot.{' '}
               {me.role === 'godfather'
@@ -287,29 +302,10 @@ export function NightScreen({ view, onOpenWill, onRequestExit }: Props) {
                   ? 'Decizia Godfather-ului are prioritate.'
                   : 'Alege ținta pentru abilitatea ta.'}
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              {me.mafiaTeam
-                .filter((m) => m.alive)
-                .map((m) => {
-                  const chosenName = m.targetId
-                    ? players.find((p) => p.id === m.targetId)?.name
-                    : null;
-                  return (
-                    <span
-                      key={m.playerId}
-                      className={`text-[11px] px-2 py-0.5 rounded-md border ${
-                        m.confirmed
-                          ? 'bg-[#4f161a]/70 border-[#b84b52]/60 text-[#fae3e4]'
-                          : 'bg-black/55 border-[#c9a35b]/15 text-[#a89f8e]'
-                      }`}
-                    >
-                      {m.playerName} ({ROLES[m.role].name}):{' '}
-                      <strong>{chosenName ?? '...'}</strong>
-                      {m.confirmed ? ' ✓' : ''}
-                    </span>
-                  );
-                })}
+            <div className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#f0b4b7]">
+              Frăția Mafiei · {me.mafiaTeam.filter((m) => m.alive).length}/{me.mafiaTeam.length} în viață
             </div>
+            <MafiaTeamList view={view} nightMode showTargets />
           </div>
         )}
 

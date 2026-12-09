@@ -26,6 +26,7 @@ export function App() {
   const [toast, setToast] = useState<string | null>(null);
   const [drawer, setDrawer] = useState<ActiveDrawer>('none');
   const [confirmExit, setConfirmExit] = useState(false);
+  const [mafiaTeamHidden, setMafiaTeamHidden] = useState(false);
   const [narratorOverride, setNarratorOverride] = useState<boolean | null>(null);
 
   // Local instant-response buffers for Will, Death Note, and private claim notes
@@ -115,6 +116,7 @@ export function App() {
       setDeathNoteText(view.me.deathNote);
       setKeepDeathNote(view.me.keepDeathNote);
       setNotes(view.me.privateNotes);
+      setMafiaTeamHidden(false);
     }
   }, [view]);
 
@@ -328,17 +330,30 @@ export function App() {
           view={view}
           onOpenWill={() => setDrawer('will')}
           onRequestExit={() => setConfirmExit(true)}
+          mafiaTeamHidden={mafiaTeamHidden}
+          onToggleMafiaTeam={() => setMafiaTeamHidden((h) => !h)}
         />
       )}
 
       {view.phase === 'morning' && (
-        <MorningScreen view={view} onAppendWill={handleAppendWill} />
+        <MorningScreen
+          view={view}
+          onAppendWill={handleAppendWill}
+          mafiaTeamHidden={mafiaTeamHidden}
+          onToggleMafiaTeam={() => setMafiaTeamHidden((h) => !h)}
+        />
       )}
 
       {(view.phase === 'day_discussion' ||
         view.phase === 'trial_defense' ||
         view.phase === 'trial_vote' ||
-        view.phase === 'trial_verdict') && <DayScreen view={view} />}
+        view.phase === 'trial_verdict') && (
+        <DayScreen
+          view={view}
+          mafiaTeamHidden={mafiaTeamHidden}
+          onToggleMafiaTeam={() => setMafiaTeamHidden((h) => !h)}
+        />
+      )}
 
       {view.phase === 'game_over' && (
         <GameOverScreen view={view} onLeave={handleLeave} />

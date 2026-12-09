@@ -15,6 +15,7 @@ import {
   MountainCrest,
   WaxSeal,
 } from './MedievalChrome';
+import { MafiaTeamList } from './MafiaTeamCard';
 import { CharacterSprite } from './TownAssets';
 
 export type ActiveDrawer = 'none' | 'will' | 'guide' | 'role';
@@ -308,40 +309,56 @@ export function GuideDrawer({ view, notes, onChangeNote, onClose }: GuideDrawerP
                 Notițe <strong className="not-italic text-[#f2d99d]">100% private</strong> — nu apar
                 la moarte. Notează ce rol a pretins fiecare sătean.
               </p>
-              {view.players.map((p) => (
-                <div
-                  key={p.id}
-                  className="flex items-center gap-2 rounded-xl bg-[#0e1118]/75 border border-[#c9a35b]/20 px-3 py-2"
-                >
-                  <CharacterSprite
-                    avatarId={p.avatarId}
-                    pose={p.alive ? 'idle' : 'tombstone'}
-                    size={26}
-                    className="shrink-0"
-                  />
-                  <span
-                    className={`text-xs font-medium w-24 truncate ${!p.alive ? 'line-through text-[#8c816f]' : 'text-[#f3e9d6]'}`}
+              {view.players.map((p) => {
+                const mafiaAlly = view.me.mafiaTeam.find(
+                  (m) => m.playerId === p.id && m.playerId !== view.me.id,
+                );
+                return (
+                  <div
+                    key={p.id}
+                    className={`flex items-center gap-2 rounded-xl border px-3 py-2 ${
+                      mafiaAlly
+                        ? 'bg-[#2a0e11]/75 border-[#b84c52]/45'
+                        : 'bg-[#0e1118]/75 border-[#c9a35b]/20'
+                    }`}
                   >
-                    {p.name}
-                  </span>
-                  {!p.alive && p.revealedRole ? (
-                    <span
-                      className={`text-[11px] px-2 py-0.5 rounded border ${factionBadgeClasses(ROLES[p.revealedRole].faction)}`}
-                    >
-                      {ROLES[p.revealedRole].name}
-                    </span>
-                  ) : (
-                    <input
-                      type="text"
-                      value={notes[p.id] ?? ''}
-                      onChange={(e) => onChangeNote(p.id, e.target.value)}
-                      placeholder="ex. claim Doc / sus"
-                      maxLength={40}
-                      className="input-medieval flex-1 rounded-lg px-2.5 py-1 text-xs text-[#f2d99d] placeholder:text-[#786e5d]"
+                    <CharacterSprite
+                      avatarId={p.avatarId}
+                      pose={p.alive ? 'idle' : 'tombstone'}
+                      size={26}
+                      className="shrink-0"
                     />
-                  )}
-                </div>
-              ))}
+                    <div className="w-24 min-w-0">
+                      <span
+                        className={`block text-xs font-medium truncate ${!p.alive ? 'line-through text-[#8c816f]' : 'text-[#f3e9d6]'}`}
+                      >
+                        {p.name}
+                      </span>
+                      {mafiaAlly && p.alive && (
+                        <span className="block text-[9.5px] font-bold text-[#f3a8ac] truncate">
+                          {ROLES[mafiaAlly.role].icon} {ROLES[mafiaAlly.role].name}
+                        </span>
+                      )}
+                    </div>
+                    {!p.alive && p.revealedRole ? (
+                      <span
+                        className={`text-[11px] px-2 py-0.5 rounded border ${factionBadgeClasses(ROLES[p.revealedRole].faction)}`}
+                      >
+                        {ROLES[p.revealedRole].name}
+                      </span>
+                    ) : (
+                      <input
+                        type="text"
+                        value={notes[p.id] ?? ''}
+                        onChange={(e) => onChangeNote(p.id, e.target.value)}
+                        placeholder={mafiaAlly ? 'fake claim coleg' : 'ex. claim Doc / sus'}
+                        maxLength={40}
+                        className="input-medieval flex-1 rounded-lg px-2.5 py-1 text-xs text-[#f2d99d] placeholder:text-[#786e5d]"
+                      />
+                    )}
+                  </div>
+                );
+              })}
             </>
           )}
 
@@ -553,20 +570,12 @@ export function RoleModal({ view, onClose }: RoleModalProps) {
                 </div>
 
                 {me.mafiaTeam.length > 0 && (
-                  <div className="rounded-xl bg-[#2a0e11]/80 border border-[#c4565c]/45 p-3 space-y-1.5">
+                  <div className="rounded-xl bg-[#2a0e11]/80 border border-[#c4565c]/45 p-3 space-y-2">
                     <div className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#f2a8ac]">
-                      Frăția Mafiei
+                      ✦ Frăția Mafiei · {me.mafiaTeam.filter((m) => m.alive).length}/
+                      {me.mafiaTeam.length} în viață
                     </div>
-                    <div className="flex flex-wrap gap-1.5 text-xs">
-                      {me.mafiaTeam.map((m) => (
-                        <span
-                          key={m.playerId}
-                          className={`px-2 py-0.5 rounded bg-[#5c181d]/75 border border-[#c4565c]/35 text-[#fce6e7] ${!m.alive ? 'line-through opacity-50' : ''}`}
-                        >
-                          {m.playerName} ({ROLES[m.role].name})
-                        </span>
-                      ))}
-                    </div>
+                    <MafiaTeamList view={view} />
                   </div>
                 )}
 
