@@ -55,6 +55,22 @@ function catSlot(
   };
 }
 
+function getLargeGameCounts(n: number): {
+  townCount: number;
+  mafiaCount: number;
+  neCount: number;
+  nkCount: number;
+  villagerCount: number;
+} {
+  // Bump 18p from 4 to 5 Mafia (only 1 NE + 1 NK exist at 18p, so 4M would leave Town at 66.7%)
+  const mafiaCount = n === 18 ? 5 : Math.min(6, Math.floor(n * 0.27));
+  const neCount = n >= 19 ? 2 : 1;
+  const nkCount = n >= 21 ? 2 : 1;
+  const townCount = n - mafiaCount - neCount - nkCount;
+  const villagerCount = townCount >= 14 ? 3 : townCount >= 11 ? 2 : 1;
+  return { townCount, mafiaCount, neCount, nkCount, villagerCount };
+}
+
 function buildClassicSlots(
   n: number,
   settings: GameSettings,
@@ -63,16 +79,16 @@ function buildClassicSlots(
 
   if (n <= 4) {
     return {
-      slots: make(['doctor', 'investigator', 'escort', 'mafioso']),
+      slots: make(['doctor', 'lookout', 'villager', 'mafioso']),
       mislynchTextRo: '0 (LYLO Ziua 1)',
-      noteRo: 'Mod rapid (4 jucători) — meci fulger, kill activ din Noaptea 1.',
+      noteRo: 'Mod rapid (4 jucători): Doctor + Lookout + Villager contra 1 Mafioso (kill din N1).',
     };
   }
   if (n === 5) {
     return {
-      slots: make(['doctor', 'investigator', 'lookout', 'escort', 'godfather']),
+      slots: make(['doctor', 'investigator', 'lookout', 'villager', 'godfather']),
       mislynchTextRo: '0 (Skip Z1 ajută)',
-      noteRo: 'Fără Sheriff (ar fi inutil contra unui singur Godfather).',
+      noteRo: 'Fără Sheriff (inutil contra Godfather solo). Lookout oferă acoperire în Grupul 2.',
     };
   }
   if (n === 6) {
@@ -80,14 +96,14 @@ function buildClassicSlots(
       return {
         slots: make([
           'doctor',
-          'investigator',
           'sheriff',
           'escort',
+          'villager',
           'mafioso',
           'consigliere',
         ]),
         mislynchTextRo: '0 (2 mafioți!)',
-        noteRo: 'Variantă cu 2 mafioți (fără GF/BM — favorabilă Mafiei).',
+        noteRo: 'Variantă cu 2 mafioți (ambii detectabili la Sheriff; favorabilă Mafiei).',
       };
     }
     return {
@@ -95,12 +111,12 @@ function buildClassicSlots(
         'doctor',
         'investigator',
         'lookout',
-        'vigilante',
+        'villager',
         'godfather',
         'jester',
       ]),
       mislynchTextRo: '0–1 (atenție la Jester)',
-      noteRo: 'Echilibrat cu 1 Godfather + Jester. Fără Sheriff.',
+      noteRo: 'Echilibrat cu 1 Godfather + Jester + Villager (fără Sheriff sau Vigilante blocat).',
     };
   }
   if (n === 7) {
@@ -109,13 +125,13 @@ function buildClassicSlots(
         'doctor',
         'investigator',
         'sheriff',
-        'vigilante',
-        'escort',
+        'lookout',
+        'villager',
         'godfather',
         'blackmailer',
       ]),
-      mislynchTextRo: '0 (+1 per heal/block)',
-      noteRo: 'Primul prag ideal pentru Mafia în echipă (semne IRL!).',
+      mislynchTextRo: '0 (+1 per heal)',
+      noteRo: 'Primul prag ideal pentru Mafia în echipă (semne IRL) cu Villager pasiv și acoperire Invest completă.',
     };
   }
   if (n === 8) {
@@ -127,12 +143,12 @@ function buildClassicSlots(
           'sheriff',
           'lookout',
           'vigilante',
-          'escort',
+          'villager',
           'godfather',
           'blackmailer',
         ]),
         mislynchTextRo: '1 garantat',
-        noteRo: 'Variantă relaxată fără Jester (ușor favorabilă Town).',
+        noteRo: 'Variantă relaxată fără Jester (6 Town incl. Villager + 2 Mafia).',
       };
     }
     return {
@@ -141,13 +157,13 @@ function buildClassicSlots(
         'investigator',
         'sheriff',
         'lookout',
-        'vigilante',
+        'villager',
         'godfather',
         'consigliere',
         'jester',
       ]),
       mislynchTextRo: '0–1 (Jester prezent)',
-      noteRo: 'Super tensionat: Consigliere + Jester solo-win!',
+      noteRo: 'Super tensionat: Villager acoperă Consigliere în Grupul 3, plus Jester solo-win!',
     };
   }
   if (n === 9) {
@@ -158,13 +174,13 @@ function buildClassicSlots(
         'sheriff',
         'lookout',
         'vigilante',
-        'escort',
+        'villager',
         'godfather',
         'blackmailer',
         'jester',
       ]),
       mislynchTextRo: '1 garantat',
-      noteRo: 'Unul dintre cele mai echilibrate praguri (~50/50 real).',
+      noteRo: 'Echilibru ideal ~50/50: 5 roluri Town active + Villager contra 2 Mafia + Jester.',
     };
   }
   if (n === 10) {
@@ -174,15 +190,15 @@ function buildClassicSlots(
         'bodyguard',
         'investigator',
         'sheriff',
-        'vigilante',
         'escort',
         'mayor',
+        'villager',
         'godfather',
         'blackmailer',
         'consigliere',
       ]),
       mislynchTextRo: '1 garantat',
-      noteRo: 'Intră toți 3 mafioții clasici (GF + BM + Consig) și Mayor!',
+      noteRo: 'Intră toți 3 mafioții clasici (GF + BM + Consig), Mayor și Villager!',
     };
   }
   if (n === 11) {
@@ -194,14 +210,14 @@ function buildClassicSlots(
         'sheriff',
         'lookout',
         'vigilante',
-        'escort',
+        'villager',
         'godfather',
         'blackmailer',
         'consigliere',
         'jester',
       ]),
       mislynchTextRo: '1 garantat + Jester',
-      noteRo: 'Sweet spot-ul suprem cu rolurile clasice + Jester!',
+      noteRo: 'Sweet spot echilibrat cu 3 Mafia, Jester și Villager (acoperire Invest completă).',
     };
   }
   if (n === 12) {
@@ -214,7 +230,7 @@ function buildClassicSlots(
           'sheriff',
           'lookout',
           'vigilante',
-          'escort',
+          'villager',
           'godfather',
           'blackmailer',
           'consigliere',
@@ -222,7 +238,7 @@ function buildClassicSlots(
           'serial_killer',
         ]),
         mislynchTextRo: '1 (3 facțiuni!)',
-        noteRo: 'Ritm rapid cu Serial Killer ca a 3-a facțiune.',
+        noteRo: 'Ritm rapid cu Serial Killer ca a 3-a facțiune și 1 Villager.',
       };
     }
     return {
@@ -232,16 +248,16 @@ function buildClassicSlots(
         'investigator',
         'sheriff',
         'lookout',
-        'vigilante',
-        'escort',
         'mayor',
+        'villager',
+        'villager',
         'godfather',
         'blackmailer',
         'consigliere',
         'jester',
       ]),
       mislynchTextRo: '1–2 permise',
-      noteRo: 'Doctor + Bodyguard (fără Doctor chain infinit) + Mayor.',
+      noteRo: 'Doctor + Bodyguard + Mayor și 2× Villager (echilibrează 8 Town contra 3 Mafia).',
     };
   }
   if (n === 13) {
@@ -252,9 +268,9 @@ function buildClassicSlots(
         'investigator',
         'sheriff',
         'lookout',
-        'vigilante',
         'veteran',
         'escort',
+        'villager',
         'godfather',
         'mafioso',
         'blackmailer',
@@ -262,13 +278,21 @@ function buildClassicSlots(
         'jester',
       ]),
       mislynchTextRo: '1 garantat',
-      noteRo: 'Pragul de 4 Mafioți (intră Mafioso și Veteran).',
+      noteRo: 'Pragul de 4 Mafioți (intră Mafioso și Veteran) + 1 Villager.',
     };
   }
   if (n === 14) {
     return {
       slots: make([
-        ...TOWN_ROLES,
+        'doctor',
+        'bodyguard',
+        'investigator',
+        'sheriff',
+        'lookout',
+        'vigilante',
+        'veteran',
+        'mayor',
+        'villager',
         'godfather',
         'mafioso',
         'blackmailer',
@@ -276,7 +300,7 @@ function buildClassicSlots(
         'jester',
       ]),
       mislynchTextRo: '1–2 permise',
-      noteRo: 'Toate cele 9 roluri Town unice — zero duplicate!',
+      noteRo: '9 roluri Town distincte (incl. Mayor & Villager) — zero duplicate!',
     };
   }
   if (n === 15) {
@@ -284,7 +308,6 @@ function buildClassicSlots(
       return {
         slots: make([
           ...TOWN_ROLES,
-          'investigator',
           'godfather',
           'mafioso',
           'blackmailer',
@@ -292,12 +315,20 @@ function buildClassicSlots(
           'jester',
         ]),
         mislynchTextRo: '2 garantate',
-        noteRo: 'Fără Serial Killer (Investigator #1 și #2 se trezesc pe rând).',
+        noteRo: 'Fără Serial Killer — toate cele 10 roluri Town distincte, zero duplicate!',
       };
     }
     return {
       slots: make([
-        ...TOWN_ROLES,
+        'doctor',
+        'bodyguard',
+        'investigator',
+        'sheriff',
+        'lookout',
+        'vigilante',
+        'veteran',
+        'escort',
+        'villager',
         'godfather',
         'mafioso',
         'blackmailer',
@@ -306,15 +337,12 @@ function buildClassicSlots(
         'serial_killer',
       ]),
       mislynchTextRo: '1–2 (Clasic ToS!)',
-      noteRo: 'Formatul clasic Town of Salem: 3 facțiuni, 0 duplicate!',
+      noteRo: 'Formatul clasic cu 3 facțiuni și Villager — zero duplicate!',
     };
   }
 
-  // 16..24 dynamic scaling formula
-  const mafiaCount = Math.min(6, Math.floor(n * 0.27));
-  const neCount = n >= 19 ? 2 : 1;
-  const nkCount = n >= 21 ? 2 : 1;
-  const townCount = n - mafiaCount - neCount - nkCount;
+  // 16..24 balanced dynamic scaling formula
+  const { townCount, mafiaCount, neCount, nkCount, villagerCount } = getLargeGameCounts(n);
 
   const mafiaOrder: RoleId[] = [
     'godfather',
@@ -325,11 +353,13 @@ function buildClassicSlots(
     'framer',
   ];
   const extraTownOrder: RoleId[] = [
+    'villager',
     'investigator',
+    'bodyguard',
+    'villager',
     'sheriff',
     'lookout',
     'escort',
-    'bodyguard',
     'doctor',
     'vigilante',
   ];
@@ -354,7 +384,7 @@ function buildClassicSlots(
   return {
     slots: make(roles),
     mislynchTextRo: '2+ (scalare automată)',
-    noteRo: `Scalare automată (${n} jucători): dublurile Town se trezesc pe rând (#1/#2).`,
+    noteRo: `Scalare automată (${n} jucători, ${villagerCount}× Villager): dublurile active se trezesc pe rând (#1/#2).`,
   };
 }
 
@@ -370,65 +400,65 @@ function buildRankedSlots(
 
   if (n <= 4) {
     pushCat('TP');
-    pushCat('TI', ['lookout'], 'Invest / Sheriff');
-    pushFixed('escort');
+    pushCat('TI', ['sheriff'], 'Invest / Lookout');
+    pushFixed('villager');
     pushFixed('mafioso');
     return {
       slots,
       mislynchTextRo: '0 (LYLO Ziua 1)',
-      noteRo: 'Ranked Mini: max 1 TI, meci rapid cu kill din Noaptea 1.',
+      noteRo: 'Ranked Mini: TP + TI (fără Sheriff instant) + Villager contra Mafioso.',
     };
   }
   if (n === 5) {
     pushCat('TP');
     pushCat('TI', ['sheriff'], 'fără Sheriff');
-    pushFixed('escort');
     pushCat('RT', ['sheriff', 'mayor', 'veteran', 'vigilante'], 'fără Sheriff/TK');
+    pushFixed('villager');
     pushFixed('godfather');
     return {
       slots,
       mislynchTextRo: '0 (Skip Z1 ajută)',
-      noteRo: 'Sheriff exclus (1 singur Godfather).',
+      noteRo: 'Sheriff exclus (1 singur Godfather), cu Villager pasiv și nopți rapide.',
     };
   }
   if (n === 6) {
     if (settings.variantSixTwoMafia) {
       pushCat('TP');
       pushCat('TI');
-      pushCat('TI');
-      pushCat('RT', ['mayor', 'veteran', 'vigilante']);
+      pushCat('TS', ['mayor'], 'Escort');
+      pushFixed('villager');
       pushFixed('mafioso');
       pushCat('RM', ['blackmailer'], 'fără BM');
       return {
         slots,
         mislynchTextRo: '0 (2 mafioți!)',
-        noteRo: 'Ranked 2 Mafioți: fără GF/BM (favorabilă Mafiei).',
+        noteRo: 'Ranked 2 Mafioți: fără GF/BM (favorabilă Mafiei), cu 1 Villager.',
       };
     }
     pushCat('TP');
     pushCat('TI', ['sheriff'], 'fără Sheriff');
-    pushFixed('vigilante');
-    pushCat('RT', ['sheriff', 'mayor', 'veteran'], 'fără Sheriff');
+    pushCat('RT', ['sheriff', 'mayor', 'veteran', 'vigilante'], 'fără Sheriff/TK');
+    pushFixed('villager');
     pushFixed('godfather');
     pushFixed('jester');
     return {
       slots,
       mislynchTextRo: '0–1 (Jester!)',
-      noteRo: 'Spațiu de fake claim prin slotul Random Town.',
+      noteRo: 'Spațiu real de fake claim cu Random Town, Jester și Villager.',
     };
   }
   if (n === 7) {
     pushCat('TP');
     pushCat('TI');
     pushCat('TI');
-    pushFixed('vigilante');
-    pushCat('RT', ['mayor', 'veteran']);
+    pushCat('RT', ['mayor', 'veteran'], 'fără Mayor/Vet');
+    pushFixed('villager');
     pushFixed('godfather');
     pushCat('RM');
     return {
       slots,
       mislynchTextRo: '0 (+1 per heal/block)',
-      noteRo: 'Mafia are slot Random Mafia (BM/Consig/Consort/Framer).',
+      noteRo: '2 Mafioți (GF + RM) contra 4 Town active + Villager.',
     };
   }
   if (n === 8) {
@@ -437,28 +467,28 @@ function buildRankedSlots(
       pushCat('TI');
       pushCat('TI');
       pushCat('TK');
-      pushCat('TS', ['mayor']);
-      pushCat('RT', ['mayor']);
+      pushCat('RT', ['mayor'], 'fără Mayor');
+      pushFixed('villager');
       pushFixed('godfather');
       pushCat('RM');
       return {
         slots,
         mislynchTextRo: '1 garantat',
-        noteRo: 'Ranked relaxat fără Neutral Evil.',
+        noteRo: 'Ranked relaxat fără Neutral Evil, cu 1 Villager.',
       };
     }
     pushCat('TP');
     pushCat('TI');
     pushCat('TI');
-    pushCat('TK');
-    pushCat('RT', ['mayor']);
+    pushCat('RT', ['mayor'], 'fără Mayor');
+    pushFixed('villager');
     pushFixed('godfather');
     pushCat('RM');
     pushCat('NE');
     return {
       slots,
       mislynchTextRo: '0–1 (NE: Jester / Exe)',
-      noteRo: 'Intră Veteran (în TK) și Executioner (în NE)!',
+      noteRo: 'Intră Veteran (în RT), Executioner (în NE) și 1 Villager!',
     };
   }
   if (n === 9) {
@@ -466,15 +496,15 @@ function buildRankedSlots(
     pushCat('TI');
     pushCat('TI');
     pushCat('TK');
-    pushCat('TS', ['mayor']);
-    pushCat('RT', ['mayor']);
+    pushCat('RT', ['mayor'], 'fără Mayor');
+    pushFixed('villager');
     pushFixed('godfather');
     pushCat('RM');
     pushCat('NE');
     return {
       slots,
       mislynchTextRo: '1 garantat',
-      noteRo: 'Echilibru ideal ~50/50 cu claim space real.',
+      noteRo: 'Echilibru ideal ~50/50 cu claim space real și 1 Villager.',
     };
   }
   if (n === 10) {
@@ -484,14 +514,14 @@ function buildRankedSlots(
     pushCat('TK');
     pushCat('TS');
     pushCat('RT');
-    pushCat('RT');
+    pushFixed('villager');
     pushFixed('godfather');
     pushCat('RM');
     pushCat('RM');
     return {
       slots,
       mislynchTextRo: '1 garantat',
-      noteRo: '3 Mafioți (GF + 2× RM) și intră Mayor în pool!',
+      noteRo: '3 Mafioți (GF + 2× RM), 1 Villager și intră Mayor în pool!',
     };
   }
   if (n === 11) {
@@ -501,7 +531,7 @@ function buildRankedSlots(
     pushCat('TK');
     pushCat('TS');
     pushCat('RT');
-    pushCat('RT');
+    pushFixed('villager');
     pushFixed('godfather');
     pushCat('RM');
     pushCat('RM');
@@ -509,7 +539,7 @@ function buildRankedSlots(
     return {
       slots,
       mislynchTextRo: '1 garantat + NE',
-      noteRo: 'Sweet spot-ul suprem Ranked (7T / 3M / 1 NE)!',
+      noteRo: 'Sweet spot-ul Ranked (7T incl. Villager / 3M / 1 NE)!',
     };
   }
   if (n === 12) {
@@ -520,7 +550,7 @@ function buildRankedSlots(
       pushCat('TK');
       pushCat('TS');
       pushCat('RT');
-      pushCat('RT');
+      pushFixed('villager');
       pushFixed('godfather');
       pushCat('RM');
       pushCat('RM');
@@ -529,17 +559,17 @@ function buildRankedSlots(
       return {
         slots,
         mislynchTextRo: '1 (3 facțiuni!)',
-        noteRo: 'Ranked rapid cu Serial Killer.',
+        noteRo: 'Ranked rapid cu Serial Killer și 1 Villager.',
       };
     }
     pushCat('TP');
     pushCat('TP');
     pushCat('TI');
     pushCat('TI');
-    pushCat('TK');
     pushCat('TS');
     pushCat('RT');
-    pushCat('RT');
+    pushFixed('villager');
+    pushFixed('villager');
     pushFixed('godfather');
     pushCat('RM');
     pushCat('RM');
@@ -547,7 +577,7 @@ function buildRankedSlots(
     return {
       slots,
       mislynchTextRo: '1–2 permise',
-      noteRo: '2× TP (Doctor + Bodyguard) și 2× RT.',
+      noteRo: '2× TP (Doctor + Bodyguard) și 2× Villager contra 3 Mafia + NE.',
     };
   }
   if (n === 13) {
@@ -558,7 +588,7 @@ function buildRankedSlots(
     pushCat('TK');
     pushCat('TS');
     pushCat('RT');
-    pushCat('RT');
+    pushFixed('villager');
     pushFixed('godfather');
     pushFixed('mafioso');
     pushCat('RM');
@@ -567,7 +597,7 @@ function buildRankedSlots(
     return {
       slots,
       mislynchTextRo: '1 garantat',
-      noteRo: '4 Mafioți (GF + Mafioso + 2× RM).',
+      noteRo: '4 Mafioți (GF + Mafioso + 2× RM) contra 7 Town active + Villager.',
     };
   }
   if (n === 14) {
@@ -579,7 +609,7 @@ function buildRankedSlots(
     pushCat('TS');
     pushCat('RT');
     pushCat('RT');
-    pushCat('RT');
+    pushFixed('villager');
     pushFixed('godfather');
     pushFixed('mafioso');
     pushCat('RM');
@@ -588,7 +618,7 @@ function buildRankedSlots(
     return {
       slots,
       mislynchTextRo: '1–2 permise',
-      noteRo: '3× RT pot include max 1 dublură (trezită #1/#2) pt claim space.',
+      noteRo: '2× RT + 1 Villager (max 1 dublură activă #1/#2 pt claim space).',
     };
   }
   if (n === 15) {
@@ -602,7 +632,7 @@ function buildRankedSlots(
       pushCat('RT');
       pushCat('RT');
       pushCat('RT');
-      pushCat('RT');
+      pushFixed('villager');
       pushFixed('godfather');
       pushFixed('mafioso');
       pushCat('RM');
@@ -611,7 +641,7 @@ function buildRankedSlots(
       return {
         slots,
         mislynchTextRo: '2 garantate',
-        noteRo: 'Ranked 15 fără Serial Killer (10T / 4M / 1 NE).',
+        noteRo: 'Ranked 15 fără Serial Killer (10T incl. Villager / 4M / 1 NE).',
       };
     }
     pushCat('TP');
@@ -622,7 +652,7 @@ function buildRankedSlots(
     pushCat('TS');
     pushCat('RT');
     pushCat('RT');
-    pushCat('RT');
+    pushFixed('villager');
     pushFixed('godfather');
     pushFixed('mafioso');
     pushCat('RM');
@@ -632,15 +662,12 @@ function buildRankedSlots(
     return {
       slots,
       mislynchTextRo: '1–2 (Clasic ToS!)',
-      noteRo: 'Ranked complet Town of Salem (9T / 4M / 1 NE / 1 NK)!',
+      noteRo: 'Ranked complet (9T incl. Villager / 4M / 1 NE / 1 NK)!',
     };
   }
 
-  // 16..24
-  const mafiaCount = Math.min(6, Math.floor(n * 0.27));
-  const neCount = n >= 19 ? 2 : 1;
-  const nkCount = n >= 21 ? 2 : 1;
-  const townCount = n - mafiaCount - neCount - nkCount;
+  // 16..24 balanced scaling matching Classic
+  const { townCount, mafiaCount, neCount, nkCount, villagerCount } = getLargeGameCounts(n);
 
   pushCat('TP');
   pushCat('TP');
@@ -648,7 +675,8 @@ function buildRankedSlots(
   pushCat('TI');
   pushCat('TK');
   pushCat('TS');
-  for (let i = 6; i < townCount; i++) pushCat('RT');
+  for (let i = 0; i < villagerCount; i++) pushFixed('villager');
+  for (let i = 6 + villagerCount; i < townCount; i++) pushCat('RT', ['villager']);
 
   pushFixed('godfather');
   pushFixed('mafioso');
@@ -660,7 +688,7 @@ function buildRankedSlots(
   return {
     slots,
     mislynchTextRo: '2+ (scalare automată)',
-    noteRo: `Ranked automat (${n} jucători): max 2 copii / rol ne-unic.`,
+    noteRo: `Ranked automat (${n} jucători, ${villagerCount}× Villager): max 2 copii / rol activ ne-unic.`,
   };
 }
 
@@ -682,6 +710,9 @@ export function getEligibleRolesForSlot(slot: RoleSlot): RoleId[] {
       break;
     case 'TS':
       base = ['escort', 'mayor'];
+      break;
+    case 'TV':
+      base = ['villager'];
       break;
     case 'RT':
       base = [...TOWN_ROLES];
@@ -880,8 +911,13 @@ export function resolveSlotsToRoles(
       continue;
     }
 
-    // Fallback: allow non-unique roles up to maxCount (for 15+ no-SK or 16..24)
-    const underCap = pool.filter((r) => !ROLES[r].unique && countOf(r) < ROLES[r].maxCount);
+    // Fallback: allow non-unique roles up to maxCount (cap random Villagers in Ranked at 3)
+    const underCap = pool.filter(
+      (r) =>
+        !ROLES[r].unique &&
+        countOf(r) < ROLES[r].maxCount &&
+        !(r === 'villager' && countOf(r) >= 3),
+    );
     if (underCap.length > 0) {
       const chosen = pickRandom(underCap, rng);
       resolved[index] = chosen;

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Compass, Feather, KeyRound, ScrollText, Users } from 'lucide-react';
+import { ALL_ROLES } from '@nocturn/engine';
 import { audioEngine } from '../lib/audio';
 import { loadSavedSession, type SavedSession } from '../lib/socket';
 import {
@@ -245,7 +246,9 @@ export function HomeScreen({ connected, onCreate, onJoin, error, clearError }: P
           </div>
           <div className="panel-medieval rounded-xl px-2 py-3 space-y-0.5">
             <ScrollText className="w-4 h-4 mx-auto text-[#e3c073] mb-1" />
-            <div className="font-display font-bold text-[#f3e6cb] text-[11px]">18 Roluri</div>
+            <div className="font-display font-bold text-[#f3e6cb] text-[11px]">
+              {ALL_ROLES.length} Roluri
+            </div>
             <div className="text-[10px] text-[#a99b82]">6 grupuri Invest</div>
           </div>
           <div className="panel-medieval rounded-xl px-2 py-3 space-y-0.5">

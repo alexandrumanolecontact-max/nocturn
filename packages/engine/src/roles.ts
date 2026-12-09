@@ -19,6 +19,7 @@ export const TOWN_ROLES: readonly TownRoleId[] = [
   'veteran',
   'escort',
   'mayor',
+  'villager',
 ] as const;
 
 export const MAFIA_ROLES: readonly MafiaRoleId[] = [
@@ -64,9 +65,9 @@ export const INVEST_GROUPS: Record<InvestGroupId, InvestGroup> = {
   },
   3: {
     id: 3,
-    roles: ['investigator', 'mayor', 'consigliere'],
-    label: 'Investigator / Mayor / Consigliere',
-    hintRo: 'Consigliere știe rolurile exacte — ideal pentru fake claim Investigator!',
+    roles: ['investigator', 'mayor', 'villager', 'consigliere'],
+    label: 'Investigator / Mayor / Villager / Consigliere',
+    hintRo: 'Consigliere știe rolurile exacte — poate face fake claim de Investigator sau Villager!',
   },
   4: {
     id: 4,
@@ -105,6 +106,7 @@ export const CATEGORY_LABELS_RO: Record<RoleCategory | 'RT' | 'RM', string> = {
   TI: 'Town Investigative',
   TK: 'Town Killing',
   TS: 'Town Support',
+  TV: 'Sătean (pasiv)',
   RT: 'Random Town',
   MK: 'Mafia Killing',
   MS: 'Mafia Support',
@@ -115,7 +117,7 @@ export const CATEGORY_LABELS_RO: Record<RoleCategory | 'RT' | 'RM', string> = {
 };
 
 export const ROLES: Record<RoleId, RoleDefinition> = {
-  // ─── TOWN (9) ────────────────────────────────────────────────────────────────
+  // ─── TOWN (10) ───────────────────────────────────────────────────────────────
   doctor: {
     id: 'doctor',
     name: 'Doctor',
@@ -197,10 +199,10 @@ export const ROLES: Record<RoleId, RoleDefinition> = {
     canActNight1: true,
     canWriteDeathNote: false,
     icon: '🔎',
-    shortSummaryRo: 'Primește 3 roluri posibile pentru jucătorul verificat.',
+    shortSummaryRo: 'Primește 3–4 roluri posibile pentru jucătorul verificat.',
     rulesRo: [
-      'Verifici 1 jucător noaptea și primești dimineața grupul fix de 3 roluri din care face parte.',
-      'Exact unul dintre cele 3 roluri este real (cu excepția cazului în care ținta a fost încadrată de Framer).',
+      'Verifici 1 jucător noaptea și primești dimineața grupul fix din care face parte (3–4 roluri).',
+      'Exact unul dintre rolurile afișate este real (cu excepția cazului în care ținta a fost încadrată de Framer).',
       'Fiecare grup conține exact 1 rol de Mafia.',
     ],
     actionPromptRo: 'Pe cine investighezi în noaptea asta?',
@@ -381,6 +383,36 @@ export const ROLES: Record<RoleId, RoleDefinition> = {
       'După dezvăluire, Doctorul nu te mai poate vindeca (doar Bodyguard te poate păzi).',
     ],
     actionPromptRo: 'Nu ai acțiune noaptea. Te poți dezvălui în timpul zilei.',
+    narratorWakeRo: '',
+    narratorSleepRo: '',
+  },
+  villager: {
+    id: 'villager',
+    name: 'Villager',
+    faction: 'town',
+    category: 'TV',
+    categoryLabelRo: 'Sătean (pasiv)',
+    investGroupId: 3,
+    attack: 0,
+    baseDefense: 0,
+    suspiciousToSheriff: false,
+    unique: false,
+    maxCount: 8,
+    minPlayers: 4,
+    hasNightPhase: false,
+    wakeGroup: null,
+    targetMode: 'none',
+    canActNight1: false,
+    canWriteDeathNote: false,
+    icon: '🌾',
+    shortSummaryRo: 'Sătean simplu fără abilitate nocturnă — câștigă prin deducție și vot ziua.',
+    rulesRo: [
+      'Nu te trezești deloc noaptea și nu ai nicio abilitate activă.',
+      'Puterea ta este discuția de zi, observarea contradicțiilor, votul și un Last Will clar.',
+      'Apari Seems Innocent la Sheriff (dacă nu ești încadrat de Framer).',
+      'Nu dezvălui mereu imediat că ești Villager — poți proteja rolurile importante absorbind suspiciunea Mafiei.',
+    ],
+    actionPromptRo: 'Dormi liniștit noaptea — armele tale sunt intuiția și votul de zi.',
     narratorWakeRo: '',
     narratorSleepRo: '',
   },

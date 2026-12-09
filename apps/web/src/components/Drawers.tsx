@@ -38,7 +38,7 @@ const QUICK_RESULTS = [
   'nicio vizită',
   'Doc/Frm/SK',
   'BG/LO/GF',
-  'Inv/May/Con',
+  'Inv/May/Vil/Con',
   'Sher/Exe/BM',
   'Vig/Vet/Maf',
   'Esc/Cns/Jest',
@@ -282,7 +282,7 @@ export function GuideDrawer({ view, notes, onChangeNote, onClose }: GuideDrawerP
                 ['claims', 'Claim-uri'],
                 ['slots', 'Sloturi'],
                 ['groups', 'Grupuri Inv.'],
-                ['roles', '18 Roluri'],
+                ['roles', `${ALL_ROLES.length} Roluri`],
               ] as const
             ).map(([k, label]) => (
               <button

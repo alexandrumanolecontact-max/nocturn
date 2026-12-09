@@ -7,7 +7,8 @@ export type TownRoleId =
   | 'vigilante'
   | 'veteran'
   | 'escort'
-  | 'mayor';
+  | 'mayor'
+  | 'villager';
 
 export type MafiaRoleId =
   | 'godfather'
@@ -23,7 +24,7 @@ export type RoleId = TownRoleId | MafiaRoleId | NeutralRoleId;
 
 export type Faction = 'town' | 'mafia' | 'neutral';
 
-export type RoleCategory = 'TP' | 'TI' | 'TK' | 'TS' | 'MK' | 'MS' | 'MD' | 'NE' | 'NK';
+export type RoleCategory = 'TP' | 'TI' | 'TK' | 'TS' | 'TV' | 'MK' | 'MS' | 'MD' | 'NE' | 'NK';
 
 export type DynamicSlotCategory = RoleCategory | 'RT' | 'RM';
 
@@ -50,7 +51,7 @@ export type InvestGroupId = 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface InvestGroup {
   id: InvestGroupId;
-  roles: [RoleId, RoleId, RoleId];
+  roles: readonly RoleId[];
   label: string;
   hintRo: string;
 }

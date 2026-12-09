@@ -95,13 +95,14 @@ function makeState(
 }
 
 describe('Roles & Investigator Groups math', () => {
-  it('has exactly 18 unique roles partitioned into 6 groups of 3 with exactly 1 Mafia per group', () => {
-    expect(ALL_ROLES.length).toBe(18);
+  it('has exactly 19 unique roles partitioned into 6 groups with exactly 1 Mafia per group', () => {
+    expect(ALL_ROLES.length).toBe(19);
     expect(INVEST_GROUP_LIST.length).toBe(6);
 
     const seen = new Set<RoleId>();
     for (const group of INVEST_GROUP_LIST) {
-      expect(group.roles.length).toBe(3);
+      expect(group.roles.length).toBeGreaterThanOrEqual(3);
+      expect(group.roles.length).toBeLessThanOrEqual(4);
       let mafiaInGroup = 0;
       for (const roleId of group.roles) {
         expect(seen.has(roleId)).toBe(false);
@@ -111,21 +112,62 @@ describe('Roles & Investigator Groups math', () => {
       }
       expect(mafiaInGroup).toBe(1);
     }
-    expect(seen.size).toBe(18);
+    expect(seen.size).toBe(19);
   });
 });
 
 describe('Balancer (4 to 24 players)', () => {
-  it('produces exact valid slot counts for Classic and Ranked from 4 to 24 players', () => {
+  it('produces exact valid balanced slot counts with Villager for Classic and Ranked from 4 to 24 players', () => {
+    const variantSets: Partial<GameSettings>[] = [
+      {},
+      { variantSixTwoMafia: true },
+      { variantEightRelaxed: true },
+      { variantTwelveSK: true },
+      { variantFifteenNoSK: true },
+    ];
     for (let n = 4; n <= 24; n++) {
       for (const preset of ['classic', 'ranked'] as const) {
-        const settings: GameSettings = { ...DEFAULT_GAME_SETTINGS, preset };
-        const summary = getBalanceSummary(n, settings);
-        expect(summary.isValid).toBe(true);
-        expect(summary.slots.length).toBe(n);
-        expect(summary.townCount + summary.mafiaCount + summary.neutralCount).toBe(n);
-        expect(summary.mafiaCount).toBeGreaterThanOrEqual(1);
-        expect(summary.townCount).toBeGreaterThanOrEqual(3);
+        for (const variant of variantSets) {
+          const settings: GameSettings = { ...DEFAULT_GAME_SETTINGS, preset, ...variant };
+          const summary = getBalanceSummary(n, settings);
+          expect(summary.isValid).toBe(true);
+          expect(summary.slots.length).toBe(n);
+          expect(summary.townCount + summary.mafiaCount + summary.neutralCount).toBe(n);
+          expect(summary.mafiaCount).toBeGreaterThanOrEqual(1);
+          expect(summary.townCount).toBeGreaterThanOrEqual(3);
+
+          const villagerSlots = summary.slots.filter((s) => s.role === 'villager').length;
+          expect(villagerSlots).toBeGreaterThanOrEqual(1);
+          expect(villagerSlots).toBeLessThanOrEqual(3);
+        }
+      }
+    }
+  });
+
+  it('gives Godfather and Consigliere valid Town Investigator cover in every Classic list with Investigator', () => {
+    const variantSets: Partial<GameSettings>[] = [
+      {},
+      { variantSixTwoMafia: true },
+      { variantEightRelaxed: true },
+      { variantTwelveSK: true },
+      { variantFifteenNoSK: true },
+    ];
+    for (let n = 4; n <= 24; n++) {
+      for (const variant of variantSets) {
+        const settings: GameSettings = { ...DEFAULT_GAME_SETTINGS, preset: 'classic', ...variant };
+        const roles = getBalanceSummary(n, settings).slots.map((s) => s.role!);
+        if (!roles.includes('investigator')) continue;
+        for (const mafiaRole of ['godfather', 'consigliere'] as const) {
+          if (!roles.includes(mafiaRole)) continue;
+          const groupRoles = INVEST_GROUPS[ROLES[mafiaRole].investGroupId].roles;
+          const hasTownCover = roles.some(
+            (r) =>
+              r !== 'investigator' &&
+              ROLES[r].faction === 'town' &&
+              groupRoles.includes(r),
+          );
+          expect(hasTownCover, `n=${n} missing cover for ${mafiaRole}`).toBe(true);
+        }
       }
     }
   });
@@ -149,7 +191,7 @@ describe('Balancer (4 to 24 players)', () => {
     }
   });
 
-  it('guarantees zero Town duplicates for <= 13 players so players never open eyes together', () => {
+  it('guarantees zero active night-waking Town duplicates for <= 13 players so players never open eyes together', () => {
     for (let n = 4; n <= 13; n++) {
       for (const preset of ['classic', 'ranked'] as const) {
         const settings: GameSettings = { ...DEFAULT_GAME_SETTINGS, preset };
@@ -159,10 +201,10 @@ describe('Balancer (4 to 24 players)', () => {
             makePlayer(`p${i + 1}`, `P${i + 1}`, 'doctor'),
           );
           assignRolesToPlayers(players, summary.slots, settings, makeSeededRng(seed));
-          const townRoles = players
-            .filter((p) => p.role && ROLES[p.role].faction === 'town')
+          const activeTownRoles = players
+            .filter((p) => p.role && ROLES[p.role].faction === 'town' && ROLES[p.role].hasNightPhase)
             .map((p) => p.role!);
-          expect(new Set(townRoles).size).toBe(townRoles.length);
+          expect(new Set(activeTownRoles).size).toBe(activeTownRoles.length);
         }
       }
     }
@@ -187,14 +229,13 @@ describe('Balancer (4 to 24 players)', () => {
     }
   });
 
-  it('numbers duplicate non-Mafia night roles sequentially (#1, #2)', () => {
+  it('numbers duplicate non-Mafia night roles sequentially (#1, #2) without numbering passive Villagers', () => {
     const settings: GameSettings = {
       ...DEFAULT_GAME_SETTINGS,
       preset: 'classic',
-      variantFifteenNoSK: true,
     };
-    const summary = getBalanceSummary(15, settings);
-    const players = Array.from({ length: 15 }, (_, i) =>
+    const summary = getBalanceSummary(20, settings);
+    const players = Array.from({ length: 20 }, (_, i) =>
       makePlayer(`p${i + 1}`, `P${i + 1}`, 'doctor'),
     );
     assignRolesToPlayers(players, summary.slots, settings, makeSeededRng(7));
@@ -202,10 +243,39 @@ describe('Balancer (4 to 24 players)', () => {
     expect(invests.length).toBe(2);
     expect(invests.map((p) => p.instanceIndex).sort()).toEqual([1, 2]);
 
+    const villagers = players.filter((p) => p.role === 'villager');
+    expect(villagers.length).toBe(2);
+    expect(villagers.every((p) => p.instanceIndex === undefined)).toBe(true);
+
     const state = makeState(players, 2, settings);
-    const steps = buildNightSteps(state).filter((s) => s.key === 'investigator');
-    expect(steps.length).toBe(2);
-    expect(steps.map((s) => s.instanceIndex)).toEqual([1, 2]);
+    const steps = buildNightSteps(state);
+    const invSteps = steps.filter((s) => s.key === 'investigator');
+    expect(invSteps.length).toBe(2);
+    expect(invSteps.map((s) => s.instanceIndex)).toEqual([1, 2]);
+    expect(steps.some((s) => s.key === 'villager')).toBe(false);
+  });
+
+  it('keeps Villager strictly passive (never woken at night, innocent to Sheriff, loses 1v1 stalemate)', () => {
+    const vil = makePlayer('p1', 'Ion', 'villager');
+    const sheriff = makePlayer('p2', 'Sher', 'sheriff');
+    const inv = makePlayer('p3', 'Inv', 'investigator');
+    const gf = makePlayer('p4', 'GF', 'godfather');
+    const rankedState = makeState([vil, sheriff, inv, gf], 2, { preset: 'ranked' });
+    expect(ROLES.villager.hasNightPhase).toBe(false);
+    expect(ROLES.villager.wakeGroup).toBeNull();
+    expect(buildNightSteps(rankedState).some((s) => s.key === 'villager')).toBe(false);
+
+    resolveNight(
+      rankedState,
+      {
+        p2: { actorId: 'p2', targetId: 'p1' },
+        p3: { actorId: 'p3', targetId: 'p1' },
+      },
+      true,
+    );
+    expect(sheriff.nightLog[0].bodyRo).toContain('Innocent');
+    expect(inv.nightLog[0].bodyRo).toContain('Villager');
+    expect(checkVictory(makeState([gf, vil], 4))?.winner).toBe('mafia');
   });
 });
 
@@ -484,7 +554,7 @@ describe('Victory, Jester Solo-Win & Anti-Cheat View', () => {
       makePlayer('p2', 'P2', 'investigator'),
       makePlayer('p3', 'P3', 'sheriff'),
       makePlayer('p4', 'P4', 'vigilante'),
-      makePlayer('p5', 'P5', 'escort'),
+      makePlayer('p5', 'P5', 'villager'),
       makePlayer('p6', 'P6', 'godfather'),
       makePlayer('p7', 'P7', 'blackmailer'),
     ];
@@ -495,7 +565,8 @@ describe('Victory, Jester Solo-Win & Anti-Cheat View', () => {
     const loStep = steps.find((s) => s.key === 'lookout');
     expect(bgStep?.isPhantom).toBe(true);
     expect(loStep?.isPhantom).toBe(true);
-    // Veteran is excluded at 7 players -> must NOT be woken!
+    // Veteran is excluded at 7 players and Villager is passive -> neither may be woken!
     expect(steps.find((s) => s.key === 'veteran')).toBeUndefined();
+    expect(steps.find((s) => s.key === 'villager')).toBeUndefined();
   });
 });
